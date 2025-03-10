@@ -22,7 +22,7 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ImagePanel extends JPanel {
-//isaac change
+//isaac change again
     /**
      * The image to display in the ImagePanel.
      */
