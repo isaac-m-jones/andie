@@ -22,7 +22,7 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ImagePanel extends JPanel {
-//isaac change 4.6
+//Josh change 4.7
     /**
      * The image to display in the ImagePanel.
      */
