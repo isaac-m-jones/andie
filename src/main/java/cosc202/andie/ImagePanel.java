@@ -22,6 +22,7 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ImagePanel extends JPanel {
+    //Josh
 
     /**
      * The image to display in the ImagePanel.
