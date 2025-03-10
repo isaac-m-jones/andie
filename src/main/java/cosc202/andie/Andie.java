@@ -23,6 +23,7 @@ import javax.imageio.*;
  * @author Steven Mills
  * @version 1.0
  */
+//Josh
 public class Andie {
 
     /**
