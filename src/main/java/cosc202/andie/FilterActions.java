@@ -38,6 +38,9 @@ public class FilterActions {
     public FilterActions() {
         actions = new ArrayList<>();
         actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
+        actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_M));
+        //actions.add(new MedianFilterAction("Median filter", null, "Apply a median filter", KeyEvent.VK_M));
+        actions.add(new GaussianBlurAction("Gauassian blur",null,"Apply a gauassian blur",KeyEvent.VK_M));
     }
 
     /**
@@ -118,5 +121,52 @@ public class FilterActions {
             target.getParent().revalidate();
         }
 
+    }
+    public class SharpenFilterAction extends ImageAction{
+
+        public SharpenFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            target.getImage().apply(new SharpenFilter());
+            target.repaint();
+            target.getParent().revalidate();
+        }
+        
+    }
+//    public class MedianFilterAction extends ImageAction{
+//
+//        public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+//            super(name, icon, desc, mnemonic);
+//        }
+//
+//        @Override
+//        public void actionPerformed(ActionEvent e) {
+//            target.getImage().apply(new MedianFilter());
+//            target.repaint();
+//            target.getParent().revalidate();
+////throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+//        }
+//        
+//        
+//    }
+//    
+    public class GaussianBlurAction extends ImageAction{
+
+        public GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new GaussianBlur(1));
+            target.repaint();
+            target.getParent().revalidate();
+    //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+        
     }
 }
