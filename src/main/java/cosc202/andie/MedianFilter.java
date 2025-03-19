@@ -1,3 +1,5 @@
+
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -14,32 +16,39 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
     @Override
     public BufferedImage apply(BufferedImage input) {
         BufferedImage output = input;
-         int totalR = 0,totalG = 0,totalB =0;
-         int medR,medG,medB;
-        for (int y = 0; y < input.getHeight(); ++y) {
-            for (int x = 0; x < input.getWidth(); ++x) {
+         
+         
+        for (int y = 0; y < input.getHeight()-3; ++y) {
+            for (int x = 0; x < input.getWidth()-3; ++x) {
+                int[] a = new int[9];
+                int[] r = new int[9];
+                int[] g = new int[9];
+                int[] b = new int[9];
+               
+                int count =0;
+                for(int i=0;i<=2;i++){
+                    for(int j=0;j<=2;j++){
                 int argb = input.getRGB(x, y);
-                /* >> sets shifted-in bits to match the sign (high order) bit
-                * >>> sets shifted-in bits to zero always
-                 */
-                int a = (argb & 0xFF000000) >>> 24;
-                int r = (argb & 0x00FF0000) >> 16;
-                int g = (argb & 0x0000FF00) >> 8;
-                int b = (argb & 0x000000FF);
+                 a[count] = (argb & 0xFF000000) >>> 24;
+                 r[count] = (argb & 0x00FF0000) >> 16;
+                 g[count] = (argb & 0x0000FF00) >> 8;
+                 b[count] = (argb & 0x000000FF);
+                 count++;
+                    }
+                }
+                Arrays.sort(a);
+                Arrays.sort(r);
+                Arrays.sort(g);
+                Arrays.sort(b);
+                int argb = (a[5] << 24) | (r[5] << 16) | (g[5] << 8) | b[5];
+                output.setRGB(x, y, argb);
                 
                
                 
-                totalR +=r;
-                totalG +=g;
-                totalB =+b;
+               
                 
-                medR = totalR/9;
-                medG = totalG/9;
-                medB = totalB/9;
+               
                 
-                
-                argb = (a << 24) | (medR << 16) | (medG << 8) | medB;
-                output.setRGB(x, y, argb);
             }
         }
 
@@ -49,4 +58,5 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
     }
  
     
+
 
