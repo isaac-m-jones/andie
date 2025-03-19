@@ -46,7 +46,7 @@ public class RotateImage implements ImageOperation {
 		for (int x = 0; x < input.getWidth(); x++) {
 			for (int y = 0; y < input.getHeight(); y++) {
 				int pixel = input.getRGB(x, y);
-				if (direction == 0) {
+				if (direction == 1) {
 					result.setRGB(result.getWidth() - 1 - y, x, pixel);
 				} else {
 					result.setRGB(y, result.getHeight() - 1 - x, pixel);
