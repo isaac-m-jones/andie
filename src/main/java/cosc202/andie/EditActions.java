@@ -25,126 +25,158 @@ import javax.swing.*;
  */
 public class EditActions {
 
-    /**
-     * A list of actions for the Edit menu.
-     */
-    protected ArrayList<Action> actions;
+	/**
+	 * A list of actions for the Edit menu.
+	 */
+	protected ArrayList<Action> actions;
 
-    /**
-     * <p>
-     * Create a set of Edit menu actions.
-     * </p>
-     */
-    public EditActions() {
-        actions = new ArrayList<>();
-        actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
-    }
+	/**
+	 * <p>
+	 * Create a set of Edit menu actions.
+	 * </p>
+	 */
+	public EditActions() {
+		actions = new ArrayList<>();
+		actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
+		actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+		actions.add(new FlipVertical("Flip Vertically", null, "Flip Vertically", null));
+		actions.add(new FlipHorizontal("Flip Horizontally", null, "Flip Horizontally", null));
 
-    /**
-     * <p>
-     * Create a menu containing the list of Edit actions.
-     * </p>
-     *
-     * @return The edit menu UI element.
-     */
-    public JMenu createMenu() {
-        JMenu editMenu = new JMenu("Edit");
+	}
 
-        for (Action action : actions) {
-            editMenu.add(new JMenuItem(action));
-        }
+	/**
+	 * <p>
+	 * Create a menu containing the list of Edit actions.
+	 * </p>
+	 *
+	 * @return The edit menu UI element.
+	 */
+	public JMenu createMenu() {
+		JMenu editMenu = new JMenu("Edit");
 
-        return editMenu;
-    }
+		for (Action action : actions) {
+			editMenu.add(new JMenuItem(action));
+		}
 
-    /**
-     * <p>
-     * Action to undo an {@link ImageOperation}.
-     * </p>
-     *
-     * @see EditableImage#undo()
-     */
-    public class UndoAction extends ImageAction {
+		return editMenu;
+	}
 
-        /**
-         * <p>
-         * Create a new undo action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+	/**
+	 * <p>
+	 * Action to undo an {@link ImageOperation}.
+	 * </p>
+	 *
+	 * @see EditableImage#undo()
+	 */
+	public class UndoAction extends ImageAction {
 
-        /**
-         * <p>
-         * Callback for when the undo action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the UndoAction is triggered. It undoes
-         * the most recently applied operation.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().undo();
-            target.repaint();
-            target.getParent().revalidate();
-        }
-    }
+		/**
+		 * <p>
+		 * Create a new undo action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-    /**
-     * <p>
-     * Action to redo an {@link ImageOperation}.
-     * </p>
-     *
-     * @see EditableImage#redo()
-     */
-    public class RedoAction extends ImageAction {
+		/**
+		 * <p>
+		 * Callback for when the undo action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the UndoAction is triggered. It undoes
+		 * the most recently applied operation.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().undo();
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
 
-        /**
-         * <p>
-         * Create a new redo action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+	/**
+	 * <p>
+	 * Action to redo an {@link ImageOperation}.
+	 * </p>
+	 *
+	 * @see EditableImage#redo()
+	 */
+	public class RedoAction extends ImageAction {
 
-        /**
-         * <p>
-         * Callback for when the redo action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the RedoAction is triggered. It redoes
-         * the most recently undone operation.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().redo();
-            target.repaint();
-            target.getParent().revalidate();
-        }
-    }
+		/**
+		 * <p>
+		 * Create a new redo action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		/**
+		 * <p>
+		 * Callback for when the redo action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the RedoAction is triggered. It redoes
+		 * the most recently undone operation.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().redo();
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+
+	public class FlipVertical extends ImageAction {
+
+		public FlipVertical(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ImageFlip(1));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+
+	}
+
+	public class FlipHorizontal extends ImageAction {
+
+		public FlipHorizontal(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ImageFlip(0));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
 
 }
 
