@@ -124,8 +124,6 @@ public class FilterActions {
         }
 
     }
-
-
     public class SharpenFilterAction extends ImageAction{
 
         public SharpenFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -135,7 +133,7 @@ public class FilterActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-           // target.getImage().apply(new SharpenFilter());
+            //target.getImage().apply(new SharpenFilter());
             target.repaint();
             target.getParent().revalidate();
         }
@@ -195,7 +193,6 @@ public class FilterActions {
                 radius = radiusModel.getNumber().intValue();
             }
 
-            // Create and apply the filter
             target.getImage().apply(new GaussianBlur(radius));
             target.repaint();
             target.getParent().revalidate();
