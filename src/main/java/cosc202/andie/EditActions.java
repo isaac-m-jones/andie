@@ -25,127 +25,190 @@ import javax.swing.*;
  */
 public class EditActions {
 
-    /**
-     * A list of actions for the Edit menu.
-     */
-    protected ArrayList<Action> actions;
+	/**
+	 * A list of actions for the Edit menu.
+	 */
+	protected ArrayList<Action> actions;
 
-    /**
-     * <p>
-     * Create a set of Edit menu actions.
-     * </p>
-     */
-    public EditActions() {
-        actions = new ArrayList<>();
-        actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
-    }
+	/**
+	 * <p>
+	 * Create a set of Edit menu actions.
+	 * </p>
+	 */
+	public EditActions() {
+		actions = new ArrayList<>();
+		actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
+		actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+		actions.add(new RotateRight("Rotate right", null, "Rotate 90 degrees right", null));
+		actions.add(new RotateLeft("Rotate left", null, "Rotate 90 degrees left", null));
+		actions.add(new Resize("Resize", null, "Resize image", null));
+	}
 
-    /**
-     * <p>
-     * Create a menu containing the list of Edit actions.
-     * </p>
-     *
-     * @return The edit menu UI element.
-     */
-    public JMenu createMenu() {
-        JMenu editMenu = new JMenu("Edit");
+	/**
+	 * <p>
+	 * Create a menu containing the list of Edit actions.
+	 * </p>
+	 *
+	 * @return The edit menu UI element.
+	 */
+	public JMenu createMenu() {
+		JMenu editMenu = new JMenu("Edit");
 
-        for (Action action : actions) {
-            editMenu.add(new JMenuItem(action));
-        }
+		for (Action action : actions) {
+			editMenu.add(new JMenuItem(action));
+		}
 
-        return editMenu;
-    }
+		return editMenu;
+	}
 
-    /**
-     * <p>
-     * Action to undo an {@link ImageOperation}.
-     * </p>
-     *
-     * @see EditableImage#undo()
-     */
-    public class UndoAction extends ImageAction {
+	/**
+	 * <p>
+	 * Action to undo an {@link ImageOperation}.
+	 * </p>
+	 *
+	 * @see EditableImage#undo()
+	 */
+	public class UndoAction extends ImageAction {
 
-        /**
-         * <p>
-         * Create a new undo action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		/**
+		 * <p>
+		 * Create a new undo action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        /**
-         * <p>
-         * Callback for when the undo action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the UndoAction is triggered. It undoes
-         * the most recently applied operation.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().undo();
-            target.repaint();
-            target.getParent().revalidate();
-        }
-    }
+		/**
+		 * <p>
+		 * Callback for when the undo action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the UndoAction is triggered. It undoes
+		 * the most recently applied operation.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().undo();
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
 
-    /**
-     * <p>
-     * Action to redo an {@link ImageOperation}.
-     * </p>
-     *
-     * @see EditableImage#redo()
-     */
-    public class RedoAction extends ImageAction {
+	/**
+	 * <p>
+	 * Action to redo an {@link ImageOperation}.
+	 * </p>
+	 *
+	 * @see EditableImage#redo()
+	 */
+	public class RedoAction extends ImageAction {
 
-        /**
-         * <p>
-         * Create a new redo action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		/**
+		 * <p>
+		 * Create a new redo action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        /**
-         * <p>
-         * Callback for when the redo action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the RedoAction is triggered. It redoes
-         * the most recently undone operation.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().redo();
-            target.repaint();
-            target.getParent().revalidate();
-        }
-    }
+		/**
+		 * <p>
+		 * Callback for when the redo action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the RedoAction is triggered. It redoes
+		 * the most recently undone operation.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().redo();
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
 
+	public class Resize extends ImageAction {
+
+		Resize(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			int scale = 100;
+
+			// Determine the radius - ask the user.
+			// Pop-up dialog box to ask for the radius value.
+			SpinnerNumberModel scaleModel = new SpinnerNumberModel(100, 10, 1000, 5);
+			JSpinner radiusSpinner = new JSpinner(scaleModel);
+			int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter resize scale (%)", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+			// Check the return value from the dialog box.
+			if (option == JOptionPane.CANCEL_OPTION) {
+				return;
+			} else if (option == JOptionPane.OK_OPTION) {
+				scale = scaleModel.getNumber().intValue();
+			}
+
+			target.getImage().apply(new ImageResize(scale));
+			target.repaint();
+			target.getParent().revalidate();
+
+//            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+		}
+
+	}
+
+	public class RotateRight extends ImageAction {
+
+		public RotateRight(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(1));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+	
+	public class RotateLeft extends ImageAction {
+
+		public RotateLeft(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(0));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+	
 }
 
-//isaac merge task

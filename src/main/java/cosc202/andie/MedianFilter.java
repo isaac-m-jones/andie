@@ -19,7 +19,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
     
     @Override
     public BufferedImage apply(BufferedImage input) {
-        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+    BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
          int kernSize = 2*radius +1;
          
         for (int y = radius; y < input.getHeight()-radius; ++y) {

@@ -39,8 +39,10 @@ public class FilterActions {
         actions = new ArrayList<>();
         actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
         actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_M));
-        //actions.add(new MedianFilterAction("Median filter", null, "Apply a median filter", KeyEvent.VK_M));
+        actions.add(new MedianFilterAction("Median filter", null, "Apply a median filter", KeyEvent.VK_M));
         actions.add(new GaussianBlurAction("Gauassian blur",null,"Apply a gauassian blur",KeyEvent.VK_M));
+       
+
     }
 
     /**
@@ -137,23 +139,38 @@ public class FilterActions {
         }
         
     }
-//    public class MedianFilterAction extends ImageAction{
-//
-//        public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-//            super(name, icon, desc, mnemonic);
-//        }
-//
-//        @Override
-//        public void actionPerformed(ActionEvent e) {
-//            target.getImage().apply(new MedianFilter());
-//            target.repaint();
-//            target.getParent().revalidate();
+   public class MedianFilterAction extends ImageAction{
+
+        public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+        
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int radius = 1;
+
+            // Pop-up dialog box to ask for the radius value.
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 5, 1);
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                radius = radiusModel.getNumber().intValue();
+            }
+            
+            target.getImage().apply(new MedianFilter(radius));
+            target.repaint();
+            target.getParent().revalidate();
 ////throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-//        }
-//        
-//        
-//    }
-//    
+        }
+        
+        
+    }
+    
     public class GaussianBlurAction extends ImageAction{
 
         public GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -162,11 +179,10 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            
              int radius = 1;
 
             // Pop-up dialog box to ask for the radius value.
-            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 5, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
             int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
@@ -181,7 +197,9 @@ public class FilterActions {
             target.repaint();
             target.getParent().revalidate();
     //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
         }
         
     }
+
 }
