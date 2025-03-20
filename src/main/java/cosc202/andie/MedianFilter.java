@@ -12,23 +12,28 @@ package cosc202.andie;
 import java.awt.image.*;
 import java.util.*;
 public class MedianFilter implements ImageOperation, java.io.Serializable {
-
+    private int radius;
+    public MedianFilter(int radius){
+        this.radius = radius;
+    }
+    
     @Override
     public BufferedImage apply(BufferedImage input) {
         BufferedImage output = input;
+         int kernSize = 2*radius +1;
          
-         
-        for (int y = 0; y < input.getHeight()-3; ++y) {
-            for (int x = 0; x < input.getWidth()-3; ++x) {
-                int[] a = new int[9];
-                int[] r = new int[9];
-                int[] g = new int[9];
-                int[] b = new int[9];
-               
+        for (int y = radius; y < input.getHeight()-radius; ++y) {
+            for (int x = radius; x < input.getWidth()-radius; ++x) {
+                int[] a = new int[kernSize*kernSize];
+                int[] r = new int[kernSize*kernSize];
+                int[] g = new int[kernSize*kernSize];
+                int[] b = new int[kernSize*kernSize];
+               //System.out.println(kernSize/2);
                 int count =0;
-                for(int i=0;i<=2;i++){
-                    for(int j=0;j<=2;j++){
-                int argb = input.getRGB(x, y);
+                for(int i=-kernSize/2;i<=kernSize/2;i++){
+                    for(int j=-kernSize/2;j<=kernSize/2;j++){
+                int argb = input.getRGB(x+j, y+i);
+               
                  a[count] = (argb & 0xFF000000) >>> 24;
                  r[count] = (argb & 0x00FF0000) >> 16;
                  g[count] = (argb & 0x0000FF00) >> 8;
@@ -40,7 +45,8 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                 Arrays.sort(r);
                 Arrays.sort(g);
                 Arrays.sort(b);
-                int argb = (a[5] << 24) | (r[5] << 16) | (g[5] << 8) | b[5];
+                int medianNum =a.length/2;
+                int argb = (a[medianNum] << 24) | (r[medianNum] << 16) | (g[medianNum] << 8) | b[medianNum];
                 output.setRGB(x, y, argb);
                 
                
@@ -51,7 +57,6 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                 
             }
         }
-
         return output;
     }
         // throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
