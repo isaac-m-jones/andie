@@ -20,19 +20,24 @@ private int radius;
     @Override
     public BufferedImage apply(BufferedImage input) {
        int size = (2 * radius + 1) * (2 * radius + 1); 
-       double sd = radius/3;
+       double sum =0;
+       float sd = (float) (radius/3.0);
        float[] array = new float[size];
        int count =0;
-        for(int i =-radius;i<=radius;i++){
-           for(int j =-radius;j<=radius;j++){
-              double num = 1/Math.PI*Math.pow(sd/3,2)*Math.exp(-((Math.pow(i,2)+Math.pow(j,2))/2*Math.pow(sd/3,2)));
-              System.out.println(num);
-               array[count] =(float) num;
+       System.out.println(sd);
+
+ 
+        for(int y =-radius;y<=radius;y++){
+           for(int x =-radius;x<=radius;x++){
            
+            double num = 1.0/(2*Math.PI*Math.pow(sd,2))*Math.exp(-((Math.pow(Math.abs(x),2)+Math.pow(Math.abs(y),2))/Math.pow(2*sd,2)));
+              num = num/1.5;
+               array[count] =(float) num;
+               sum +=num;
+               System.out.println("X "+ x + " y " + y + " Num "+ num);
            }
        }
-        //float[] array = {0,0.011F,0,0.011F,0.957F,0.011F,0,0.011F,0};
-                        
+      
        
 
         Kernel kernel = new Kernel((2 * radius + 1),(2 * radius + 1), array);
