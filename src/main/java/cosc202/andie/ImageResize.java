@@ -1,0 +1,49 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package cosc202.andie;
+
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.Serializable;
+
+/**
+ *
+ * @author isaacjones
+ */
+public class ImageResize implements ImageOperation, Serializable {
+
+	private int scale;
+
+	public ImageResize(int scale) {
+		this.scale = scale;
+	}
+
+	public ImageResize() {
+		scale = 100;
+	}
+
+	@Override
+	public BufferedImage apply(BufferedImage input) {
+
+		int newWidth = input.getWidth() * scale / 100;
+		int newHeight = input.getHeight() * scale / 100;
+
+		Image scaledImage;
+
+		if (scale < 100) {
+			scaledImage = input.getScaledInstance(newWidth, newHeight, Image.SCALE_AREA_AVERAGING);
+		} else {
+			scaledImage = input.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
+		}
+
+		BufferedImage result = new BufferedImage(scaledImage.getWidth(null), scaledImage.getHeight(null), BufferedImage.TYPE_INT_ARGB);
+
+		Graphics2D g = result.createGraphics();
+		g.drawImage(scaledImage, 0, 0, null);
+
+		return result;
+	}
+}
