@@ -39,6 +39,8 @@ public class EditActions {
 		actions = new ArrayList<>();
 		actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
 		actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+		actions.add(new RotateRight("Rotate right", null, "Rotate 90 degrees right", null));
+		actions.add(new RotateLeft("Rotate left", null, "Rotate 90 degrees left", null));
 		actions.add(new Resize("Resize", null, "Resize image", null));
 	}
 
@@ -180,4 +182,33 @@ public class EditActions {
 
 	}
 
+	public class RotateRight extends ImageAction {
+
+		public RotateRight(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(1));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+	
+	public class RotateLeft extends ImageAction {
+
+		public RotateLeft(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(0));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+	
 }
+
