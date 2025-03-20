@@ -30,14 +30,18 @@ private int radius;
         for(int y =-radius;y<=radius;y++){
            for(int x =-radius;x<=radius;x++){
            
-            double num = 1.0/(2*Math.PI*Math.pow(sd,2))*Math.exp(-((Math.pow(Math.abs(x),2)+Math.pow(Math.abs(y),2))/Math.pow(2*sd,2)));
-              num = num/1.5;
+            double num = (1.0/(2*Math.PI*Math.pow(sd,2)))*Math.exp(-((Math.pow(Math.abs(x),2)+Math.pow(Math.abs(y),2))/(2*Math.pow(sd,2))));
+             
                array[count] =(float) num;
-               sum +=num;
-               System.out.println("X "+ x + " y " + y + " Num "+ num);
+               sum += num;
+               count++;
            }
        }
-      
+        for(int i =0;i<array.length;i++){
+            array[i] /= sum;
+            System.out.println(" Num "+ array[i]);
+
+        }
        
 
         Kernel kernel = new Kernel((2 * radius + 1),(2 * radius + 1), array);
