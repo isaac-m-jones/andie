@@ -39,7 +39,7 @@ private int radius;
        }
         for(int i =0;i<array.length;i++){
             array[i] /= sum;
-            System.out.println(" Num "+ array[i]);
+            
 
         }
        
