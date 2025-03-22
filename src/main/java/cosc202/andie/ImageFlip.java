@@ -5,6 +5,7 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -23,6 +24,11 @@ public class ImageFlip implements ImageOperation {
 
 	@Override
 	public BufferedImage apply(BufferedImage input) {
+
+		if (input == null) {
+			JOptionPane.showMessageDialog(null, "No image open", "No image open", JOptionPane.ERROR_MESSAGE);
+			return null;
+		}
 
 		BufferedImage result = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
 
