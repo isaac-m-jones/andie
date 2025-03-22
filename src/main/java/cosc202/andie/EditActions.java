@@ -39,9 +39,9 @@ public class EditActions {
 		actions = new ArrayList<>();
 		actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
 		actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
-		actions.add(new RotateRight("Rotate right", null, "Rotate 90 degrees right", null));
-		actions.add(new RotateLeft("Rotate left", null, "Rotate 90 degrees left", null));
-		actions.add(new Resize("Resize", null, "Resize image", null));
+		actions.add(new FlipVertical("Flip Vertically", null, "Flip Vertically", null));
+		actions.add(new FlipHorizontal("Flip Horizontally", null, "Flip Horizontally", null));
+
 	}
 
 	/**
@@ -149,6 +149,35 @@ public class EditActions {
 		}
 	}
 
+	public class FlipVertical extends ImageAction {
+
+		public FlipVertical(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ImageFlip(1));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+
+	}
+
+	public class FlipHorizontal extends ImageAction {
+
+		public FlipHorizontal(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ImageFlip(0));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+
 	public class Resize extends ImageAction {
 
 		Resize(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -212,3 +241,4 @@ public class EditActions {
 	
 }
 
+//isaac merge task
