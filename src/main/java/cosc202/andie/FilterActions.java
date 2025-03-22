@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.EventQueue;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -118,9 +119,13 @@ public class FilterActions {
             }
 
             // Create and apply the filter
+            try{
             target.getImage().apply(new MeanFilter(radius));
             target.repaint();
             target.getParent().revalidate();
+            }catch(java.lang.NullPointerException np){
+                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                }
         }
 
     }
@@ -133,9 +138,13 @@ public class FilterActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-            //target.getImage().apply(new SharpenFilter());
+            try{
+            target.getImage().apply(new SharpenFilter());
             target.repaint();
             target.getParent().revalidate();
+            }catch(java.lang.NullPointerException np){
+                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                }
         }
         
     }
@@ -161,10 +170,13 @@ public class FilterActions {
             } else if (option == JOptionPane.OK_OPTION) {
                 radius = radiusModel.getNumber().intValue();
             }
-            
-            target.getImage().apply(new MedianFilter(radius));
-            target.repaint();
-            target.getParent().revalidate();
+            try{
+                target.getImage().apply(new MedianFilter(radius));
+                target.repaint();
+                target.getParent().revalidate();
+                }catch(java.lang.NullPointerException np){
+                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                }
 ////throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
         }
         
@@ -192,10 +204,13 @@ public class FilterActions {
             } else if (option == JOptionPane.OK_OPTION) {
                 radius = radiusModel.getNumber().intValue();
             }
-
-            target.getImage().apply(new GaussianBlur(radius));
-            target.repaint();
-            target.getParent().revalidate();
+            try{
+                target.getImage().apply(new GaussianBlur(radius));
+                target.repaint();
+                target.getParent().revalidate();
+                }catch(java.lang.NullPointerException np){
+                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                }
     //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 
         }
