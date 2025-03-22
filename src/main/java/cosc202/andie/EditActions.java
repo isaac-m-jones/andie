@@ -39,6 +39,9 @@ public class EditActions {
 		actions = new ArrayList<>();
 		actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
 		actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+		actions.add(new Resize("Resize", null, "Resize Image", null));
+		actions.add(new RotateRight("Rotate Right", null, "Rotate 90 degrees right", null));
+		actions.add(new RotateLeft("Rotate Left", null, "Rotate 90 degrees left", null));
 		actions.add(new FlipVertical("Flip Vertically", null, "Flip Vertically", null));
 		actions.add(new FlipHorizontal("Flip Horizontally", null, "Flip Horizontally", null));
 
