@@ -24,25 +24,18 @@ public class ImageFlip implements ImageOperation {
 	@Override
 	public BufferedImage apply(BufferedImage input) {
 
-		BufferedImage result;
-		
-		if (flipDirection == 1) {
-			result = input;
-			for (int x = 0; x < input.getWidth(); x++) {
-				for (int y = 0; y < input.getHeight(); y++) {
-					int pixel = input.getRGB(x, y);
+		BufferedImage result = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
+
+		for (int x = 0; x < input.getWidth(); x++) {
+			for (int y = 0; y < input.getHeight(); y++) {
+				int pixel = input.getRGB(x, y);
+				if (flipDirection == 1) {
 					result.setRGB(x, input.getHeight() - 1 - y, pixel);
-				}
-			}
-			
-		} else {
-			result = input;
-			for (int x = 0; x < input.getWidth(); x++) {
-				for (int y = 0; y < input.getHeight(); y++) {
-					int pixel = input.getRGB(x, y);
+				} else {
 					result.setRGB(input.getWidth() - 1 - x, y, pixel);
 				}
 			}
+
 		}
 
 		return result;
