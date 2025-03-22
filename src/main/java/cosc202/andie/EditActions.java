@@ -178,6 +178,67 @@ public class EditActions {
 		}
 	}
 
+	public class Resize extends ImageAction {
+
+		Resize(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			int scale = 100;
+
+			// Determine the radius - ask the user.
+			// Pop-up dialog box to ask for the radius value.
+			SpinnerNumberModel scaleModel = new SpinnerNumberModel(100, 10, 1000, 5);
+			JSpinner radiusSpinner = new JSpinner(scaleModel);
+			int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter resize scale (%)", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+			// Check the return value from the dialog box.
+			if (option == JOptionPane.CANCEL_OPTION) {
+				return;
+			} else if (option == JOptionPane.OK_OPTION) {
+				scale = scaleModel.getNumber().intValue();
+			}
+
+			target.getImage().apply(new ImageResize(scale));
+			target.repaint();
+			target.getParent().revalidate();
+
+//            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+		}
+
+	}
+
+	public class RotateRight extends ImageAction {
+
+		public RotateRight(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(1));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+	
+	public class RotateLeft extends ImageAction {
+
+		public RotateLeft(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(0));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
+	
 }
 
 //isaac merge task
