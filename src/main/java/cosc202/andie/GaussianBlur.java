@@ -24,7 +24,7 @@ private int radius;
        float sd = (float) (radius/3.0);
        float[] array = new float[size];
        int count =0;
-       System.out.println(sd);
+       
 
  
         for(int y =-radius;y<=radius;y++){
