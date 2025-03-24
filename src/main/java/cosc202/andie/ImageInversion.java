@@ -1,6 +1,7 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import javax.swing.JOptionPane;
 
 /**
  * <p>
@@ -49,6 +50,11 @@ public class ImageInversion implements ImageOperation, java.io.Serializable {
      */
     @Override
     public BufferedImage apply(BufferedImage input) {
+		
+		if (input == null) {
+			JOptionPane.showMessageDialog(null, "Please open an image first.", "Warning", JOptionPane.ERROR_MESSAGE);
+			return null;
+		}
 
         for (int y = 0; y < input.getHeight(); ++y) {
             for (int x = 0; x < input.getWidth(); ++x) {

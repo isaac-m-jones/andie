@@ -26,7 +26,7 @@ public class ImageFlip implements ImageOperation {
 	public BufferedImage apply(BufferedImage input) {
 
 		if (input == null) {
-			JOptionPane.showMessageDialog(null, "Please open an image", "Warning", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Please open an image first.", "Warning", JOptionPane.ERROR_MESSAGE);
 			return null;
 		}
 
