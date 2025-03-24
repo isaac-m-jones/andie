@@ -8,6 +8,7 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -27,6 +28,11 @@ public class ImageResize implements ImageOperation, Serializable {
 
 	@Override
 	public BufferedImage apply(BufferedImage input) {
+
+		if (input == null) {
+			JOptionPane.showMessageDialog(null, "Please open an image first.", "Warning", JOptionPane.ERROR_MESSAGE);
+			return null;
+		}
 
 		int newWidth = input.getWidth() * scale / 100;
 		int newHeight = input.getHeight() * scale / 100;
