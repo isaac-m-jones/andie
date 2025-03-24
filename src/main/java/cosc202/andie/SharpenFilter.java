@@ -19,6 +19,14 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
     }
 
     @Override
+    /*
+    Sharpen filter applies a sharp look to an image 
+    
+    The sharpen filter is implemented through a convolution 
+    @param input the image passed through 
+    @return the image with a sharpen filter applied 
+    */
+    
     public BufferedImage apply(BufferedImage input) {
         int size = 3;
         float[] array ={0,-1/2.0f,0,

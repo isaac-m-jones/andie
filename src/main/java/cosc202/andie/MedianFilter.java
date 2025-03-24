@@ -18,6 +18,14 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
     }
     
     @Override
+    /*
+    Median filter applies a blur like effect to the image 
+    the radius passed through determines how strong the blur is 
+    
+    @param input the image passed through
+    @return the image with the median filter applied 
+    
+    */
     public BufferedImage apply(BufferedImage input) {
     BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
          int kernSize = 2*radius +1;

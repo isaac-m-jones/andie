@@ -11,6 +11,8 @@ package cosc202.andie;
 import java.lang.Math;
 import java.awt.image.*;
 import java.util.*;
+
+
 public class GaussianBlur implements ImageOperation, java.io.Serializable  {
 private int radius;
     public GaussianBlur(int radius){
@@ -18,6 +20,15 @@ private int radius;
     }
     
     @Override
+    /*
+    Apply applys a gaussian blur to the image 
+    
+     the gaussian blur is implemented through a convolution where the radius determines the strength of the blur 
+    
+    @param Input the image being passed through 
+    @return The image with the gaussian blur applied 
+    */
+    
     public BufferedImage apply(BufferedImage input) {
        int size = (2 * radius + 1) * (2 * radius + 1); 
        double sum =0;
