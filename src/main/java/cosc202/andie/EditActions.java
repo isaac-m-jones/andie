@@ -42,6 +42,7 @@ public class EditActions {
 		actions.add(new Resize("Resize", null, "Resize Image", null));
 		actions.add(new RotateRight("Rotate Right", null, "Rotate 90 degrees right", null));
 		actions.add(new RotateLeft("Rotate Left", null, "Rotate 90 degrees left", null));
+		actions.add(new RotateFull("Rotate 180 degrees", null, "Rotate 180 degrees", null));
 		actions.add(new FlipVertical("Flip Vertically", null, "Flip Vertically", null));
 		actions.add(new FlipHorizontal("Flip Horizontally", null, "Flip Horizontally", null));
 
@@ -242,6 +243,19 @@ public class EditActions {
 		}
 	}
 	
+	public class RotateFull extends ImageAction {
+
+		public RotateFull(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new RotateImage(0));
+			target.getImage().apply(new RotateImage(0));
+			target.repaint();
+			target.getParent().revalidate();
+		}
+	}
 }
 
-//isaac merge task
