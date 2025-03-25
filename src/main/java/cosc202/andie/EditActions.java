@@ -3,6 +3,7 @@ package cosc202.andie;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -25,6 +26,8 @@ import javax.swing.*;
  */
 public class EditActions {
 
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+
 	/**
 	 * A list of actions for the Edit menu.
 	 */
@@ -37,14 +40,14 @@ public class EditActions {
 	 */
 	public EditActions() {
 		actions = new ArrayList<>();
-		actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-		actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
-		actions.add(new Resize("Resize", null, "Resize Image", null));
-		actions.add(new RotateRight("Rotate Right", null, "Rotate 90 degrees right", null));
-		actions.add(new RotateLeft("Rotate Left", null, "Rotate 90 degrees left", null));
-		actions.add(new RotateFull("Rotate 180 degrees", null, "Rotate 180 degrees", null));
-		actions.add(new FlipVertical("Flip Vertically", null, "Flip Vertically", null));
-		actions.add(new FlipHorizontal("Flip Horizontally", null, "Flip Horizontally", null));
+		actions.add(new UndoAction(bundle.getString("UNDO"), null, bundle.getString("UNDO"), KeyEvent.VK_Z));
+		actions.add(new RedoAction(bundle.getString("REDO"), null, bundle.getString("REDO"), KeyEvent.VK_Y));
+		actions.add(new Resize(bundle.getString("RESIZE"), null, bundle.getString("RESIZE IMAGE"), null));
+		actions.add(new RotateRight(bundle.getString("ROTATE RIGHT"), null, bundle.getString("ROTATE 90 DEGREES RIGHT"), null));
+		actions.add(new RotateLeft(bundle.getString("ROTATE LEFT"), null, bundle.getString("ROTATE 90 DEGREES LEFT"), null));
+		actions.add(new RotateFull(bundle.getString("ROTATE 180 DEGREES"), null, bundle.getString("ROTATE 180 DEGREES"), null));
+		actions.add(new FlipVertical(bundle.getString("FLIP VERTICALLY"), null, bundle.getString("FLIP VERTICALLY"), null));
+		actions.add(new FlipHorizontal(bundle.getString("FLIP HORIZONTALLY"), null, bundle.getString("FLIP HORIZONTALLY"), null));
 
 	}
 
@@ -56,7 +59,7 @@ public class EditActions {
 	 * @return The edit menu UI element.
 	 */
 	public JMenu createMenu() {
-		JMenu editMenu = new JMenu("Edit");
+		JMenu editMenu = new JMenu(bundle.getString("EDIT"));
 
 		for (Action action : actions) {
 			editMenu.add(new JMenuItem(action));
@@ -197,7 +200,7 @@ public class EditActions {
 			// Pop-up dialog box to ask for the radius value.
 			SpinnerNumberModel scaleModel = new SpinnerNumberModel(100, 10, 1000, 5);
 			JSpinner radiusSpinner = new JSpinner(scaleModel);
-			int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter resize scale (%)", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+			int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("ENTER RESIZE SCALE (%)"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
 			// Check the return value from the dialog box.
 			if (option == JOptionPane.CANCEL_OPTION) {

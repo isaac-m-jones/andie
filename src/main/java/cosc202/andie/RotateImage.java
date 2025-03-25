@@ -5,13 +5,17 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
+import util.LanguageUtil;
 
 /**
  *
  * @author isaacjones
  */
 public class RotateImage implements ImageOperation {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	/**
 	 * direction 1 for right, 0 for left
@@ -35,7 +39,7 @@ public class RotateImage implements ImageOperation {
 	public BufferedImage apply(BufferedImage input) {
 
 		if (input == null) {
-			JOptionPane.showMessageDialog(null, "Please open an image first.", "Warning", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.ERROR_MESSAGE);
 			return null;
 		}
 

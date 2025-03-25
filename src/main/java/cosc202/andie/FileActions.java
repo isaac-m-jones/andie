@@ -7,6 +7,7 @@ import java.io.File;
 import javax.swing.*;
 import javax.imageio.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -27,7 +28,12 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  * @author Steven Mills
  * @version 1.0
  */
+
+/*my nuts are itchy
+*/
 public class FileActions {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * A list of actions for the File menu.
@@ -41,11 +47,11 @@ public class FileActions {
      */
     public FileActions() {
         actions = new ArrayList<>();
-        actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
-        actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
-        actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
-        actions.add(new FileExportAction("Export", null, "Export Image,", KeyEvent.VK_E));
-        actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
+        actions.add(new FileOpenAction(bundle.getString("OPEN"), null, bundle.getString("OPEN A FILE"), KeyEvent.VK_O));
+        actions.add(new FileSaveAction(bundle.getString("SAVE"), null, bundle.getString("SAVE THE FILE"), KeyEvent.VK_S));
+        actions.add(new FileSaveAsAction(bundle.getString("SAVE AS"), null, bundle.getString("SAVE A COPY"), KeyEvent.VK_A));
+        actions.add(new FileExportAction(bundle.getString("EXPORT"), null, bundle.getString("EXPORT IMAGE,"), KeyEvent.VK_E));
+        actions.add(new FileExitAction(bundle.getString("EXIT"), null, bundle.getString("EXIT THE PROGRAM"), 0));
     }
 
     /**
@@ -56,7 +62,7 @@ public class FileActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("File");
+        JMenu fileMenu = new JMenu(bundle.getString("FILE"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));

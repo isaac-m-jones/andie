@@ -3,11 +3,13 @@ package cosc202.andie;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -29,6 +31,8 @@ import javax.swing.JMenuItem;
  * @version 1.0
  */
 public class ColourActions {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 //will
     /**
      * A list of actions for the Colour menu.
@@ -42,8 +46,8 @@ public class ColourActions {
      */
     public ColourActions() {
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
-        actions.add(new ImageInversionAction("Invert image", null, "Invert image", KeyEvent.VK_I));
+        actions.add(new ConvertToGreyAction(bundle.getString("GREYSCALE"), null, bundle.getString("CONVERT TO GREYSCALE"), KeyEvent.VK_G));
+        actions.add(new ImageInversionAction(bundle.getString("INVERT IMAGE"), null, bundle.getString("INVERT IMAGE"), KeyEvent.VK_I));
     }
 
     /**
@@ -54,7 +58,7 @@ public class ColourActions {
      * @return The colour menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Colour");
+        JMenu fileMenu = new JMenu(bundle.getString("COLOUR"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));

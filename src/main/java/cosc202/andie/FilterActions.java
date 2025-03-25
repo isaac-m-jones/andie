@@ -4,6 +4,7 @@ import java.awt.EventQueue;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -26,6 +27,8 @@ import javax.swing.*;
  */
 public class FilterActions {
 
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+
     /**
      * A list of actions for the Filter menu.
      */
@@ -38,10 +41,10 @@ public class FilterActions {
      */
     public FilterActions() {
         actions = new ArrayList<>();
-        actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
-        actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_M));
-        actions.add(new MedianFilterAction("Median filter", null, "Apply a median filter", KeyEvent.VK_M));
-        actions.add(new GaussianBlurAction("Gauassian blur",null,"Apply a gauassian blur",KeyEvent.VK_M));
+        actions.add(new MeanFilterAction(bundle.getString("MEAN FILTER"), null, bundle.getString("APPLY A MEAN FILTER"), KeyEvent.VK_M));
+        actions.add(new SharpenFilterAction(bundle.getString("SHARPEN FILTER"), null, bundle.getString("APPLY A SHARPEN FILTER"), KeyEvent.VK_M));
+        actions.add(new MedianFilterAction(bundle.getString("MEDIAN FILTER"), null, bundle.getString("APPLY A MEDIAN FILTER"), KeyEvent.VK_M));
+        actions.add(new GaussianBlurAction(bundle.getString("GAUASSIAN BLUR"),null,bundle.getString("APPLY A GAUASSIAN BLUR"),KeyEvent.VK_M));
        
 
     }
@@ -54,7 +57,7 @@ public class FilterActions {
      * @return The filter menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Filter");
+        JMenu fileMenu = new JMenu(bundle.getString("FILTER"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -109,7 +112,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("ENTER FILTER RADIUS"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -124,7 +127,7 @@ public class FilterActions {
             target.repaint();
             target.getParent().revalidate();
             }catch(java.lang.NullPointerException np){
-                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                  int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"),null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
                 }
         }
 
@@ -143,7 +146,7 @@ public class FilterActions {
             target.repaint();
             target.getParent().revalidate();
             }catch(java.lang.NullPointerException np){
-                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                  int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"),null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
                 }
         }
         
@@ -162,7 +165,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 5, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("ENTER FILTER RADIUS"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -175,7 +178,7 @@ public class FilterActions {
                 target.repaint();
                 target.getParent().revalidate();
                 }catch(java.lang.NullPointerException np){
-                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                  int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"),null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
                 }
 ////throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
         }
@@ -196,7 +199,7 @@ public class FilterActions {
             // Pop-up dialog box to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 5, 1);
             JSpinner radiusSpinner = new JSpinner(radiusModel);
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("ENTER FILTER RADIUS"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Check the return value from the dialog box.
             if (option == JOptionPane.CANCEL_OPTION) {
@@ -209,7 +212,7 @@ public class FilterActions {
                 target.repaint();
                 target.getParent().revalidate();
                 }catch(java.lang.NullPointerException np){
-                  int error = JOptionPane.showOptionDialog(null, "Please open an Image before using a filter",null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+                  int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"),null , JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
                 }
     //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 

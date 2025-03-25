@@ -1,7 +1,9 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -23,6 +25,8 @@ import javax.swing.JOptionPane;
  * @version 1.0
  */
 public class ImageInversion implements ImageOperation, java.io.Serializable {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * <p>
@@ -52,7 +56,7 @@ public class ImageInversion implements ImageOperation, java.io.Serializable {
     public BufferedImage apply(BufferedImage input) {
 		
 		if (input == null) {
-			JOptionPane.showMessageDialog(null, "Please open an image first.", "Warning", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.ERROR_MESSAGE);
 			return null;
 		}
 

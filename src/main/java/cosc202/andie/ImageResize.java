@@ -8,13 +8,17 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
+import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
+import util.LanguageUtil;
 
 /**
  *
  * @author isaacjones
  */
 public class ImageResize implements ImageOperation, Serializable {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	private int scale;
 
@@ -30,7 +34,7 @@ public class ImageResize implements ImageOperation, Serializable {
 	public BufferedImage apply(BufferedImage input) {
 
 		if (input == null) {
-			JOptionPane.showMessageDialog(null, "Please open an image first.", "Warning", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.ERROR_MESSAGE);
 			return null;
 		}
 
