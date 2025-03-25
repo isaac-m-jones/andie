@@ -2,7 +2,11 @@ package cosc202.andie;
 
 import java.util.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import javax.swing.*;
+import javax.imageio.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  * <p>
@@ -40,6 +44,7 @@ public class FileActions {
         actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
         actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
         actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
+        actions.add(new FileExportAction("Export", null, "Export Image,", KeyEvent.VK_E));
         actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
     }
 
@@ -214,6 +219,35 @@ public class FileActions {
             }
         }
 
+    }
+    
+    public class FileExportAction extends ImageAction {
+        FileExportAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        super(name, icon, desc, mnemonic);
+        }
+        
+        @Override
+        public void actionPerformed(ActionEvent e){
+            JFileChooser fileChooser = new JFileChooser();
+            int result = fileChooser.showSaveDialog(target);
+            
+
+            
+            if(result == JFileChooser.APPROVE_OPTION){
+                try{
+                    String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                    File file = new File(imageFilepath);
+                    String withExtension = fileChooser.getSelectedFile().getAbsolutePath() + ".png";
+                    File extFile = new File(withExtension);
+                    
+                    BufferedImage image = target.getImage().getCurrentImage();
+
+                    ImageIO.write(image, "png", extFile); 
+                }catch (Exception ex){
+                    System.exit(1);
+                }
+            }        
+        }
     }
 
     /**
