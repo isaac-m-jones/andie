@@ -253,7 +253,7 @@ public class FileActions {
 					ImageIO.write(image, "png", extFile);
 				} catch (Exception ex) {
 					
-					JOptionPane.showMessageDialog(null, bundle.getString("NO IMAGE TO EXPORT."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 
 				}
 			}
