@@ -11,7 +11,10 @@ package cosc202.andie;
  */
 import java.awt.image.*;
 import java.util.*;
+import util.LanguageUtil;
 public class MedianFilter implements ImageOperation, java.io.Serializable {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
     private int radius;
     public MedianFilter(int radius){
         this.radius = radius;

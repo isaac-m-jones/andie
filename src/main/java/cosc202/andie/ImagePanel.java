@@ -1,7 +1,9 @@
 package cosc202.andie;
 
 import java.awt.*;
+import java.util.ResourceBundle;
 import javax.swing.*;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -22,6 +24,8 @@ import javax.swing.*;
  * @version 1.0
  */
 public class ImagePanel extends JPanel {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 //Josh change 4.7
     /**
      * The image to display in the ImagePanel.

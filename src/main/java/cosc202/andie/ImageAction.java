@@ -1,6 +1,8 @@
 package cosc202.andie;
 
+import java.util.ResourceBundle;
 import javax.swing.*;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -37,6 +39,7 @@ public abstract class ImageAction extends AbstractAction {
      * be performed. This is common to all ImageActions.
      */
     protected static ImagePanel target;
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * <p>

@@ -2,6 +2,7 @@ package cosc202.andie;
 
 import java.awt.image.*;
 import java.util.*;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -24,6 +25,8 @@ import java.util.*;
  * @version 1.0
  */
 public class MeanFilter implements ImageOperation, java.io.Serializable {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * The size of filter to apply. A radius of 1 is a 3x3 filter, a radius of 2

@@ -2,11 +2,13 @@ package cosc202.andie;
 
 import java.awt.BorderLayout;
 import java.awt.Image;
+import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JScrollPane;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -29,6 +31,8 @@ import javax.swing.JScrollPane;
  */
 //Josh
 public class Andie {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * <p>
@@ -56,7 +60,7 @@ public class Andie {
      */
     private static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
-        JFrame frame = new JFrame("ANDIE");
+        JFrame frame = new JFrame(bundle.getString("ANDIE"));
 
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
         frame.setIconImage(image);

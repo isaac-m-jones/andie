@@ -1,6 +1,8 @@
 package cosc202.andie;
 
 import java.awt.image.*;
+import java.util.ResourceBundle;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -22,6 +24,8 @@ import java.awt.image.*;
  * @version 1.0
  */
 public class ConvertToGrey implements ImageOperation, java.io.Serializable {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * <p>

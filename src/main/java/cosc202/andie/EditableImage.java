@@ -4,6 +4,7 @@ import java.util.*;
 import java.io.*;
 import java.awt.image.*;
 import javax.imageio.*;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -34,6 +35,8 @@ import javax.imageio.*;
  * @version 1.0
  */
 class EditableImage {
+
+    private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
     /**
      * The original image. This should never be altered by ANDIE.
