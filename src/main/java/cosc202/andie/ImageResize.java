@@ -34,7 +34,7 @@ public class ImageResize implements ImageOperation, Serializable {
 	public BufferedImage apply(BufferedImage input) {
 
 		if (input == null) {
-			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 			return null;
 		}
 
