@@ -116,7 +116,7 @@ public class FileActions {
 					String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
 					target.getImage().open(imageFilepath);
 				} catch (Exception ex) {
-					System.exit(1);
+					JOptionPane.showMessageDialog(null, bundle.getString("FILE TYPE UNSUPPORTED."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 				}
 			}
 
@@ -167,7 +167,7 @@ public class FileActions {
 			try {
 				target.getImage().save();
 			} catch (Exception ex) {
-				JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(null, bundle.getString("NO IMAGE TO SAVE."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 			}
 		}
 
@@ -219,7 +219,7 @@ public class FileActions {
 					String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
 					target.getImage().saveAs(imageFilepath);
 				} catch (Exception ex) {
-					JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, bundle.getString("NO IMAGE TO SAVE."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		}
@@ -253,7 +253,7 @@ public class FileActions {
 					ImageIO.write(image, "png", extFile);
 				} catch (Exception ex) {
 					
-					JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(null, bundle.getString("NO IMAGE TO EXPORT."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 
 				}
 			}
