@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
 
@@ -65,56 +66,47 @@ public class ColourChannelCycling implements ImageOperation, java.io.Serializabl
 			return null;
 		}
 
-		int width = input.getWidth();
-		int height = input.getHeight();
+		BufferedImage output = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
 
-		BufferedImage output = new BufferedImage(width, height, input.getType());
+		for (int x = 0; x < input.getWidth(); x++) {
+			for (int y = 0; y < input.getHeight(); y++) {
 
-		for (int y = 0; y < height; ++y) {
-			for (int x = 0; x < width; ++x) {
 				int argb = input.getRGB(x, y);
-				int a = (argb & 0xFF000000) >>> 24;
-				int r = (argb & 0x00FF0000) >> 16;
-				int g = (argb & 0x0000FF00) >> 8;
-				int b = (argb & 0x000000FF);
 
-				int newR = r;
-				int newG = g;
-				int newB = b;
+				Color inputColor = new Color(input.getRGB(x, y), true);
+				Color newColor;
 
-				if (cycleMode == 0) {
-					newR = g;
-					newG = b;
-					newB = r;
+				int a = (input.getRGB(x, y) & 0xFF000000) >>> 24;
+				int r = inputColor.getRed();
+				int g = inputColor.getGreen();
+				int b = inputColor.getBlue();
 
-				} else if (cycleMode == 1) { // RGB -> BRG
-					newR = b;
-					newG = r;
-					newB = g;
-
-				} else if (cycleMode == 2) { // RGB -> RBG
-					newR = r;
-					newG = b;
-					newB = g;
-
-				} else if (cycleMode == 3) {// RGB -> BGR
-					newR = b;
-					newG = g;
-					newB = r;
-
-				} else if (cycleMode == 4) { // RGB -> GRB
-					newR = g;
-					newG = r;
-					newB = b;
-
-				} else {
-				} // RGB -> RGB (no change)
-
-				int newArgb = (a << 24) | (newR << 16) | (newG << 8) | newB;
-				output.setRGB(x, y, newArgb);
+				switch (cycleMode) {
+					case 0: // RGB -> GBR
+						newColor = new Color(b, r, g, a);
+						break;
+					case 1: // RGB -> BRG
+						newColor = new Color(g, b, r, a);
+						break;
+					case 2: // RGB -> RBG
+						newColor = new Color(r, b, g, a);
+						break;
+					case 3: // RGB -> BGR
+						newColor = new Color(b, g, r, a);
+						break;
+					case 4: // RGB -> GRB
+						newColor = new Color(g, r, b, a);
+						break;
+					default: // RGB -> RGB
+						newColor = new Color(r, g, b, a);
+						break;
+				}
+				
+				output.setRGB(x, y, newColor.getRGB());
+				
 			}
 		}
-
+		
 		return output;
 	}
 }

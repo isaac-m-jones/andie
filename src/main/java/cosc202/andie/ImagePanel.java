@@ -26,7 +26,7 @@ import util.LanguageUtil;
 public class ImagePanel extends JPanel {
 
     private static final ResourceBundle bundle = LanguageUtil.getBundle();
-//Josh change 4.7
+
     /**
      * The image to display in the ImagePanel.
      */

@@ -29,7 +29,7 @@ import util.LanguageUtil;
  * @author Steven Mills
  * @version 1.0
  */
-//Josh
+
 public class Andie {
 
     private static final ResourceBundle bundle = LanguageUtil.getBundle();
@@ -126,8 +126,3 @@ public class Andie {
     }
 }
 
-//Isaac 
-
-// isaac comment 3
-
-//new comment
