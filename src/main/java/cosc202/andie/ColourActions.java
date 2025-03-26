@@ -9,6 +9,7 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+
 import util.LanguageUtil;
 
 /**
@@ -48,6 +49,13 @@ public class ColourActions {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction(bundle.getString("GREYSCALE"), null, bundle.getString("CONVERT TO GREYSCALE"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("INVERT IMAGE"), null, bundle.getString("INVERT IMAGE"), KeyEvent.VK_I));
+        
+        actions.add(new ColourChannelCyclingAction("Cycle: GBR", null, "Cycle RGB to GBR", KeyEvent.VK_1, 0));
+        actions.add(new ColourChannelCyclingAction("Cycle: BRG", null, "Cycle RGB to BRG", KeyEvent.VK_1, 1));
+        actions.add(new ColourChannelCyclingAction("Cycle: RBG", null, "Cycle RGB to RBG", KeyEvent.VK_1, 2));
+        actions.add(new ColourChannelCyclingAction("Cycle: BGR", null, "Cycle RGB to BGR", KeyEvent.VK_1, 3));
+        actions.add(new ColourChannelCyclingAction("Cycle: GRB", null, "Cycle RGB to GRB", KeyEvent.VK_1, 4));
+
     }
 
     /**
@@ -148,5 +156,54 @@ public class ColourActions {
         }
 
     }
+     /**
+     * <p>
+     * Action to cycle throught the colours.
+     * </p>
+     *
+     * @see ConvertToGrey
+     */
+    public class ColourChannelCyclingAction extends ImageAction {
+        private int cycleMode;
 
-}
+        /**
+         * <p>
+         * Create a new colour channel cycling action.
+         * </p>
+         *
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+         * null).
+         */
+        ColourChannelCyclingAction(String name, ImageIcon icon, String desc, Integer mnemonic, int cycleMode) {
+            super(name, icon, desc, mnemonic);
+            this.cycleMode = cycleMode;
+            
+        }
+
+        /**
+         * <p>
+         * Callback for when the colour channel cycling action is triggered.
+         * </p>
+         *
+         * <p>
+         * This method is called whenever the ColourChannelCycling is triggered.
+         * It ccycles through the different colours.
+         * </p>
+         *
+         * @param e The event triggering this callback.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+        target.getImage().apply(new ColourChannelCycling(cycleMode));
+        target.repaint();
+        target.getParent().revalidate();
+    }
+
+    }
+
+    }
+
+
