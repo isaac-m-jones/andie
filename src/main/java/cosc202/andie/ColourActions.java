@@ -164,7 +164,7 @@ public class ColourActions {
      * @see ConvertToGrey
      */
     public class ColourChannelCyclingAction extends ImageAction {
-        private int cycleMode;
+        private final int cycleMode;
 
         /**
          * <p>
