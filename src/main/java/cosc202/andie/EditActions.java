@@ -26,7 +26,7 @@ import util.LanguageUtil;
  */
 public class EditActions {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	/**
 	 * A list of actions for the Edit menu.
@@ -106,9 +106,13 @@ public class EditActions {
 		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			target.getImage().undo();
-			target.repaint();
-			target.getParent().revalidate();
+			try {
+				target.getImage().undo();
+				target.repaint();
+				target.getParent().revalidate();
+
+			} catch (EmptyStackException ex) {
+			}
 		}
 	}
 
@@ -150,9 +154,12 @@ public class EditActions {
 		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			target.getImage().redo();
-			target.repaint();
-			target.getParent().revalidate();
+			try {
+				target.getImage().redo();
+				target.repaint();
+				target.getParent().revalidate();
+			} catch (EmptyStackException ex) {
+			}
 		}
 	}
 
@@ -231,7 +238,7 @@ public class EditActions {
 			target.getParent().revalidate();
 		}
 	}
-	
+
 	public class RotateLeft extends ImageAction {
 
 		public RotateLeft(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -245,7 +252,7 @@ public class EditActions {
 			target.getParent().revalidate();
 		}
 	}
-	
+
 	public class RotateFull extends ImageAction {
 
 		public RotateFull(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -261,4 +268,3 @@ public class EditActions {
 		}
 	}
 }
-
