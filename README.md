@@ -10,9 +10,9 @@ Members:
 
 ## User Guide
 
- To use ANDIE you must first start by opening an image by going to file then selecting open and choosing your desired file. In ANDIE you make various changes to an image such as rotating it and flipping it. Aswell as this various filters can be applied to the image. When applying some filters you will be asked for a radius which will determine the "Strength" of the filter.
+ To use ANDIE you must first start by opening an image by going to file then selecting open and choosing your desired file. In ANDIE you make various changes to an image such as rotating, flipping, changing the colour, and applying various filters to the image. When applying some filters you will be asked for a radius which will determine the "Strength" of the filter.
 
-The following features have been added to ANDIE 
+The following features have been added to ANDIE: 
  Sharpen filter
  Gaussian blur filter
  Median filter
@@ -27,7 +27,7 @@ The following features have been added to ANDIE
 
 ## Testing
     
-For testing we used various different images and various different files when testing our features.
+For testing we used various different images and files for each new feature.
 
 
 ## Bugs/Problems
