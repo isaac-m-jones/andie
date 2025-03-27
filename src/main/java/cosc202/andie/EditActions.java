@@ -169,6 +169,10 @@ public class EditActions {
 			super(name, icon, desc, mnemonic);
 		}
 
+		/**
+		 *
+		 * @param e
+		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new ImageFlip(1));
@@ -184,6 +188,10 @@ public class EditActions {
 			super(name, icon, desc, mnemonic);
 		}
 
+		/**
+		 *
+		 * @param e
+		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new ImageFlip(0));
@@ -198,6 +206,10 @@ public class EditActions {
 			super(name, icon, desc, mnemonic);
 		}
 
+		/**
+		 *
+		 * @param e
+		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
@@ -231,6 +243,10 @@ public class EditActions {
 			super(name, icon, desc, mnemonic);
 		}
 
+		/**
+		 *
+		 * @param e
+		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new RotateImage(1));
@@ -245,6 +261,10 @@ public class EditActions {
 			super(name, icon, desc, mnemonic);
 		}
 
+		/**
+		 *
+		 * @param e
+		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new RotateImage(0));
@@ -259,6 +279,10 @@ public class EditActions {
 			super(name, icon, desc, mnemonic);
 		}
 
+		/**
+		 *
+		 * @param e
+		 */
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new RotateImage(0));

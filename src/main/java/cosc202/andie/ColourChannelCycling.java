@@ -101,12 +101,12 @@ public class ColourChannelCycling implements ImageOperation, java.io.Serializabl
 						newColor = new Color(r, g, b, a);
 						break;
 				}
-				
+
 				output.setRGB(x, y, newColor.getRGB());
-				
+
 			}
 		}
-		
+
 		return output;
 	}
 }

@@ -15,7 +15,7 @@ import util.LanguageUtil;
  */
 public class ImageFlip implements ImageOperation {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	/**
 	 * flipDirection 1 = vertical, 0 = horizontal
@@ -26,6 +26,11 @@ public class ImageFlip implements ImageOperation {
 		this.flipDirection = flipDirection;
 	}
 
+	/**
+	 *
+	 * @param input
+	 * @return
+	 */
 	@Override
 	public BufferedImage apply(BufferedImage input) {
 

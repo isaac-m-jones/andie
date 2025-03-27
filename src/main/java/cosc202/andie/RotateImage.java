@@ -15,7 +15,7 @@ import util.LanguageUtil;
  */
 public class RotateImage implements ImageOperation {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	/**
 	 * direction 1 for right, 0 for left

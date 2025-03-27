@@ -30,6 +30,11 @@ public class ImageResize implements ImageOperation, Serializable {
 		scale = 100;
 	}
 
+	/**
+	 *
+	 * @param input
+	 * @return
+	 */
 	@Override
 	public BufferedImage apply(BufferedImage input) {
 

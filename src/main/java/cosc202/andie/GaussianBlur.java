@@ -4,6 +4,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package cosc202.andie;
+
 /**
  *
  * @author bucjo818
@@ -13,61 +14,55 @@ import java.awt.image.*;
 import java.util.*;
 import util.LanguageUtil;
 
+public class GaussianBlur implements ImageOperation, java.io.Serializable {
 
-public class GaussianBlur implements ImageOperation, java.io.Serializable  {
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private int radius;
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
-private int radius;
-    public GaussianBlur(int radius){
-        this.radius = radius;
-    }
-    
-    @Override
-    /*
+	public GaussianBlur(int radius) {
+		this.radius = radius;
+	}
+
+	@Override
+	/*
     Apply applys a gaussian blur to the image 
     
      the gaussian blur is implemented through a convolution where the radius determines the strength of the blur 
     
     @param Input the image being passed through 
     @return The image with the gaussian blur applied 
-    */
-    
-    public BufferedImage apply(BufferedImage input) {
-       int size = (2 * radius + 1) * (2 * radius + 1); 
-       double sum =0;
-       float sd = (float) (radius/3.0);
-       float[] array = new float[size];
-       int count =0;
-       
+	 */
 
- 
-        for(int y =-radius;y<=radius;y++){
-           for(int x =-radius;x<=radius;x++){
-           
-            double num = (1.0/(2*Math.PI*Math.pow(sd,2)))*Math.exp(-((Math.pow(Math.abs(x),2)+Math.pow(Math.abs(y),2))/(2*Math.pow(sd,2))));
-             
-               array[count] =(float) num;
-               sum += num;
-               count++;
-           }
-       }
-        for(int i =0;i<array.length;i++){
-            array[i] /= sum;
-            
+	public BufferedImage apply(BufferedImage input) {
+		int size = (2 * radius + 1) * (2 * radius + 1);
+		double sum = 0;
+		float sd = (float) (radius / 3.0);
+		float[] array = new float[size];
+		int count = 0;
 
-        }
-       
+		for (int y = -radius; y <= radius; y++) {
+			for (int x = -radius; x <= radius; x++) {
 
-        Kernel kernel = new Kernel((2 * radius + 1),(2 * radius + 1), array);
-        ConvolveOp convOp = new ConvolveOp(kernel);
-        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        convOp.filter(input, output);
+				double num = (1.0 / (2 * Math.PI * Math.pow(sd, 2))) * Math.exp(-((Math.pow(Math.abs(x), 2) + Math.pow(Math.abs(y), 2)) / (2 * Math.pow(sd, 2))));
 
-        return output;
-    }
+				array[count] = (float) num;
+				sum += num;
+				count++;
+			}
+		}
+		for (int i = 0; i < array.length; i++) {
+			array[i] /= sum;
+
+		}
+
+		Kernel kernel = new Kernel((2 * radius + 1), (2 * radius + 1), array);
+		ConvolveOp convOp = new ConvolveOp(kernel);
+		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+		convOp.filter(input, output);
+
+		return output;
+	}
 //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 //double func =   
 
 }
-    
-
