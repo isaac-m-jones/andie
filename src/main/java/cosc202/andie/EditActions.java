@@ -48,6 +48,7 @@ public class EditActions {
 		actions.add(new RotateFull(bundle.getString("ROTATE 180 DEGREES"), null, bundle.getString("ROTATE 180 DEGREES"), null));
 		actions.add(new FlipVertical(bundle.getString("FLIP VERTICALLY"), null, bundle.getString("FLIP VERTICALLY"), null));
 		actions.add(new FlipHorizontal(bundle.getString("FLIP HORIZONTALLY"), null, bundle.getString("FLIP HORIZONTALLY"), null));
+		actions.add(new CropAction(bundle.getString("CROP"), null, bundle.getString("CROP IMAGE"), null));
 
 	}
 
@@ -289,6 +290,23 @@ public class EditActions {
 			target.getImage().apply(new RotateImage(0));
 			target.repaint();
 			target.getParent().revalidate();
+		}
+	}
+
+	public class CropAction extends ImageAction {
+
+		public CropAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			target.getImage().apply(new Crop());
+			target.repaint();
+			target.getParent().revalidate();
+
+			throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 		}
 	}
 }
