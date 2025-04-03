@@ -45,6 +45,7 @@ public class FilterActions {
 		actions.add(new SharpenFilterAction(bundle.getString("SHARPEN FILTER"), null, bundle.getString("APPLY A SHARPEN FILTER"), KeyEvent.VK_M));
 		actions.add(new MedianFilterAction(bundle.getString("MEDIAN FILTER"), null, bundle.getString("APPLY A MEDIAN FILTER"), KeyEvent.VK_M));
 		actions.add(new GaussianBlurAction(bundle.getString("GAUASSIAN BLUR"), null, bundle.getString("APPLY A GAUASSIAN BLUR"), KeyEvent.VK_M));
+		actions.add(new RandomScatteringAction(bundle.getString("RANDOM SCATTERING"), null, bundle.getString("APPLY RANDOM SCATTERING"), null));
 
 	}
 
@@ -182,12 +183,15 @@ public class FilterActions {
 				radius = radiusModel.getNumber().intValue();
 			}
 			try {
-				target.getImage().apply(new MedianFilter(radius));
+				target.getImage().apply(new RandomScattering(radius));
 				target.repaint();
 				target.getParent().revalidate();
+
 			} catch (java.lang.NullPointerException np) {
-				int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+
+				JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
 			}
+
 		
 	
 
@@ -231,6 +235,42 @@ public class FilterActions {
 			}
 			//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 
+		}
+
+	}
+
+	public class RandomScatteringAction extends ImageAction {
+
+		public RandomScatteringAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			int radius = 1;
+
+			// Pop-up dialog box to ask for the radius value.
+			SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 5, 1);
+			JSpinner radiusSpinner = new JSpinner(radiusModel);
+
+			int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("ENTER FILTER RADIUS"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+			// Check the return value from the dialog box.
+			if (option == JOptionPane.CANCEL_OPTION) {
+				return;
+
+			} else if (option == JOptionPane.OK_OPTION) {
+
+				radius = radiusModel.getNumber().intValue();
+			}
+			try {
+				target.getImage().apply(new RandomScattering(radius));
+				target.repaint();
+				target.getParent().revalidate();
+
+			} catch (java.lang.NullPointerException np) {
+				int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+			}
 		}
 
 	}
