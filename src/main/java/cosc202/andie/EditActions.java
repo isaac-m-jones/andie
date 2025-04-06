@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Rectangle;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -32,6 +33,8 @@ public class EditActions {
 	 * A list of actions for the Edit menu.
 	 */
 	protected ArrayList<Action> actions;
+
+	protected CropAction cropAction;
 
 	/**
 	 * <p>
@@ -295,18 +298,27 @@ public class EditActions {
 
 	public class CropAction extends ImageAction {
 
+		private Rectangle selection;
+
 		public CropAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
 			super(name, icon, desc, mnemonic);
+		}
+
+		public void setSelection(Rectangle selection) {
+			this.selection = selection;
 		}
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			target.getImage().apply(new Crop());
+			if (selection == null || selection.getWidth() <= 0 || selection.getHeight() <= 0) {
+				System.out.println("invalid selection value");
+			}
+
+			target.getImage().apply(new Crop(selection));
 			target.repaint();
 			target.getParent().revalidate();
 
-			throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 		}
 	}
 }

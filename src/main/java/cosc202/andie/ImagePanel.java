@@ -1,6 +1,9 @@
 package cosc202.andie;
 
+import cosc202.andie.EditActions.CropAction;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ResourceBundle;
 import javax.swing.*;
 import util.LanguageUtil;
@@ -31,6 +34,11 @@ public class ImagePanel extends JPanel {
      * The image to display in the ImagePanel.
      */
     private EditableImage image;
+	
+	private Rectangle selection = null;
+	private int startX = -1;
+	private int startY = -1;
+	private CropAction cropAction;
 
     /**
      * <p>
@@ -59,6 +67,17 @@ public class ImagePanel extends JPanel {
         image = new EditableImage();
         scale = 1.0;
     }
+	
+	public void setSelection(Rectangle selection){
+		this.selection = selection;
+		repaint();
+	}
+	
+	public Rectangle getSelection(){
+		return selection;
+	}
+	
+	
 
     /**
      * <p>
@@ -150,4 +169,61 @@ public class ImagePanel extends JPanel {
             g2.dispose();
         }
     }
+	
+	
+		//override methods for MouseAdapter here 
+		//not sure if its the right place?
+		
+	
+	public void startAdapter(){
+		
+		MouseAdapter mouse = new MouseAdapter() {
+			public void mouseClicked(MouseEvent e) {
+				System.out.println("click");
+			}
+
+			public void mousePressed(MouseEvent e) {
+				System.out.println("press");
+				startX = e.getX();
+				startY = e.getY();
+				selection = null;
+			}
+
+			public void mouseReleased(MouseEvent e) {
+				System.out.println("release");
+				Rectangle r = new Rectangle(startX, startY, e.getX(), e.getY());
+				setSelection(r);
+			}
+
+//			public void mouseEntered(MouseEvent e) {
+//				System.out.println("enter");
+//			}
+//
+//			public void mouseExited(MouseEvent e) {
+//				System.out.println("exit");
+//			}
+
+			public void mouseDragged(MouseEvent e) {
+				System.out.println("drag");
+				if(startX != -1 && startY != -1){
+				}
+			}
+
+//			public void mouseMoved(MouseEvent e) {
+//				System.out.println("move");
+//			}
+
+		};
+
+		addMouseListener(mouse);
+		addMouseMotionListener(mouse);
+	};
+	
+	public void setCropAction(CropAction cropAction){
+		this.cropAction = cropAction;
+	}
+	
+	//override paintComponent here to mark the crop area
+			
+
 }
