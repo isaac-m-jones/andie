@@ -5,6 +5,7 @@
 package cosc202.andie;
 
 import static cosc202.andie.ImageAction.getTarget;
+import static cosc202.andie.ImagePanel.SelectionMode.*;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
@@ -46,7 +47,7 @@ public class Crop implements ImageOperation, java.io.Serializable {
 			}
 		}
 		
-		getTarget().setCropMode(false);
+		getTarget().setSelectionMode(NONE);
 
 		return output;
 	}

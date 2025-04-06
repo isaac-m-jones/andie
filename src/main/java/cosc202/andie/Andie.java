@@ -100,9 +100,7 @@ public class Andie {
 		frame.setJMenuBar(menuBar);
 		frame.pack();
 		frame.setVisible(true);
-		
-	//	imagePanel.startAdapter();
-	//	imagePanel.setCropAction(EditActions.getCropAction());
+
 	}
 	/**
 	 * <p>

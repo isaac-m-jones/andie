@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImagePanel.SelectionMode.*;
 import java.awt.Rectangle;
 import java.util.*;
 import java.awt.event.*;
@@ -311,32 +312,13 @@ public class EditActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			panel.setCropMode(true);
+			target.setSelectionMode(CROP);
 	//		panel.startAdapter();
 	
 			JOptionPane.showMessageDialog(null, "instructions");
 
 
-		
-			
-//			if (selection == null || selection.getWidth() <= 0 || selection.getHeight() <= 0) {
-//				System.out.println("invalid selection value");
-//				return;
-//			}
-
 			selection = target.getSelection();
-			
-			System.out.println("here");
-
-			target.getImage().apply(new Crop(selection));
-			target.repaint();
-			target.getParent().revalidate();
-			
-			System.out.println("here 1");
-			
-			System.out.println("here 2");
-			
-			panel.setCropMode(false);
 
 		}
 	}

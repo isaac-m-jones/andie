@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImagePanel.SelectionMode.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -37,8 +38,10 @@ public class ImagePanel extends JPanel {
 	private Rectangle selection = null;
 	private int startX = -1;
 	private int startY = -1;
-	private boolean cropMode = false;
+	private SelectionMode mode;
 	private MouseAdapter mouse;
+	
+	
 
 	/**
 	 * <p>
@@ -53,6 +56,13 @@ public class ImagePanel extends JPanel {
 	 * </p>
 	 */
 	private double scale;
+	
+	public enum SelectionMode{
+		NONE,
+		CROP,
+		DRAW,
+		FILTER;
+	}
 
 	/**
 	 * <p>
@@ -171,15 +181,14 @@ public class ImagePanel extends JPanel {
 
 	//override methods for MouseAdapter here 
 	//not sure if its the right place?
-	public void setCropMode(boolean b) {
-		this.cropMode = b;
+	public void setSelectionMode(SelectionMode mode) {
+		this.mode = mode;
 
 		if (mouse != null) {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
 		}
-
-		if (b == true) {
+		if (mode != NONE){
 			startAdapter();
 			selection = null;
 			repaint();
@@ -219,7 +228,22 @@ public class ImagePanel extends JPanel {
 				if (option == JOptionPane.CANCEL_OPTION) {
 					return;
 				} else if (option == JOptionPane.OK_OPTION) {
-					image.apply(new Crop(selection));
+					
+					switch(mode){
+						case NONE:
+							mouse = null;
+							setSelectionMode(mode);
+							break;
+						case CROP:
+							image.apply(new Crop(selection));
+							break;
+						case FILTER:
+							System.out.println("filter mode");
+							break;
+						case DRAW:
+							System.out.println("draw mode");
+							break;
+					}
 					repaint();
 					getParent().revalidate();
 				}
