@@ -1,7 +1,6 @@
 package cosc202.andie;
 
 import static cosc202.andie.ImagePanel.SelectionMode.*;
-import java.awt.Rectangle;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -50,7 +49,7 @@ public class EditActions {
 		actions.add(new RotateFull(bundle.getString("ROTATE 180 DEGREES"), null, bundle.getString("ROTATE 180 DEGREES"), null));
 		actions.add(new FlipVertical(bundle.getString("FLIP VERTICALLY"), null, bundle.getString("FLIP VERTICALLY"), null));
 		actions.add(new FlipHorizontal(bundle.getString("FLIP HORIZONTALLY"), null, bundle.getString("FLIP HORIZONTALLY"), null));
-		actions.add(new CropAction(bundle.getString("CROP"), null, bundle.getString("CROP IMAGE"), null));
+		actions.add(new CropAction(bundle.getString("CROP"), null, bundle.getString("SELECT A REGION TO CROP"), null));
 
 	}
 
@@ -297,29 +296,28 @@ public class EditActions {
 
 	public class CropAction extends ImageAction {
 
-		private Rectangle selection;
-		private ImagePanel panel;
-
 		public CropAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
 			super(name, icon, desc, mnemonic);
-			this.panel = getTarget();
-		}
-
-		public void setSelection(Rectangle selection) {
-			this.selection = selection;
 		}
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
 			target.setSelectionMode(CROP);
-	//		panel.startAdapter();
-	
-			JOptionPane.showMessageDialog(null, "instructions");
-
-
-			selection = target.getSelection();
 
 		}
+	}
+
+	public class DrawAction extends ImageAction {
+
+		public DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+		}
+
 	}
 }

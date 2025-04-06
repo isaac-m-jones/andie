@@ -2,9 +2,6 @@ package cosc202.andie;
 
 import java.awt.BorderLayout;
 import java.awt.Image;
-import java.awt.Rectangle;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
@@ -100,8 +97,8 @@ public class Andie {
 		frame.setJMenuBar(menuBar);
 		frame.pack();
 		frame.setVisible(true);
-
 	}
+
 	/**
 	 * <p>
 	 * Main entry point to the ANDIE program.

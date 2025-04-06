@@ -2,6 +2,7 @@ package cosc202.andie;
 
 import static cosc202.andie.ImagePanel.SelectionMode.*;
 import java.awt.*;
+import static java.awt.Color.BLUE;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ResourceBundle;
@@ -40,8 +41,6 @@ public class ImagePanel extends JPanel {
 	private int startY = -1;
 	private SelectionMode mode;
 	private MouseAdapter mouse;
-	
-	
 
 	/**
 	 * <p>
@@ -56,8 +55,8 @@ public class ImagePanel extends JPanel {
 	 * </p>
 	 */
 	private double scale;
-	
-	public enum SelectionMode{
+
+	public enum SelectionMode {
 		NONE,
 		CROP,
 		DRAW,
@@ -175,6 +174,14 @@ public class ImagePanel extends JPanel {
 			Graphics2D g2 = (Graphics2D) g.create();
 			g2.scale(scale, scale);
 			g2.drawImage(image.getCurrentImage(), null, 0, 0);
+
+			if (selection != null && mode != NONE) {
+				Graphics2D visual = (Graphics2D) g.create();
+				visual.setColor(BLUE);
+				visual.draw(selection);
+
+			}
+
 			g2.dispose();
 		}
 	}
@@ -188,7 +195,7 @@ public class ImagePanel extends JPanel {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
 		}
-		if (mode != NONE){
+		if (mode != NONE) {
 			startAdapter();
 			selection = null;
 			repaint();
@@ -198,11 +205,13 @@ public class ImagePanel extends JPanel {
 	public void startAdapter() {
 
 		mouse = new MouseAdapter() {
+			@Override
 			public void mouseClicked(MouseEvent e) {
 				System.out.println("click");
 				setSelection(null);
 			}
 
+			@Override
 			public void mousePressed(MouseEvent e) {
 				System.out.println("press");
 				startX = e.getX();
@@ -212,6 +221,7 @@ public class ImagePanel extends JPanel {
 				repaint();
 			}
 
+			@Override
 			public void mouseReleased(MouseEvent e) {
 				System.out.println("release");
 
@@ -219,39 +229,39 @@ public class ImagePanel extends JPanel {
 					System.out.println("selection null");
 					return;
 				}
-				selection.setBounds(startX, startY, e.getX(), e.getY());
+
+				selection.setBounds(Math.min(startX, e.getX()), Math.min(startY, e.getY()), Math.abs(e.getX() - startX), Math.abs(e.getY() - startY)); //selection can be set from bottom-right to top-left
+
 				System.out.println(selection);
 
-				int option = JOptionPane.showOptionDialog(null, null, bundle.getString("CROP"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
-
-				// Check the return value from the dialog box.
-				if (option == JOptionPane.CANCEL_OPTION) {
-					return;
-				} else if (option == JOptionPane.OK_OPTION) {
-					
-					switch(mode){
-						case NONE:
-							mouse = null;
-							setSelectionMode(mode);
-							break;
-						case CROP:
-							image.apply(new Crop(selection));
-							break;
-						case FILTER:
-							System.out.println("filter mode");
-							break;
-						case DRAW:
-							System.out.println("draw mode");
-							break;
+				switch (mode) {
+					case NONE -> {
+						mouse = null;
+						setSelectionMode(mode);
 					}
-					repaint();
-					getParent().revalidate();
+					
+					case CROP -> {
+						int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+						// Check the return value from the dialog box.
+						if (option == JOptionPane.CANCEL_OPTION) {
+							setSelectionMode(NONE);
+							break;
+						} else if (option == JOptionPane.OK_OPTION) {
+							image.apply(new Crop(selection));
+						}
+					}
+					
+					case FILTER -> System.out.println("filter mode"); // might use these later?
+					
+					case DRAW -> System.out.println("draw mode"); // might use these later?
+					
 				}
+				repaint();
+				getParent().revalidate();
 
 				startX = -1;
 				startY = -1;
-
-				
 
 			}
 
@@ -265,8 +275,7 @@ public class ImagePanel extends JPanel {
 			public void mouseDragged(MouseEvent e) {
 				System.out.println("drag");
 
-				selection.setBounds(startX, startY, e.getX(), e.getY());
-
+				selection.setBounds(Math.min(startX, e.getX()), Math.min(startY, e.getY()), Math.abs(e.getX() - startX), Math.abs(e.getY() - startY));
 				repaint();
 
 			}
@@ -280,6 +289,4 @@ public class ImagePanel extends JPanel {
 		addMouseMotionListener(mouse);
 
 	}
-
-//override paintComponent here to mark the crop area
 }

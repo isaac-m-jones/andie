@@ -27,7 +27,7 @@ public class Crop implements ImageOperation, java.io.Serializable {
 
 	@Override
 	public BufferedImage apply(BufferedImage input) {
-		
+
 		System.out.println("apply method");
 
 		if (input == null) {
@@ -37,15 +37,9 @@ public class Crop implements ImageOperation, java.io.Serializable {
 
 		BufferedImage output = new BufferedImage((int) selection.getWidth(), (int) selection.getHeight(), input.getType());
 
-		System.out.println("crop class APPLY");
-
-		for (int x = 0; x < selection.getWidth(); x++) {
-			for (int y = 0; y < selection.getHeight(); y++) {
-				if (selection.contains(x, y)) {
-					output.setRGB(x, y, input.getRGB(x, y));
-				}
-			}
-		}
+		output = input.getSubimage(selection.x, selection.y, selection.width, selection.height);
+		
+		//zoom makes something go wrong
 		
 		getTarget().setSelectionMode(NONE);
 
