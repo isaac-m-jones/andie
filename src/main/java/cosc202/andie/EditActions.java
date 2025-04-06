@@ -34,8 +34,6 @@ public class EditActions {
 	 */
 	protected ArrayList<Action> actions;
 
-	protected CropAction cropAction;
-
 	/**
 	 * <p>
 	 * Create a set of Edit menu actions.
@@ -299,9 +297,11 @@ public class EditActions {
 	public class CropAction extends ImageAction {
 
 		private Rectangle selection;
+		private ImagePanel panel;
 
 		public CropAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
 			super(name, icon, desc, mnemonic);
+			this.panel = getTarget();
 		}
 
 		public void setSelection(Rectangle selection) {
@@ -311,13 +311,32 @@ public class EditActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			if (selection == null || selection.getWidth() <= 0 || selection.getHeight() <= 0) {
-				System.out.println("invalid selection value");
-			}
+			panel.setCropMode(true);
+	//		panel.startAdapter();
+	
+			JOptionPane.showMessageDialog(null, "instructions");
+
+
+		
+			
+//			if (selection == null || selection.getWidth() <= 0 || selection.getHeight() <= 0) {
+//				System.out.println("invalid selection value");
+//				return;
+//			}
+
+			selection = target.getSelection();
+			
+			System.out.println("here");
 
 			target.getImage().apply(new Crop(selection));
 			target.repaint();
 			target.getParent().revalidate();
+			
+			System.out.println("here 1");
+			
+			System.out.println("here 2");
+			
+			panel.setCropMode(false);
 
 		}
 	}

@@ -101,7 +101,7 @@ public class Andie {
 		frame.pack();
 		frame.setVisible(true);
 		
-		imagePanel.startAdapter();
+	//	imagePanel.startAdapter();
 	//	imagePanel.setCropAction(EditActions.getCropAction());
 	}
 	/**
