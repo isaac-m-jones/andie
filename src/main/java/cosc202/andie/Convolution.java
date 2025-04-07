@@ -30,7 +30,7 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                 int kernWidth= kern.getWidth();
                 int radius = kernWidth/2;
                 
-                int count =0;
+                
                 System.out.println(kernWidth);
                 
 //                System.out.println(Arrays.toString(data));
@@ -42,6 +42,7 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         float rTemp= 0;
                         float gTemp= 0;
                         float bTemp= 0;
+                        int count =0;
                          
                 for(int i =-radius;i<=radius;i++){
                     for(int j =-radius;j<=radius;j++){
@@ -54,13 +55,16 @@ public class Convolution implements ImageOperation, java.io.Serializable{
 			int b = (argb & 0x000000FF);      
                        
                         
-                        aTemp+= Math.round(a*data[count]);
-                        rTemp+= Math.round(r*data[count]);
-                        gTemp+= Math.round(g*data[count]);
-                        bTemp+= Math.round(b*data[count]);
+                        aTemp+= a*data[count];
+                        rTemp+= r*data[count];
+                        gTemp+= g*data[count];
+                        bTemp+= b*data[count];
 
                         count++;
-                       
+//                        if (x < 0) x = 0;
+//                        if (x >= width) x = width - 1;
+//                        if (y < 0) y = 0;
+//                        if (y >= height) y = height - 1;
                         
                       argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
@@ -84,10 +88,7 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         
                         }
                             
-                        }
-                    
-                    count=0;
-                    
+                        }   
                 }
                
                 
