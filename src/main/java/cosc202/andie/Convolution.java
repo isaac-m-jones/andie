@@ -12,19 +12,22 @@ import java.awt.image.*;
 import java.util.*;
 import util.LanguageUtil;
 import java.util.Arrays;
+import java.lang.Math;
 public class Convolution implements ImageOperation, java.io.Serializable{
     int height,width;
     Kernel kern;
     boolean midPoint = false;
+    boolean clipping = false;
     
     
     public Convolution(Kernel kern){
         this.kern= kern;
     }
     
-      public Convolution(Kernel kern, boolean midPoint){
+      public Convolution(Kernel kern, boolean midPoint, boolean clipping){
         this.kern= kern;
         this.midPoint = midPoint;
+        this.clipping = clipping;
         
     }
     
@@ -67,7 +70,16 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         bTemp+= b*data[count];
 
                         count++;
-
+                        if(clipping&&count==data.length){
+                          aTemp= Math.max(0,aTemp);
+                          aTemp= Math.min(255,aTemp);
+                          rTemp= Math.max(0,rTemp);
+                          rTemp= Math.min(255,rTemp);
+                          gTemp= Math.max(0,gTemp);
+                          gTemp= Math.min(255,gTemp);
+                          bTemp= Math.max(0,bTemp);
+                          bTemp= Math.min(255,bTemp);
+                        }
                        
                         argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
@@ -96,6 +108,17 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         bTemp+= b*data[count];
                         count++;
                         
+                        if(clipping&&count==data.length){
+                          aTemp= Math.max(0,aTemp);
+                          aTemp= Math.min(255,aTemp);
+                          rTemp= Math.max(0,rTemp);
+                          rTemp= Math.min(255,rTemp);
+                          gTemp= Math.max(0,gTemp);
+                          gTemp= Math.min(255,gTemp);
+                          bTemp= Math.max(0,bTemp);
+                          bTemp= Math.min(255,bTemp);
+                        }
+                       
                         argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
                         
