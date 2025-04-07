@@ -15,10 +15,17 @@ import java.util.Arrays;
 public class Convolution implements ImageOperation, java.io.Serializable{
     int height,width;
     Kernel kern;
+    boolean midPoint = false;
     
     
     public Convolution(Kernel kern){
         this.kern= kern;
+    }
+    
+      public Convolution(Kernel kern, boolean midPoint){
+        this.kern= kern;
+        this.midPoint = midPoint;
+        
     }
     
     @Override
@@ -51,9 +58,10 @@ public class Convolution implements ImageOperation, java.io.Serializable{
 
 			int a = (argb & 0xFF000000) >>> 24;
                         int r = (argb & 0x00FF0000) >> 16;
-                        int g  = (argb & 0x0000FF00) >> 8;
+                        int g = (argb & 0x0000FF00) >> 8;
 			int b = (argb & 0x000000FF);      
                        
+                        
                         
                         aTemp+= a*data[count];
                         rTemp+= r*data[count];
@@ -61,16 +69,27 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         bTemp+= b*data[count];
 
                         count++;
-//                        if (x < 0) x = 0;
-//                        if (x >= width) x = width - 1;
-//                        if (y < 0) y = 0;
-//                        if (y >= height) y = height - 1;
-                        
-                      argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
+
+                       
+                        argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
+                      
                                 
                         }catch(IndexOutOfBoundsException ie){
-                            int argb = input.getRGB(x, y);
+                         int tempX =0;
+                         int tempY =0;
+//                         int xj=0;
+//                         int yi=0;
+                        if ((x+j) < 0) tempX = 0;
+                        if ((x+j) >= output.getWidth()) tempX = output.getWidth() - 1;
+                        if ((y+i) < 0) tempY = 0;
+                        if ((y+i) >= output.getHeight()) tempY = output.getHeight() - 1;
+//                          xj = x +j;
+//                          yi = y + i;
+//                        System.out.println( "XJ "+xj+ "  YI " +yi);
+//                        System.out.println(tempX +" " + tempY);
+                            int argb = input.getRGB(tempX, tempY);
+                            //int argb = input.getRGB(x, y);
 
 			int a = (argb & 0xFF000000) >>> 24;
                         int r = (argb & 0x00FF0000) >> 16;

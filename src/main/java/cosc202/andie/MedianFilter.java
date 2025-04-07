@@ -34,8 +34,9 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
 		int kernSize = 2 * radius + 1;
 
-		for (int y = radius; y < input.getHeight() - radius; ++y) {
-			for (int x = radius; x < input.getWidth() - radius; ++x) {
+		for (int y = 0; y < input.getHeight() ; ++y) {
+			for (int x = 0; x < input.getWidth(); ++x) {
+                           
 				int[] a = new int[kernSize * kernSize];
 				int[] r = new int[kernSize * kernSize];
 				int[] g = new int[kernSize * kernSize];
@@ -60,7 +61,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 				int medianNum = a.length / 2;
 				int argb = (a[medianNum] << 24) | (r[medianNum] << 16) | (g[medianNum] << 8) | b[medianNum];
 				output.setRGB(x, y, argb);
-
+                     
 			}
 		}
 		return output;

@@ -45,12 +45,12 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
 		int g = (argb & 0x0000FF00) >> 8;
 		int b = (argb & 0x000000FF);
                 System.out.println("R: " + r +" G: "+ g +" B: "+ b);
-		ConvolveOp convOp = new ConvolveOp(kernel);
-                //Convolution conv = new Convolution(kernel);
+		//ConvolveOp convOp = new ConvolveOp(kernel);
+                Convolution conv = new Convolution(kernel,true);
 		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
 		
-                convOp.filter(input, output);
-                //output = conv.apply(output);
+                //convOp.filter(input, output);
+                output = conv.apply(output);
                  argb =output.getRGB(10,10);
                  r = (argb & 0x00FF0000) >> 16;
 		 g = (argb & 0x0000FF00) >> 8;

@@ -73,7 +73,7 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
 //		 b = (argb & 0x000000FF);
 //                System.out.println("R: " + r +" G: "+ g +" B: "+ b);
 //                
-//                System.out.println("DONE");
+               System.out.println("DONE");
 		return output;
 	}
 //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
