@@ -37,11 +37,9 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                 int kernWidth= kern.getWidth();
                 int radius = kernWidth/2;
                 
+               
                 
-                System.out.println(kernWidth);
-                
-//                System.out.println(Arrays.toString(data));
-        //System.out.println(input.getRGB(0,0));
+
         for (int y = 0; y < output.getHeight(); ++y) {
             
             for (int x = 0; x < output.getWidth(); ++x) {
@@ -78,18 +76,14 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         }catch(IndexOutOfBoundsException ie){
                          int tempX =0;
                          int tempY =0;
-//                         int xj=0;
-//                         int yi=0;
+
                         if ((x+j) < 0) tempX = 0;
                         if ((x+j) >= output.getWidth()) tempX = output.getWidth() - 1;
                         if ((y+i) < 0) tempY = 0;
                         if ((y+i) >= output.getHeight()) tempY = output.getHeight() - 1;
-//                          xj = x +j;
-//                          yi = y + i;
-//                        System.out.println( "XJ "+xj+ "  YI " +yi);
-//                        System.out.println(tempX +" " + tempY);
-                            int argb = input.getRGB(tempX, tempY);
-                            //int argb = input.getRGB(x, y);
+
+                        int argb = input.getRGB(tempX, tempY);
+   
 
 			int a = (argb & 0xFF000000) >>> 24;
                         int r = (argb & 0x00FF0000) >> 16;

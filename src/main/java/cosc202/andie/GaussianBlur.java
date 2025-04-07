@@ -54,26 +54,15 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
 			array[i] /= sum;
 
 		}
-                System.out.println(Arrays.toString(array));
 		Kernel kernel = new Kernel((2 * radius + 1), (2 * radius + 1), array);
                 Convolution conv = new Convolution(kernel);
-		//ConvolveOp convOp = new ConvolveOp(kernel);
-//                int argb =input.getRGB(10,10);
-//                int r = (argb & 0x00FF0000) >> 16;
-//		int g = (argb & 0x0000FF00) >> 8;
-//		int b = (argb & 0x000000FF);
-//                System.out.println("R: " + r +" G: "+ g +" B: "+ b);
-		
+		//ConvolveOp convOp = new ConvolveOp(kernel);		
                 BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
 		//convOp.filter(input, output);
                 output = conv.apply(output);
-//                argb =output.getRGB(10,10);
-//                 r = (argb & 0x00FF0000) >> 16;
-//		 g = (argb & 0x0000FF00) >> 8;
-//		 b = (argb & 0x000000FF);
-//                System.out.println("R: " + r +" G: "+ g +" B: "+ b);
-//                
-               System.out.println("DONE");
+
+              
+
 		return output;
 	}
 //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
