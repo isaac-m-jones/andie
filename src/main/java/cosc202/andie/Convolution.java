@@ -28,48 +28,50 @@ public class Convolution implements ImageOperation, java.io.Serializable{
 		int kernHeight= kern.getHeight();
                 float[] data = kern.getKernelData(null);
                 int kernWidth= kern.getWidth();
+                int radius = kernWidth/2;
                 
                 int count =0;
                 System.out.println(kernWidth);
                 
 //                System.out.println(Arrays.toString(data));
         //System.out.println(input.getRGB(0,0));
-        for (int y = 0; y < input.getHeight(); ++y) {
+        for (int y = 0; y < output.getHeight(); ++y) {
             
-            for (int x = 0; x < input.getWidth(); ++x) {
+            for (int x = 0; x < output.getWidth(); ++x) {
                         float aTemp =0;
                         float rTemp= 0;
                         float gTemp= 0;
                         float bTemp= 0;
                          
-                for(int i =-kernWidth/2;i<=kernWidth/2;i++){
-                    for(int j =-kernWidth/2;j<=kernWidth/2;j++){
+                for(int i =-radius;i<=radius;i++){
+                    for(int j =-radius;j<=radius;j++){
                         try{
                         int argb = input.getRGB(x + j, y + i);
 
-			float a = (argb & 0xFF000000) >>> 24;
-                        float r = (argb & 0x00FF0000) >> 16;
-                        float g  = (argb & 0x0000FF00) >> 8;
-			float b = (argb & 0x000000FF);      
+			int a = (argb & 0xFF000000) >>> 24;
+                        int r = (argb & 0x00FF0000) >> 16;
+                        int g  = (argb & 0x0000FF00) >> 8;
+			int b = (argb & 0x000000FF);      
                        
                         
-                        aTemp+= a*data[count];
-                        rTemp+= r*data[count];
-                        gTemp+= g*data[count];
-                        bTemp+=  b*data[count];
+                        aTemp+= Math.round(a*data[count]);
+                        rTemp+= Math.round(r*data[count]);
+                        gTemp+= Math.round(g*data[count]);
+                        bTemp+= Math.round(b*data[count]);
 
                         count++;
                        
                         
                       argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
+                                
                         }catch(IndexOutOfBoundsException ie){
                             int argb = input.getRGB(x, y);
 
-			float a = (argb & 0xFF000000) >>> 24;
-                        float r = (argb & 0x00FF0000) >> 16;
-                        float g  = (argb & 0x0000FF00) >> 8;
-			float b = (argb & 0x000000FF);                    
+			int a = (argb & 0xFF000000) >>> 24;
+                        int r = (argb & 0x00FF0000) >> 16;
+                        int g  = (argb & 0x0000FF00) >> 8;
+			int b = (argb & 0x000000FF);                    
                         
                         aTemp+= a*data[count];
                         rTemp+= r*data[count];
@@ -77,13 +79,13 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         bTemp+= b*data[count];
                         count++;
                         
-                        argb = ((int)a << 24) | ((int)r << 16) | ((int)g << 8) | (int)b;
+                        argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
                         
                         }
                             
                         }
-                    System.out.println(count);
+                    
                     count=0;
                     
                 }
