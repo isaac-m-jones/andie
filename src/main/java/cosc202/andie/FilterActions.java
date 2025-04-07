@@ -1,6 +1,5 @@
 package cosc202.andie;
 
-import java.awt.EventQueue;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -272,7 +271,6 @@ public class FilterActions {
 				int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
 			}
 		}
-
 	}
 
 }
