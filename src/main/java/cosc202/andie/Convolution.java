@@ -80,6 +80,21 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                           bTemp= Math.max(0,bTemp);
                           bTemp= Math.min(255,bTemp);
                         }
+                        if(midPoint&&count==data.length){
+                          rTemp += 128;
+                          gTemp +=128;
+                          bTemp +=128;
+                          
+                            
+                          aTemp= Math.max(0,aTemp);
+                          aTemp= Math.min(255,aTemp);
+                          rTemp= Math.max(0,rTemp);
+                          rTemp= Math.min(255,rTemp);
+                          gTemp= Math.max(0,gTemp);
+                          gTemp= Math.min(255,gTemp);
+                          bTemp= Math.max(0,bTemp);
+                          bTemp= Math.min(255,bTemp);
+                        }
                        
                         argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
