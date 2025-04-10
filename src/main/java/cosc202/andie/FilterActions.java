@@ -46,6 +46,7 @@ public class FilterActions {
 		actions.add(new MedianFilterAction(bundle.getString("MEDIAN FILTER"), null, bundle.getString("APPLY A MEDIAN FILTER"), KeyEvent.VK_M));
 		actions.add(new GaussianBlurAction(bundle.getString("GAUASSIAN BLUR"), null, bundle.getString("APPLY A GAUASSIAN BLUR"), KeyEvent.VK_M));
                 actions.add(new EmbossFilterAction("Emboss Filter", null, "Apply a Emboss filter", KeyEvent.VK_M));
+                actions.add(new EdgeDetectionFilterAction("Edge Detection Filter", null, "Apply a Edge detection filter", KeyEvent.VK_M));
 	}
 
 	/**
@@ -262,6 +263,26 @@ public class FilterActions {
 		int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
         
+        
+        }
+        
+    }
+    public class EdgeDetectionFilterAction extends ImageAction {
+
+        public EdgeDetectionFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+         try {
+                target.getImage().apply(new EdgeDetectionFilters());
+                target.repaint();
+                target.getParent().revalidate();
+            }catch (java.lang.NullPointerException np) {
+		int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+            }
         
         }
         
