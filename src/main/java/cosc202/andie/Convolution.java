@@ -39,7 +39,7 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                 float[] data = kern.getKernelData(null);
                 int kernWidth= kern.getWidth();
                 int radius = kernWidth/2;
-                
+                int argb = 0;
                
                 
 
@@ -55,7 +55,7 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                 for(int i =-radius;i<=radius;i++){
                     for(int j =-radius;j<=radius;j++){
                         try{
-                        int argb = input.getRGB(x + j, y + i);
+                         argb = input.getRGB(x + j, y + i);
 
 			int a = (argb & 0xFF000000) >>> 24;
                         int r = (argb & 0x00FF0000) >> 16;
@@ -70,7 +70,41 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         bTemp+= b*data[count];
 
                         count++;
-                        if(clipping&&count==data.length){
+                       
+                                
+                        }catch(IndexOutOfBoundsException ie){
+                         int tempX =0;
+                         int tempY =0;
+
+                        if ((x+j) < 0) tempX = 0;
+                        if ((x+j) >= output.getWidth()) tempX = output.getWidth() - 1;
+                        if ((y+i) < 0) tempY = 0;
+                        if ((y+i) >= output.getHeight()) tempY = output.getHeight() - 1;
+
+                         argb = input.getRGB(tempX, tempY);
+   
+
+			int a = (argb & 0xFF000000) >>> 24;
+                        int r = (argb & 0x00FF0000) >> 16;
+                        int g  = (argb & 0x0000FF00) >> 8;
+			int b = (argb & 0x000000FF);                    
+                        
+                        aTemp+= a*data[count];
+                        rTemp+= r*data[count];
+                        gTemp+= g*data[count];
+                        bTemp+= b*data[count];
+                        count++;
+                        
+                
+                       
+//                        argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
+//				output.setRGB(x, y, argb);
+                        
+                        }
+                            
+                        }   
+                }
+                 if(clipping&&count==data.length){
                           aTemp= Math.max(0,aTemp);
                           aTemp= Math.min(255,aTemp);
                           rTemp= Math.max(0,rTemp);
@@ -99,48 +133,6 @@ public class Convolution implements ImageOperation, java.io.Serializable{
                         argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
 				output.setRGB(x, y, argb);
                       
-                                
-                        }catch(IndexOutOfBoundsException ie){
-                         int tempX =0;
-                         int tempY =0;
-
-                        if ((x+j) < 0) tempX = 0;
-                        if ((x+j) >= output.getWidth()) tempX = output.getWidth() - 1;
-                        if ((y+i) < 0) tempY = 0;
-                        if ((y+i) >= output.getHeight()) tempY = output.getHeight() - 1;
-
-                        int argb = input.getRGB(tempX, tempY);
-   
-
-			int a = (argb & 0xFF000000) >>> 24;
-                        int r = (argb & 0x00FF0000) >> 16;
-                        int g  = (argb & 0x0000FF00) >> 8;
-			int b = (argb & 0x000000FF);                    
-                        
-                        aTemp+= a*data[count];
-                        rTemp+= r*data[count];
-                        gTemp+= g*data[count];
-                        bTemp+= b*data[count];
-                        count++;
-                        
-                        if(clipping&&count==data.length){
-                          aTemp= Math.max(0,aTemp);
-                          aTemp= Math.min(255,aTemp);
-                          rTemp= Math.max(0,rTemp);
-                          rTemp= Math.min(255,rTemp);
-                          gTemp= Math.max(0,gTemp);
-                          gTemp= Math.min(255,gTemp);
-                          bTemp= Math.max(0,bTemp);
-                          bTemp= Math.min(255,bTemp);
-                        }
-                       
-                        argb = ((int)aTemp << 24) | ((int)rTemp << 16) | ((int)gTemp << 8) | (int)bTemp;
-				output.setRGB(x, y, argb);
-                        
-                        }
-                            
-                        }   
-                }
                
                 
             }
