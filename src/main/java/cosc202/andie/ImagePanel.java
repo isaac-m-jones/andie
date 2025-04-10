@@ -209,7 +209,7 @@ public class ImagePanel extends JPanel {
 			public void mouseClicked(MouseEvent e) {
 				System.out.println("click");
 				setSelection(null);
-			}
+			}  
 
 			@Override
 			public void mousePressed(MouseEvent e) {
@@ -265,13 +265,7 @@ public class ImagePanel extends JPanel {
 
 			}
 
-//			public void mouseEntered(MouseEvent e) {
-//				System.out.println("enter");
-//			}
-//
-//			public void mouseExited(MouseEvent e) {
-//				System.out.println("exit");
-//			}
+			@Override
 			public void mouseDragged(MouseEvent e) {
 				System.out.println("drag");
 
@@ -279,10 +273,6 @@ public class ImagePanel extends JPanel {
 				repaint();
 
 			}
-
-//			public void mouseMoved(MouseEvent e) {
-//				System.out.println("move");
-//			}
 		};
 
 		addMouseListener(mouse);

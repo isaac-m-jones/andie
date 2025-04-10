@@ -34,10 +34,17 @@ public class Crop implements ImageOperation, java.io.Serializable {
 			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 			return null;
 		}
+		
+		int x = Math.max((int)selection.getX(), 0);
+		int y = Math.max((int)selection.getY(), 0);
+		int width = Math.min((int) selection.getWidth(), input.getWidth() - x);
+		int height = Math.min((int)selection.getHeight(), input.getHeight() - y);
+		
+		BufferedImage output = new BufferedImage(width, height, input.getType());
 
-		BufferedImage output = new BufferedImage((int) selection.getWidth(), (int) selection.getHeight(), input.getType());
-
-		output = input.getSubimage(selection.x, selection.y, selection.width, selection.height);
+		output = input.getSubimage(x, y, width, height);
+		
+		//selection outside of the image makes it break
 		
 		//zoom makes something go wrong
 		
@@ -45,5 +52,4 @@ public class Crop implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
-
 }
