@@ -275,9 +275,25 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+           int input =0;
             //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
          try {
-                target.getImage().apply(new EdgeDetectionFilters());
+                Object[] options = {"Horizontal","Vertical","Combined"};
+                int option = JOptionPane.showOptionDialog(null, "Please select an edge filter", "Please select an edge filter", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+                
+                if (option == JOptionPane.CANCEL_OPTION) {
+			System.out.println("Combined");
+                         input = 3;
+                   
+			} else if (option == JOptionPane.OK_OPTION) {
+				System.out.println("Horitzontal ");
+                                input = 1;
+			}else if(option == JOptionPane.NO_OPTION){
+                                System.out.println("Vertical");
+                                input =2;
+                        }
+                System.out.println(input);
+                target.getImage().apply(new EdgeDetectionFilters(input));
                 target.repaint();
                 target.getParent().revalidate();
             }catch (java.lang.NullPointerException np) {

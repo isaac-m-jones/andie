@@ -15,7 +15,10 @@ import util.LanguageUtil;
  * @author bucha
  */
 public class EdgeDetectionFilters implements ImageOperation, java.io.Serializable  {
-
+    int inputNum;
+    EdgeDetectionFilters(int inputNum){
+        this.inputNum = inputNum;
+    }
     @Override
     public BufferedImage apply(BufferedImage input) {
         
@@ -37,6 +40,11 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         BufferedImage output= new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         outputH = convH.apply(outputH);
         outputV = convV.apply(outputV);
+        if (inputNum ==1){
+            return outputH;
+        }else if(inputNum ==2){
+            return outputV;
+        }else{
         
         for( int y=0;y<output.getHeight();y++){
             for(int x =0;x<output.getWidth();x++){
@@ -75,5 +83,5 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         
         return output;
     }
-    
+    }
 }
