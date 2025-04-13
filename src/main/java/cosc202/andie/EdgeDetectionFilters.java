@@ -26,20 +26,26 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         int size = 3;
 	float[] arrayH = {-1/2.0f,0,1/2.0f,
                            -1 ,0 , 1,
-                          -1/2.0f,0,1/20.f};
+                          -1/2.0f,0,1/2.0f};
         float[] arrayV = {-1/2.0f,-1,1/2.0f,
                            0 ,0 , 0,
-                          -1/2.0f,1,1/20.f};
+                          -1/2.0f,1,1/2.0f};
         
         Kernel kernelH = new Kernel(size,size,arrayH);
         Kernel kernelV = new Kernel(size,size,arrayV);
-        Convolution convH = new Convolution(kernelH,false,true);
-        Convolution convV = new Convolution(kernelV,false,true);
+        Convolution convH = new Convolution(kernelH,true,false);
+        Convolution convV = new Convolution(kernelV,true,false);
+        Convolution convHC = new Convolution(kernelH,false,true);
+        Convolution convVC = new Convolution(kernelV,false,true);
         BufferedImage outputH = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         BufferedImage outputV = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+        BufferedImage outputHC = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+        BufferedImage outputVC = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         BufferedImage output= new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         outputH = convH.apply(outputH);
         outputV = convV.apply(outputV);
+        outputHC = convHC.apply(outputHC);
+        outputVC = convVC.apply(outputVC);
         if (inputNum ==1){
             return outputH;
         }else if(inputNum ==2){
@@ -48,14 +54,14 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         
         for( int y=0;y<output.getHeight();y++){
             for(int x =0;x<output.getWidth();x++){
-                        int argbH = outputH.getRGB(x, y);
+                        int argbH = outputHC.getRGB(x, y);
 
 			int aH = (argbH & 0xFF000000) >>> 24;
                         int rH = (argbH & 0x00FF0000) >> 16;
                         int gH = (argbH & 0x0000FF00) >> 8;
 			int bH = (argbH & 0x000000FF);
                         
-                        int argbV = outputH.getRGB(x, y);
+                        int argbV = outputVC.getRGB(x, y);
 
 			int aV = (argbV & 0xFF000000) >>> 24;
                         int rV = (argbV & 0x00FF0000) >> 16;
