@@ -1,6 +1,5 @@
 package cosc202.andie;
 
-import static cosc202.andie.ImagePanel.SelectionMode.*;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -303,7 +302,20 @@ public class EditActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			target.setSelectionMode(CROP);
+			int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+//						 Check the return value from the dialog box.
+			if (option == JOptionPane.CANCEL_OPTION) {
+				return;
+			} else if (option == JOptionPane.OK_OPTION) {
+				target.getImage().apply(new Crop());
+				
+				target.repaint();
+				target.revalidate();
+				
+			}
+			
+			target.setSelection(null);
 
 		}
 	}

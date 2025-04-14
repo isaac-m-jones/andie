@@ -1,6 +1,5 @@
 package cosc202.andie;
 
-import static cosc202.andie.ImagePanel.SelectionMode.*;
 import java.awt.*;
 import static java.awt.Color.BLUE;
 import java.awt.event.MouseAdapter;
@@ -36,10 +35,9 @@ public class ImagePanel extends JPanel {
 	 */
 	private EditableImage image;
 
-	private Rectangle selection = null;
+	public Rectangle selection = null;
 	private int startX = -1;
 	private int startY = -1;
-	private SelectionMode mode;
 	private MouseAdapter mouse;
 
 	/**
@@ -56,13 +54,6 @@ public class ImagePanel extends JPanel {
 	 */
 	private double scale;
 
-	public enum SelectionMode {
-		NONE,
-		CROP,
-		DRAW,
-		FILTER;
-	}
-
 	/**
 	 * <p>
 	 * Create a new ImagePanel.
@@ -75,16 +66,32 @@ public class ImagePanel extends JPanel {
 	public ImagePanel() {
 		image = new EditableImage();
 		scale = 1.0;
-		//	startAdapter();
+		startAdapter();
 	}
 
 	public void setSelection(Rectangle selection) {
-		this.selection = selection;
+		if (selection == null) {
+			this.selection = new Rectangle(0, 0, image.getCurrentImage().getWidth(), image.getCurrentImage().getHeight());
+		} else {
+			this.selection = selection;
+		}
 		repaint();
 	}
 
+//	public void resetSelection(){ 
+//		
+//		repaint();
+//	}
 	public Rectangle getSelection() {
-		return selection;
+
+		if (selection == null) {
+			Rectangle all = new Rectangle(0, 0, image.getCurrentImage().getWidth(), image.getCurrentImage().getHeight());
+			return all;
+		}
+
+		Rectangle r = new Rectangle((int) (selection.getX() / scale), (int) (selection.getY() / scale), (int) (selection.getWidth() / scale), (int) (selection.getHeight() / scale));
+
+		return r;
 	}
 
 	/**
@@ -175,32 +182,23 @@ public class ImagePanel extends JPanel {
 			g2.scale(scale, scale);
 			g2.drawImage(image.getCurrentImage(), null, 0, 0);
 
-			if (selection != null && mode != NONE) {
+			if (selection != null) {
 				Graphics2D visual = (Graphics2D) g.create();
 				visual.setColor(BLUE);
 				visual.draw(selection);
 
+				visual.dispose();
+
 			}
 
 			g2.dispose();
+
 		}
 	}
 
 	//override methods for MouseAdapter here 
 	//not sure if its the right place?
-	public void setSelectionMode(SelectionMode mode) {
-		this.mode = mode;
 
-		if (mouse != null) {
-			removeMouseListener(mouse);
-			removeMouseMotionListener(mouse);
-		}
-		if (mode != NONE) {
-			startAdapter();
-			selection = null;
-			repaint();
-		}
-	}
 
 	public void startAdapter() {
 
@@ -209,7 +207,7 @@ public class ImagePanel extends JPanel {
 			public void mouseClicked(MouseEvent e) {
 				System.out.println("click");
 				setSelection(null);
-			}  
+			}
 
 			@Override
 			public void mousePressed(MouseEvent e) {
@@ -234,29 +232,6 @@ public class ImagePanel extends JPanel {
 
 				System.out.println(selection);
 
-				switch (mode) {
-					case NONE -> {
-						mouse = null;
-						setSelectionMode(mode);
-					}
-					
-					case CROP -> {
-						int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
-
-						// Check the return value from the dialog box.
-						if (option == JOptionPane.CANCEL_OPTION) {
-							setSelectionMode(NONE);
-							break;
-						} else if (option == JOptionPane.OK_OPTION) {
-							image.apply(new Crop(selection));
-						}
-					}
-					
-					case FILTER -> System.out.println("filter mode"); // might use these later?
-					
-					case DRAW -> System.out.println("draw mode"); // might use these later?
-					
-				}
 				repaint();
 				getParent().revalidate();
 
