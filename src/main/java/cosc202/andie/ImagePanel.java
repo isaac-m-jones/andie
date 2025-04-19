@@ -35,7 +35,7 @@ public class ImagePanel extends JPanel {
 	 */
 	private EditableImage image;
 
-	public Rectangle selection = null;
+	private Rectangle selection = null;
 	private int startX = -1;
 	private int startY = -1;
 	private MouseAdapter mouse;
@@ -70,23 +70,23 @@ public class ImagePanel extends JPanel {
 	}
 
 	public void setSelection(Rectangle selection) {
+
 		if (selection == null) {
-			this.selection = new Rectangle(0, 0, image.getCurrentImage().getWidth(), image.getCurrentImage().getHeight());
+			startX = -1;
+			startY = -1;
+			this.selection = null;
 		} else {
-			this.selection = selection;
+			this.selection = selection.getBounds();
 		}
+		//this.selection = selection;
 		repaint();
+
 	}
 
-//	public void resetSelection(){ 
-//		
-//		repaint();
-//	}
 	public Rectangle getSelection() {
 
 		if (selection == null) {
-			Rectangle all = new Rectangle(0, 0, image.getCurrentImage().getWidth(), image.getCurrentImage().getHeight());
-			return all;
+			return null;
 		}
 
 		Rectangle r = new Rectangle((int) (selection.getX() / scale), (int) (selection.getY() / scale), (int) (selection.getWidth() / scale), (int) (selection.getHeight() / scale));
@@ -188,30 +188,25 @@ public class ImagePanel extends JPanel {
 				visual.draw(selection);
 
 				visual.dispose();
-
 			}
 
 			g2.dispose();
-
 		}
 	}
 
 	//override methods for MouseAdapter here 
 	//not sure if its the right place?
-
-
-	public void startAdapter() {
+	private void startAdapter() {
 
 		mouse = new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				System.out.println("click");
 				setSelection(null);
+				repaint();
 			}
 
 			@Override
 			public void mousePressed(MouseEvent e) {
-				System.out.println("press");
 				startX = e.getX();
 				startY = e.getY();
 				selection = new Rectangle(startX, startY, 0, 0);
@@ -221,20 +216,43 @@ public class ImagePanel extends JPanel {
 
 			@Override
 			public void mouseReleased(MouseEvent e) {
-				System.out.println("release");
 
-				if (selection == null) {
-					System.out.println("selection null");
+				if (selection == null || image.getCurrentImage() == null) {
+					System.out.println("selection null or no image");
+					setSelection(null);
 					return;
 				}
 
-				selection.setBounds(Math.min(startX, e.getX()), Math.min(startY, e.getY()), Math.abs(e.getX() - startX), Math.abs(e.getY() - startY)); //selection can be set from bottom-right to top-left
+				//clamp x and y to 0 here
+
+				int x;
+				int y;
+				int width;
+				int height;
+
+				if (e.getX() >= startX) {
+					x = Math.max(0, startX);
+					width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
+				} else {
+					x = Math.max(0, e.getX());
+					width = Math.min(startX, (int) (image.getCurrentImage().getWidth() * scale)) - x;
+				}
+
+				if (e.getY() >= startY) {
+					y = Math.max(0, startY);
+					height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
+				} else {
+					y = Math.max(0, e.getY());
+					height = Math.min(startY, (int) (image.getCurrentImage().getHeight() * scale)) - y;
+				}
+
+				width = Math.max(0, width);
+				height = Math.max(0, height);
+
+				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left
 
 				System.out.println(selection);
-
-				repaint();
-				getParent().revalidate();
-
+				//repaint();
 				startX = -1;
 				startY = -1;
 
@@ -242,11 +260,14 @@ public class ImagePanel extends JPanel {
 
 			@Override
 			public void mouseDragged(MouseEvent e) {
-				System.out.println("drag");
 
-				selection.setBounds(Math.min(startX, e.getX()), Math.min(startY, e.getY()), Math.abs(e.getX() - startX), Math.abs(e.getY() - startY));
+				selection.setBounds(
+						Math.min(startX, e.getX()),
+						Math.min(startY, e.getY()),
+						Math.abs(e.getX() - startX),
+						Math.abs(e.getY() - startY));
+
 				repaint();
-
 			}
 		};
 

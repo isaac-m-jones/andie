@@ -91,23 +91,10 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
         Kernel kernel = new Kernel(2 * radius + 1, 2 * radius + 1, array);
         ConvolveOp convOp = new ConvolveOp(kernel);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        
-		Rectangle sel = ImageAction.getTarget().getSelection();
-		BufferedImage filterRegion = output.getSubimage(sel.x, sel.y, sel.width, sel.height);
-		
-		BufferedImage o = input;
-		
-		
-		convOp.filter(filterRegion, output);
-		
-		
-		for(int i= (int)sel.getX(); i < (int)sel.getWidth() + (int)sel.x; i+=1){
-			for(int j = (int)sel.y; j < (int)sel.height + (int)sel.y; j += 1){
-				o.setRGB(i + (int)sel.x, j + (int)sel.y, filterRegion.getRGB(i, j));
-			}
-		}
+        convOp.filter(input, output);
 
-        return o;
+        return output;
     }
+
 
 }

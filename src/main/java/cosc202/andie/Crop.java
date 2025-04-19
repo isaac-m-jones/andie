@@ -29,24 +29,26 @@ public class Crop implements ImageOperation, java.io.Serializable {
 	@Override
 	public BufferedImage apply(BufferedImage input) {
 
-		System.out.println("apply method");
-
 		if (input == null) {
 			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 			return null;
 		}
-		
+
 		//if nothing selected, warning message 'please select a region to crop first'
-		
-		
-		int x = Math.max((int) selection.getX(), 0);
-		int y = Math.max((int) selection.getY(), 0);
-		int width = Math.min((int) selection.getWidth(), input.getWidth() - x);
-		int height = Math.min((int) selection.getHeight(), input.getHeight() - y);
+		if (selection == null) {
+			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE MAKE A SELECTION FIRST"), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+			return input;
+		}
+
+		int x = (int) selection.getX();
+		int y = (int) selection.getY();
+		int width = (int) selection.getWidth();
+		int height = (int) selection.getHeight();
 
 		BufferedImage output = new BufferedImage(width, height, input.getType());
+		BufferedImage sub = input.getSubimage(x, y, width, height);
 
-		output = input.getSubimage(x, y, width, height);
+		output.getGraphics().drawImage(sub, 0, 0, null);
 
 		getTarget().setSelection(null);
 

@@ -306,17 +306,13 @@ public class EditActions {
 
 //						 Check the return value from the dialog box.
 			if (option == JOptionPane.CANCEL_OPTION) {
-				return;
 			} else if (option == JOptionPane.OK_OPTION) {
 				target.getImage().apply(new Crop());
-				
+
 				target.repaint();
 				target.revalidate();
-				
-			}
-			
-			target.setSelection(null);
 
+			}
 		}
 	}
 
