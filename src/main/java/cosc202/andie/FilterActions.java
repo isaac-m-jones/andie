@@ -45,7 +45,7 @@ public class FilterActions {
 		actions.add(new MedianFilterAction(bundle.getString("MEDIAN FILTER"), null, bundle.getString("APPLY A MEDIAN FILTER"), KeyEvent.VK_M));
 		actions.add(new GaussianBlurAction(bundle.getString("GAUASSIAN BLUR"), null, bundle.getString("APPLY A GAUASSIAN BLUR"), KeyEvent.VK_M));
 		actions.add(new RandomScatteringAction(bundle.getString("RANDOM SCATTERING"), null, bundle.getString("APPLY RANDOM SCATTERING"), null));
-		 actions.add(new BlockAveragingAction(bundle.getString("BLOCK AVERAGING"), null, bundle.getString("APPLY BLOCK AVERAGING"), KeyEvent.VK_M));
+		actions.add(new BlockAveragingAction(bundle.getString("BLOCK AVERAGING"), null, bundle.getString("APPLY BLOCK AVERAGING"), KeyEvent.VK_M));
 	}
 
 	/**
@@ -273,62 +273,53 @@ public class FilterActions {
 		}
 	}
 
-	   public class BlockAveragingAction extends ImageAction {
+	public class BlockAveragingAction extends ImageAction {
 
+		public BlockAveragingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-       public BlockAveragingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-           super(name, icon, desc, mnemonic);
-       }
+		/**
+		 *
+		 * @param e
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			int width = 1;
+			int height = 1;
 
+			// Create spinners for block width and height
+			SpinnerNumberModel widthModel = new SpinnerNumberModel(1, 1, 100, 1); // Min 1, Max 100
+			JSpinner widthSpinner = new JSpinner(widthModel);
+			SpinnerNumberModel heightModel = new SpinnerNumberModel(1, 1, 100, 1); // Min 1, Max 100
+			JSpinner heightSpinner = new JSpinner(heightModel);
 
-       /**
-        *
-        * @param e
-        */
-       @Override
-       public void actionPerformed(ActionEvent e) {
-       int width = 1;
-       int height = 1;
+			// Create a panel to hold the spinners
+			JPanel panel = new JPanel();
+			panel.add(new JLabel("Block Width:"));
+			panel.add(widthSpinner);
+			panel.add(new JLabel("Block Height:"));
+			panel.add(heightSpinner);
 
+			int option = JOptionPane.showConfirmDialog(null, panel, "Enter Block Size", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
 
-       // Create spinners for block width and height
-       SpinnerNumberModel widthModel = new SpinnerNumberModel(1, 1, 100, 1); // Min 1, Max 100
-       JSpinner widthSpinner = new JSpinner(widthModel);
-       SpinnerNumberModel heightModel = new SpinnerNumberModel(1, 1, 100, 1); // Min 1, Max 100
-       JSpinner heightSpinner = new JSpinner(heightModel);
-      
-               // Create a panel to hold the spinners
-       JPanel panel = new JPanel();
-       panel.add(new JLabel("Block Width:"));
-       panel.add(widthSpinner);
-       panel.add(new JLabel("Block Height:"));
-       panel.add(heightSpinner);
+			// Check the return value from the dialog box.
+			if (option == JOptionPane.CANCEL_OPTION) {
+				return;
+			} else if (option == JOptionPane.OK_OPTION) {
+				width = widthModel.getNumber().intValue();
+				height = heightModel.getNumber().intValue();
+			}
+			try {
+				target.getImage().apply(new BlockAveraging(width, height));
+				target.repaint();
+				target.getParent().revalidate();
+			} catch (java.lang.NullPointerException np) {
+				int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+			}
+			//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 
-
-       int option = JOptionPane.showConfirmDialog(null, panel, "Enter Block Size", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-
-
-      
-
-
-           // Check the return value from the dialog box.
-           if (option == JOptionPane.CANCEL_OPTION) {
-               return;
-           } else if (option == JOptionPane.OK_OPTION) {
-           width = widthModel.getNumber().intValue();
-           height = heightModel.getNumber().intValue();
-           }
-           try {
-               target.getImage().apply(new BlockAveraging(width, height));
-               target.repaint();
-               target.getParent().revalidate();
-           } catch (java.lang.NullPointerException np) {
-               int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
-           }
-           //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-
-  
-   }
-
+		}
+	}
 
 }
