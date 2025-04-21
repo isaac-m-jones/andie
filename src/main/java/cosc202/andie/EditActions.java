@@ -49,7 +49,7 @@ public class EditActions {
 		actions.add(new FlipVertical(bundle.getString("FLIP VERTICALLY"), null, bundle.getString("FLIP VERTICALLY"), null));
 		actions.add(new FlipHorizontal(bundle.getString("FLIP HORIZONTALLY"), null, bundle.getString("FLIP HORIZONTALLY"), null));
 		actions.add(new CropAction(bundle.getString("CROP"), null, bundle.getString("SELECT A REGION TO CROP"), null));
-
+		
 	}
 
 	/**
@@ -305,18 +305,5 @@ public class EditActions {
 			target.setCropMode(true);
 
 		}
-	}
-
-	public class DrawAction extends ImageAction {
-
-		public DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-			super(name, icon, desc, mnemonic);
-		}
-
-		@Override
-		public void actionPerformed(ActionEvent e) {
-			throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-		}
-
 	}
 }

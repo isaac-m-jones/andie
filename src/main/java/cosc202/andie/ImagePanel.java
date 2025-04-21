@@ -39,7 +39,8 @@ public class ImagePanel extends JPanel {
 	private int startX = -1;
 	private int startY = -1;
 	private MouseAdapter mouse;
-	public boolean cropMode;
+	private boolean cropMode;
+	private int drawMode;
 
 	/**
 	 * <p>
@@ -100,6 +101,16 @@ public class ImagePanel extends JPanel {
 		this.cropMode = b;
 		if (cropMode) {
 			startCropAdapter();
+		} else {
+			removeMouseListener(mouse);
+			removeMouseMotionListener(mouse);
+		}
+	}
+
+	public void setDrawMode(int i) {
+		this.drawMode = i;
+		if (drawMode != 0) {
+			startDrawAdapter();
 		} else {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
@@ -196,8 +207,11 @@ public class ImagePanel extends JPanel {
 
 			if (selection != null) {
 				Graphics2D visual = (Graphics2D) g.create();
+				Color c = new Color(0, 0, 255, 30);
 				visual.setColor(BLUE);
 				visual.draw(selection);
+				visual.setColor(c);
+				visual.fill(selection);
 
 				visual.dispose();
 			}
@@ -281,6 +295,92 @@ public class ImagePanel extends JPanel {
 
 //					removeMouseListener(mouse);
 //					removeMouseMotionListener(mouse);
+			}
+
+			@Override
+			public void mouseDragged(MouseEvent e) {
+
+				selection.setBounds(
+						Math.min(startX, e.getX()),
+						Math.min(startY, e.getY()),
+						Math.abs(e.getX() - startX),
+						Math.abs(e.getY() - startY));
+
+				repaint();
+			}
+		};
+
+		addMouseListener(mouse);
+		addMouseMotionListener(mouse);
+
+	}
+
+	private void startDrawAdapter() {
+
+		mouse = new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				setSelection(null);
+				repaint();
+			}
+
+			@Override
+			public void mousePressed(MouseEvent e) {
+				startX = e.getX();
+				startY = e.getY();
+				selection = new Rectangle(startX, startY, 0, 0);
+
+				repaint();
+			}
+
+			@Override
+			public void mouseReleased(MouseEvent e) {
+
+				if (selection == null || image.getCurrentImage() == null) {
+					System.out.println("selection null or no image");
+					setSelection(null);
+					return;
+				}
+
+				//clamp x and y to 0 here
+				int x;
+				int y;
+				int width;
+				int height;
+
+				if (e.getX() >= startX) {
+					x = Math.max(0, startX);
+					width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
+				} else {
+					x = Math.max(0, e.getX());
+					width = Math.min(startX, (int) (image.getCurrentImage().getWidth() * scale)) - x;
+				}
+
+				if (e.getY() >= startY) {
+					y = Math.max(0, startY);
+					height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
+				} else {
+					y = Math.max(0, e.getY());
+					height = Math.min(startY, (int) (image.getCurrentImage().getHeight() * scale)) - y;
+				}
+
+				width = Math.max(0, width);
+				height = Math.max(0, height);
+
+				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left
+
+				System.out.println(selection);
+				startX = -1;
+				startY = -1;
+
+				image.apply(new Draw(drawMode));
+
+				setDrawMode(0);
+				setSelection(null);
+
+				repaint();
+				revalidate();
+
 			}
 
 			@Override
