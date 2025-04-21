@@ -39,6 +39,7 @@ public class ImagePanel extends JPanel {
 	private int startX = -1;
 	private int startY = -1;
 	private MouseAdapter mouse;
+	public boolean cropMode;
 
 	/**
 	 * <p>
@@ -66,7 +67,8 @@ public class ImagePanel extends JPanel {
 	public ImagePanel() {
 		image = new EditableImage();
 		scale = 1.0;
-		startAdapter();
+		//	startAdapter();
+		cropMode = false;
 	}
 
 	public void setSelection(Rectangle selection) {
@@ -92,6 +94,16 @@ public class ImagePanel extends JPanel {
 		Rectangle r = new Rectangle((int) (selection.getX() / scale), (int) (selection.getY() / scale), (int) (selection.getWidth() / scale), (int) (selection.getHeight() / scale));
 
 		return r;
+	}
+
+	public void setCropMode(boolean b) {
+		this.cropMode = b;
+		if (cropMode) {
+			startCropAdapter();
+		} else {
+			removeMouseListener(mouse);
+			removeMouseMotionListener(mouse);
+		}
 	}
 
 	/**
@@ -196,7 +208,7 @@ public class ImagePanel extends JPanel {
 
 	//override methods for MouseAdapter here 
 	//not sure if its the right place?
-	private void startAdapter() {
+	private void startCropAdapter() {
 
 		mouse = new MouseAdapter() {
 			@Override
@@ -224,7 +236,6 @@ public class ImagePanel extends JPanel {
 				}
 
 				//clamp x and y to 0 here
-
 				int x;
 				int y;
 				int width;
@@ -256,6 +267,20 @@ public class ImagePanel extends JPanel {
 				startX = -1;
 				startY = -1;
 
+				int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+//						 Check the return value from the dialog box.
+				if (option == JOptionPane.OK_OPTION) {
+					image.apply(new Crop());
+				}
+				setCropMode(false);
+				setSelection(null);
+
+				repaint();
+				revalidate();
+
+//					removeMouseListener(mouse);
+//					removeMouseMotionListener(mouse);
 			}
 
 			@Override

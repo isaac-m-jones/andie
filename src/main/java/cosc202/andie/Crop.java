@@ -29,29 +29,36 @@ public class Crop implements ImageOperation, java.io.Serializable {
 	@Override
 	public BufferedImage apply(BufferedImage input) {
 
-		if (input == null) {
-			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
-			return null;
+		try {
+
+			if (input == null) {
+				JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+				return null;
+			}
+
+			//if nothing selected, warning message 'please select a region to crop first'
+			if (selection == null) {
+				JOptionPane.showMessageDialog(null, bundle.getString("PLEASE MAKE A SELECTION FIRST"), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+				return input;
+			}
+
+			int x = (int) selection.getX();
+			int y = (int) selection.getY();
+			int width = (int) selection.getWidth();
+			int height = (int) selection.getHeight();
+
+			BufferedImage output = new BufferedImage(width, height, input.getType());
+			BufferedImage sub = input.getSubimage(x, y, width, height);
+
+			output.getGraphics().drawImage(sub, 0, 0, null);
+
+			getTarget().setSelection(null);
+
+			return output;
+		} catch (IllegalArgumentException e) {
+			System.out.println("invalid selection");
+			getTarget().setSelection(null);
 		}
-
-		//if nothing selected, warning message 'please select a region to crop first'
-		if (selection == null) {
-			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE MAKE A SELECTION FIRST"), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
-			return input;
-		}
-
-		int x = (int) selection.getX();
-		int y = (int) selection.getY();
-		int width = (int) selection.getWidth();
-		int height = (int) selection.getHeight();
-
-		BufferedImage output = new BufferedImage(width, height, input.getType());
-		BufferedImage sub = input.getSubimage(x, y, width, height);
-
-		output.getGraphics().drawImage(sub, 0, 0, null);
-
-		getTarget().setSelection(null);
-
-		return output;
+		return input;
 	}
 }
