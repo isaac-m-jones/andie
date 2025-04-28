@@ -22,8 +22,8 @@ public class DrawActions {
 	public DrawActions() {
 		actions = new ArrayList<>();
 		actions.add(new DrawRectangle(bundle.getString("RECTANGLE"), null, bundle.getString("DRAW RECTANGLE"), null));
-		actions.add(new DrawEllipse(bundle.getString("RECTANGLE"), null, bundle.getString("DRAW RECTANGLE"), null));
-		actions.add(new DrawLine(bundle.getString("RECTANGLE"), null, bundle.getString("DRAW RECTANGLE"), null));
+		actions.add(new DrawEllipse(bundle.getString("ELLIPSE"), null, bundle.getString("DRAW ELLIPSE"), null));
+		actions.add(new DrawLine(bundle.getString("LINE"), null, bundle.getString("DRAW LINE"), null));
 	}
 
 	public JMenu createMenu() {
