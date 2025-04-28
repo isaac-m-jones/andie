@@ -24,12 +24,15 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         
 //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
         int size = 3;
-	float[] arrayH = {-1/2.0f,0,1/2.0f,
-                           -1 ,0 , 1,
-                          -1/2.0f,0,1/2.0f};
-        float[] arrayV = {-1/2.0f,-1,1/2.0f,
+	float[] arrayH = {-1/2.0f, 0,  1/2.0f,
+                          -1 ,   0 ,       1,
+                          -1/2.0f,   0,  1/2.0f};
+        
+        
+        
+        float[] arrayV = {-1/2.0f, -1, -1/2.0f,
                            0 ,0 , 0,
-                          -1/2.0f,1,1/2.0f};
+                          1/2.0f, 1, 1/2.0f};
         
         Kernel kernelH = new Kernel(size,size,arrayH);
         Kernel kernelV = new Kernel(size,size,arrayV);
@@ -69,19 +72,20 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
 			int bV = (argbV & 0x000000FF);    
            
                         int finalA =aH;
-                        int finalR =(int)Math.sqrt(Math.pow(rH,2)+Math.pow(rV,2));   
-                        int finalG =(int)Math.sqrt(Math.pow(gH,2)+Math.pow(gV,2));
-                        int finalB =(int)Math.sqrt(Math.pow(bH,2)+Math.pow(bV,2));
+
+                        int finalR =(int)Math.sqrt((Math.pow(rH,2)+Math.pow(rV,2)));   
+                        int finalG =(int)Math.sqrt((Math.pow(gH,2)+Math.pow(gV,2)));
+                        int finalB =(int)Math.sqrt((Math.pow(bH,2)+Math.pow(bV,2)));
                         int argbF = output.getRGB(x, y);
                         
-                          finalA= Math.max(0,finalA);
-                          finalA= Math.min(255,finalA);
-                          finalR= Math.max(0,finalR);
-                          finalR= Math.min(255,finalR);
-                          finalG= Math.max(0,finalG);
-                          finalG= Math.min(255,finalG);
-                          finalB= Math.max(0,finalB);
-                          finalB= Math.min(255,finalB);
+//                          finalA= Math.max(0,finalA);
+//                          finalA= Math.min(255,finalA);
+//                          finalR= Math.max(0,finalR);
+//                          finalR= Math.min(255,finalR);
+//                          finalG= Math.max(0,finalG);
+//                          finalG= Math.min(255,finalG);
+//                          finalB= Math.max(0,finalB);
+//                          finalB= Math.min(255,finalB);
                         argbF = ((int)finalA << 24) | ((int)finalR << 16) | ((int)finalG << 8) | (int)finalB;
 				output.setRGB(x, y, argbF); 
             }
