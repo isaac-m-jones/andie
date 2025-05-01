@@ -47,7 +47,8 @@ public class FilterActions {
 		actions.add(new GaussianBlurAction(bundle.getString("GAUASSIAN BLUR"), null, bundle.getString("APPLY A GAUASSIAN BLUR"), KeyEvent.VK_M));
                 actions.add(new EmbossFilterAction("Emboss Filter", null, "Apply a Emboss filter", KeyEvent.VK_M));
                 actions.add(new EdgeDetectionFilterAction("Edge Detection Filter", null, "Apply a Edge detection filter", KeyEvent.VK_M));
-	}
+                actions.add(new SepiaFilterAction("Sepia filter",null,"Apply a Sepia Filter",KeyEvent.VK_M));
+        }
 
 	/**
 	 * <p>
@@ -303,6 +304,22 @@ public class FilterActions {
         }
         
     }
+     public class SepiaFilterAction extends ImageAction{
+
+        public SepiaFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+                target.getImage().apply(new SepiaFilter());
+                target.repaint();
+                target.getParent().revalidate();
+
+//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+         
+     }
 
 
 }
