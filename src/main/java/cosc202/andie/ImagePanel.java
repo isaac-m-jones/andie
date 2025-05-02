@@ -6,7 +6,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ResourceBundle;
 import javax.swing.*;
-import javax.swing.colorchooser.AbstractColorChooserPanel;
 import util.LanguageUtil;
 
 /**
@@ -43,7 +42,7 @@ public class ImagePanel extends JPanel {
 	private boolean cropMode;
 	private int drawMode;
 	private Color selectedColor;
-	private boolean fill;
+	private int fill;
 
 	/**
 	 * <p>
@@ -73,6 +72,9 @@ public class ImagePanel extends JPanel {
 		scale = 1.0;
 		cropMode = false;
 		drawMode = 0;
+		selectedColor = BLACK;
+		selectedColor = BLACK;
+		fill = 0;
 	}
 
 	public void setSelection(Rectangle selection) {
@@ -113,27 +115,20 @@ public class ImagePanel extends JPanel {
 	public void setDrawMode(int i) {
 		this.drawMode = i;
 		if (drawMode != 0) {
-			
-			//colour selection option here
-			JColorChooser chooser = new JColorChooser();
-			chooser.setChooserPanels(new AbstractColorChooserPanel[] {chooser.getChooserPanels() [1] });
-			
-			AbstractColorChooserPanel[] absPanels = chooser.getChooserPanels();
-
-		JDialog colorSelection = JColorChooser.createDialog(null, "select a color", true, chooser, null, null);
-		colorSelection.setVisible(true);
-			Color selectedColor = chooser.getColor();
-			
-			
-			if(selectedColor != null){
-				this.selectedColor = selectedColor;
-			} 
 
 			startDrawAdapter();
 		} else {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
 		}
+	}
+
+	public void setFill(int fill) {
+		this.fill = fill;
+	}
+
+	public void setColor(Color color) {
+		this.selectedColor = color;
 	}
 
 	/**
@@ -238,22 +233,40 @@ public class ImagePanel extends JPanel {
 			if (drawMode != 0 && selection != null) {
 
 				Graphics2D draw = (Graphics2D) g.create();
+				draw.setColor(selectedColor);
 
-				switch (drawMode) {
-					case 1 -> {
-						draw.setColor(selectedColor);
-						draw.draw(selection);
-					}
-					case 2 -> {
-						draw.setColor(selectedColor);
-						draw.drawOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
-					}
-					case 3 -> {
-						draw.setColor(selectedColor);
-						draw.drawLine((int) selection.getX(), (int) selection.getY(), (int) selection.getX() + (int) selection.getWidth(), (int) selection.getY() + (int) selection.getHeight());
-					}
+//				switch (drawMode) {
+//					case 1 -> {
+//						draw.draw(selection);
+//					}
+//					case 2 -> {
+//						draw.drawOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
+//					}
+//					case 3 -> {
+//						draw.drawLine((int) selection.getX(), (int) selection.getY(), (int) selection.getX() + (int) selection.getWidth(), (int) selection.getY() + (int) selection.getHeight());
+//					}
+//				}
+				int switchKey = drawMode * 10 + fill;
 
-				}
+		switch (switchKey) {
+			
+			case 10 -> { //mode 1 fill 0
+				draw.draw(selection);
+			}
+			case 11 -> { //mode 1 fill 1
+				draw.fill(selection);
+			}
+			case 20 -> { //mode 2 fill 0
+				draw.drawOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
+			}
+			case 21 -> { //mode 2 fill 1
+				draw.fillOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
+			}
+			case 30, 31 -> { //mode 3 fill 0
+				draw.drawLine((int) selection.getX(), (int) selection.getY(), (int) selection.getX() + (int) selection.getWidth(), (int) selection.getY() + (int) selection.getHeight());
+			}
+		}
+				
 
 				draw.dispose();
 
@@ -384,53 +397,23 @@ public class ImagePanel extends JPanel {
 					return;
 				}
 
-				//clamp x and y to 0 here
-//				int x;
-//				int y;
-//				int width;
-//				int height;
-//
-//				if (e.getX() >= startX) {
-//					x = Math.max(0, startX);
-//					width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
-//				} else {
-//					x = Math.max(0, e.getX());
-//					width = Math.min(startX, (int) (image.getCurrentImage().getWidth() * scale)) - x;
-//				}
-//
-//				if (e.getY() >= startY) {
-//					y = Math.max(0, startY);
-//					height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
-//				} else {
-//					y = Math.max(0, e.getY());
-//					height = Math.min(startY, (int) (image.getCurrentImage().getHeight() * scale)) - y;
-//				}
-//
-//				width = Math.max(0, width);
-//				height = Math.max(0, height);
-//
-//				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left
-				
-
-					selection.setBounds(
+				selection.setBounds(
 						Math.min(startX, e.getX()),
 						Math.min(startY, e.getY()),
 						Math.abs(e.getX() - startX),
 						Math.abs(e.getY() - startY));
-				
-				
+
 				System.out.println(selection);
 				startX = -1;
 				startY = -1;
 
-				image.apply(new Draw(drawMode, selectedColor));
+				image.apply(new Draw(drawMode, selectedColor, fill));
 
-				setDrawMode(0);
+				//	setDrawMode(0);
 				setSelection(null);
 
 				repaint();
 				revalidate();
-
 			}
 
 			@Override

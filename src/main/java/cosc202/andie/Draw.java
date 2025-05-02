@@ -23,8 +23,9 @@ public class Draw implements ImageOperation, java.io.Serializable {
 	private int mode;
 	private int x, y, width, height;
 	private Color selectedColor;
+	private int fill;
 
-	public Draw(int mode, Color selectedColor) {
+	public Draw(int mode, Color selectedColor, int fill) {
 		this.selection = getTarget().getSelection();
 		this.mode = mode;
 		this.x = (int) selection.getX();
@@ -32,6 +33,7 @@ public class Draw implements ImageOperation, java.io.Serializable {
 		this.width = (int) selection.getWidth();
 		this.height = (int) selection.getHeight();
 		this.selectedColor = selectedColor;
+		this.fill = fill;
 	}
 
 	@Override
@@ -41,17 +43,28 @@ public class Draw implements ImageOperation, java.io.Serializable {
 		Graphics2D draw = output.createGraphics();
 
 		draw.setColor(selectedColor);
+		
+		int switchKey = mode * 10 + fill;
 
-		switch (mode) {
-			case 1 -> {
+		switch (switchKey) {
+			
+			case 10 -> { //mode 1 fill 0
 				System.out.println("rectangle");
+				draw.draw(selection);
+			}
+			case 11 -> { //mode 1 fill 1
+				System.out.println("rectangle fill");
 				draw.fill(selection);
 			}
-			case 2 -> {
+			case 20 -> { //mode 2 fill 0
 				System.out.println("ellipse");
+				draw.drawOval(x, y, width, height);
+			}
+			case 21 -> { //mode 2 fill 1
+				System.out.println("ell fill");
 				draw.fillOval(x, y, width, height);
 			}
-			case 3 -> {
+			case 30, 31-> { //mode 3 fill 0
 				System.out.println("line");
 				draw.drawLine(x, y, x + width, y + height);
 			}

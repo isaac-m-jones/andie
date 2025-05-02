@@ -4,9 +4,11 @@
  */
 package cosc202.andie;
 
+import java.awt.Color;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
+import javax.swing.colorchooser.AbstractColorChooserPanel;
 import util.LanguageUtil;
 
 /**
@@ -24,6 +26,9 @@ public class DrawActions {
 		actions.add(new DrawRectangle(bundle.getString("RECTANGLE"), null, bundle.getString("DRAW RECTANGLE"), null));
 		actions.add(new DrawEllipse(bundle.getString("ELLIPSE"), null, bundle.getString("DRAW ELLIPSE"), null));
 		actions.add(new DrawLine(bundle.getString("LINE"), null, bundle.getString("DRAW LINE"), null));
+		actions.add(new DrawOff("off", null, "off", null));
+		actions.add(new SetColor("colour", null, "off", null));
+		actions.add(new SetFill("fill options", null, "off", null));
 	}
 
 	public JMenu createMenu() {
@@ -48,7 +53,7 @@ public class DrawActions {
 			target.setDrawMode(1);
 		}
 	}
-	
+
 	public class DrawEllipse extends ImageAction {
 
 		DrawEllipse(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -61,7 +66,7 @@ public class DrawActions {
 			target.setDrawMode(2);
 		}
 	}
-	
+
 	public class DrawLine extends ImageAction {
 
 		DrawLine(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -70,8 +75,75 @@ public class DrawActions {
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			
+
 			target.setDrawMode(3);
 		}
 	}
+
+//	public class DrawOn extends ImageAction{
+//		
+//		DrawOn(String name, ImageIcon icon, String desc, Integer mnemonic){
+//			super(name, icon, desc, mnemonic);
+//		}
+//		
+//		@Override
+//		public void actionPerformed(ActionEvent e){
+//			target.setDrawMode(4);
+//		}
+//	}
+	public class DrawOff extends ImageAction {
+
+		DrawOff(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.setDrawMode(0);
+		}
+	}
+
+	public class SetColor extends ImageAction {
+
+		SetColor(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			//colour selection option here
+			JColorChooser chooser = new JColorChooser();
+			chooser.setChooserPanels(new AbstractColorChooserPanel[]{chooser.getChooserPanels()[1]});
+
+			AbstractColorChooserPanel[] absPanels = chooser.getChooserPanels();
+
+			JDialog colorSelection = JColorChooser.createDialog(null, "select a color", true, chooser, null, null);
+			colorSelection.setVisible(true);
+			Color selectedColor = chooser.getColor();
+
+			if (selectedColor != null) {
+				target.setColor(selectedColor);
+
+			}
+		}
+	}
+
+	public class SetFill extends ImageAction {
+
+		SetFill(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			String[] options = {"outline (no fill)", "fill"};
+
+			int fill = JOptionPane.showOptionDialog(null, "border only (no fill) or fill", "select fill", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+
+			target.setFill(fill);
+		}
+	}
+
 }
