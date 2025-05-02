@@ -70,7 +70,7 @@ public class DrawActions {
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-
+			
 			target.setDrawMode(3);
 		}
 	}

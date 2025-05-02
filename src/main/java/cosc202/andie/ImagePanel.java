@@ -43,6 +43,7 @@ public class ImagePanel extends JPanel {
 	private boolean cropMode;
 	private int drawMode;
 	private Color selectedColor;
+	private boolean fill;
 
 	/**
 	 * <p>
@@ -115,14 +116,19 @@ public class ImagePanel extends JPanel {
 			
 			//colour selection option here
 			JColorChooser chooser = new JColorChooser();
-			AbstractColorChooserPanel[] absChooser = chooser.getChooserPanels();
-		//	chooser.setChooserPanels(absChooser[1]);//{ chooser.getChooserPanels()[1]});
-			Color selectedColor = chooser.showDialog(null, "Select a color", Color.WHITE);
+			chooser.setChooserPanels(new AbstractColorChooserPanel[] {chooser.getChooserPanels() [1] });
+			
+			AbstractColorChooserPanel[] absPanels = chooser.getChooserPanels();
+
+		JDialog colorSelection = JColorChooser.createDialog(null, "select a color", true, chooser, null, null);
+		colorSelection.setVisible(true);
+			Color selectedColor = chooser.getColor();
+			
+			
 			if(selectedColor != null){
 				this.selectedColor = selectedColor;
 			} 
 
-			
 			startDrawAdapter();
 		} else {
 			removeMouseListener(mouse);
@@ -229,21 +235,21 @@ public class ImagePanel extends JPanel {
 				visual.dispose();
 			}
 
-			if (selection != null) {
+			if (drawMode != 0 && selection != null) {
 
 				Graphics2D draw = (Graphics2D) g.create();
 
 				switch (drawMode) {
 					case 1 -> {
-						draw.setColor(RED);
-						draw.fill(selection);
+						draw.setColor(selectedColor);
+						draw.draw(selection);
 					}
 					case 2 -> {
-						draw.setColor(GREEN);
-						draw.fillOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
+						draw.setColor(selectedColor);
+						draw.drawOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
 					}
 					case 3 -> {
-						draw.setColor(YELLOW);
+						draw.setColor(selectedColor);
 						draw.drawLine((int) selection.getX(), (int) selection.getY(), (int) selection.getX() + (int) selection.getWidth(), (int) selection.getY() + (int) selection.getHeight());
 					}
 
