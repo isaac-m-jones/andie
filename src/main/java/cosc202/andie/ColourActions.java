@@ -49,8 +49,8 @@ public class ColourActions {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction(bundle.getString("GREYSCALE"), null, bundle.getString("CONVERT TO GREYSCALE"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("INVERT IMAGE"), null, bundle.getString("INVERT IMAGE"), KeyEvent.VK_I));
-        actions.add(new BrightnessAction("Brightness UP", null, "Increase the Image Brightness", KeyEvent.VK_U, 25));
-        actions.add(new BrightnessAction("Brightness DOWN", null, "Decrease the Image Brightness", KeyEvent.VK_D, -25));
+        actions.add(new BrightnessAction("Brightness", null, "Change the Image Brightness", KeyEvent.VK_U));
+//        actions.add(new BrightnessAction("Brightness DOWN", null, "Decrease the Image Brightness", KeyEvent.VK_D, -25));
 
         actions.add(new ColourChannelCyclingAction("Cycle: GBR", null, "Cycle RGB to GBR", KeyEvent.VK_1, 0));
         actions.add(new ColourChannelCyclingAction("Cycle: BRG", null, "Cycle RGB to BRG", KeyEvent.VK_1, 1));
@@ -211,16 +211,15 @@ public class ColourActions {
 
     public class BrightnessAction extends ImageAction {
 
-        private final int brightNum;
 
-        BrightnessAction(String name, ImageIcon icon, String desc, Integer mnemonic, int brightNum) {
+
+        BrightnessAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-            this.brightNum = brightNum;
         }
         
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new Brightness(brightNum));
+            BrightnessSlide bs = new BrightnessSlide("Brightness");
             target.repaint();
             target.getParent().revalidate();
         }

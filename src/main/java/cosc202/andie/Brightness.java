@@ -37,17 +37,17 @@ public class Brightness implements ImageOperation, java.io.Serializable {
 
         for (int y = 0; y < input.getHeight(); ++y) {
             for (int x = 0; x < input.getWidth(); ++x) {
-//                int argb = input.getRGB(x, y);
+                int argb = input.getRGB(x, y);
 
                 //input values for curr colour
                 //make new colour
-                Color inputBright = new Color(input.getRGB(x, y), true);
+//                Color inputBright = new Color(input.getRGB(x, y), true);
 //                Color newBright;
 //
                 int a = (input.getRGB(x, y) & 0xFF000000) >>> 24;
-                int r = inputBright.getRed();
-                int g = inputBright.getGreen();
-                int b = inputBright.getBlue();
+                int r = (argb & 0x00FF0000) >> 16;
+                int g = (argb & 0x0000FF00) >> 8;
+                int b = (argb & 0x000000FF);
 
                 rgb = input.getRaster().getPixel(x, y, new int[3]);
                 int newRed = fix(r + brightNum);
