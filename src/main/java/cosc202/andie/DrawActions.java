@@ -26,9 +26,10 @@ public class DrawActions {
 		actions.add(new DrawRectangle(bundle.getString("RECTANGLE"), null, bundle.getString("DRAW RECTANGLE"), null));
 		actions.add(new DrawEllipse(bundle.getString("ELLIPSE"), null, bundle.getString("DRAW ELLIPSE"), null));
 		actions.add(new DrawLine(bundle.getString("LINE"), null, bundle.getString("DRAW LINE"), null));
-		actions.add(new DrawOff("off", null, "off", null));
 		actions.add(new SetColor("colour", null, "off", null));
 		actions.add(new SetFill("fill options", null, "off", null));
+		actions.add(new DrawOff("off", null, "off", null));
+
 	}
 
 	public JMenu createMenu() {
@@ -138,12 +139,11 @@ public class DrawActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			String[] options = {"outline (no fill)", "fill"};
+			String[] options = {"Outline (No Fill)", "Fill"};
 
-			int fill = JOptionPane.showOptionDialog(null, "border only (no fill) or fill", "select fill", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+			int fill = JOptionPane.showOptionDialog(null, "Fill or Outline Only (No Fill)", "Select Fill Option:", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
 
-			target.setFill(fill);
+			target.setFill(fill); // 0 for no fill, 1 for fill
 		}
 	}
-
 }
