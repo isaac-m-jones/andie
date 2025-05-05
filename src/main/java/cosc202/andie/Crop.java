@@ -31,17 +31,6 @@ public class Crop implements ImageOperation, java.io.Serializable {
 
 		try {
 
-			if (input == null) {
-				JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
-				return null;
-			}
-
-			//if nothing selected, warning message 'please select a region to crop first'
-			if (selection == null) {
-				JOptionPane.showMessageDialog(null, bundle.getString("PLEASE MAKE A SELECTION FIRST"), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
-				return input;
-			}
-
 			int x = (int) selection.getX();
 			int y = (int) selection.getY();
 			int width = (int) selection.getWidth();

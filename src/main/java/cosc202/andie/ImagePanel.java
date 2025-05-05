@@ -149,12 +149,20 @@ public class ImagePanel extends JPanel {
 	 * @param b
 	 */
 	public void setCropMode(boolean b) {
-		this.cropMode = b;
-		if (cropMode) {
+
+		if (!image.hasImage()) {
+			JOptionPane.showMessageDialog(null, bundle.getString("PLEASE OPEN AN IMAGE FIRST."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		cropMode = b;
+		drawMode = 0;
+
+		removeMouseListener(mouse);
+		removeMouseMotionListener(mouse);
+
+		if (b) {
 			startAdapter();
-		} else {
-			removeMouseListener(mouse);
-			removeMouseMotionListener(mouse);
 		}
 	}
 
@@ -164,20 +172,17 @@ public class ImagePanel extends JPanel {
 	 * @param i
 	 */
 	public void setDrawMode(int i) {
-		this.drawMode = i;
 
-		if (i == 0) {
-			removeMouseListener(mouse);
-			removeMouseMotionListener(mouse);
-			return;
-		} else if (cropMode) {
-			cropMode = false;
-			removeMouseListener(mouse);
-			removeMouseMotionListener(mouse);
-			setDrawMode(i);
-			return;
+		drawMode = i;
+		cropMode = false;
+
+		removeMouseListener(mouse);
+		removeMouseMotionListener(mouse);
+
+		if (i != 0) {
+			startAdapter();
 		}
-		startAdapter();
+
 	}
 
 	/**
