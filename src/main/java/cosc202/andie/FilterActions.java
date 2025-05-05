@@ -237,6 +237,7 @@ public class FilterActions {
 
 	}
 
+    
     public class EmbossFilterAction extends ImageAction {
 
         public EmbossFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {

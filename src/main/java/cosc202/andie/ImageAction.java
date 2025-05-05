@@ -77,6 +77,7 @@ public abstract class ImageAction extends AbstractAction {
      */
     public static void setTarget(ImagePanel newTarget) {
         target = newTarget;
+        System.out.println("New Image opened");
     }
 
     /**
