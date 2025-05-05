@@ -5,9 +5,14 @@ import java.awt.Image;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
+import javax.swing.Action;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JScrollPane;
+import javax.swing.JToolBar;
+
 import util.LanguageUtil;
 
 /**
@@ -93,11 +98,51 @@ public class Andie {
 		// Actions that affect the representation of colour in the image
 		ColourActions colourActions = new ColourActions();
 		menuBar.add(colourActions.createMenu());
+		
+		// Drawing actions for different shapes (rectangles, ovals, lines)
+		DrawActions drawActions = new DrawActions();
+		menuBar.add(drawActions.createMenu());
 
 		frame.setJMenuBar(menuBar);
-		frame.pack();
-		frame.setVisible(true);
-	}
+		
+		             // ** Add the toolbar **
+      JToolBar toolBar = new JToolBar();
+
+
+
+
+
+
+   toolBar.add(createButtonWithIcon(fileActions.actions.get(0), "src/icons/open.png", "Open an image file"));
+   toolBar.add(createButtonWithIcon(fileActions.actions.get(1), "src/icons/save.png", "Save the current image"));
+   toolBar.add(createButtonWithIcon(editActions.actions.get(0), "src/icons/undo.png", "undo"));
+
+
+
+
+       // Add the toolbar to the frame at the top
+       frame.add(toolBar, BorderLayout.NORTH);
+       frame.pack();
+       frame.setVisible(true);
+   }
+
+
+private static ImageIcon resizeIcon(String iconPath, int width, int height) {
+   ImageIcon icon = new ImageIcon(iconPath);
+   Image image = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
+   return new ImageIcon(image);
+}
+
+
+   private static JButton createButtonWithIcon(Action action, String iconPath, String tooltip) {
+   JButton button = new JButton(action); // Create button with action
+   button.setIcon(resizeIcon(iconPath, 24, 24)); // Resize the icon to 24x24 pixels
+   button.setToolTipText(tooltip); // Set the tooltip
+   button.setText("");
+       return button;
+}
+
+	
 
 	/**
 	 * <p>

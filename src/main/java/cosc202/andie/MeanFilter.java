@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Rectangle;
 import java.awt.image.*;
 import java.util.*;
 import util.LanguageUtil;
@@ -96,5 +97,6 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
 
         return output;
     }
+
 
 }
