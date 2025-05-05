@@ -43,7 +43,7 @@ public class RotateImage implements ImageOperation {
 			return null;
 		}
 
-		BufferedImage result = new BufferedImage(input.getHeight(), input.getWidth(), BufferedImage.TYPE_INT_ARGB);
+		BufferedImage result = new BufferedImage(input.getHeight(), input.getWidth(), input.getType());
 
 		for (int x = 0; x < input.getWidth(); x++) {
 			for (int y = 0; y < input.getHeight(); y++) {

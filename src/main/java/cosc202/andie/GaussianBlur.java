@@ -54,11 +54,14 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
 			array[i] /= sum;
 
 		}
-
 		Kernel kernel = new Kernel((2 * radius + 1), (2 * radius + 1), array);
-		ConvolveOp convOp = new ConvolveOp(kernel);
-		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-		convOp.filter(input, output);
+                Convolution conv = new Convolution(kernel);
+		//ConvolveOp convOp = new ConvolveOp(kernel);		
+                BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+		//convOp.filter(input, output);
+                output = conv.apply(output);
+
+              
 
 		return output;
 	}
