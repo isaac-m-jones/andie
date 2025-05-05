@@ -77,18 +77,11 @@ public class ImagePanel extends JPanel {
 		fill = 0;
 	}
 
-	public void setSelection(Rectangle selection) {
-
-		if (selection == null) {
-			this.selection = null;
-		} else {
-			this.selection = selection.getBounds();
-		}
-		//this.selection = selection;
-		repaint();
-
-	}
-
+	/**
+	 * returns a scaled rectangle that has been selected
+	 *
+	 * @return selection
+	 */
 	public Rectangle getSelection() {
 
 		if (selection == null) {
@@ -100,6 +93,20 @@ public class ImagePanel extends JPanel {
 		return r;
 	}
 
+	/**
+	 * returns the drawing mode: off, rectangle, ellipse, line
+	 *
+	 * @return drawMode
+	 */
+	public int getDrawMode() {
+		return drawMode;
+	}
+
+	/**
+	 * returns the first pressed Point
+	 *
+	 * @return start point
+	 */
 	public Point getStartPoint() {
 		if (startP == null) {
 			return null;
@@ -107,6 +114,11 @@ public class ImagePanel extends JPanel {
 		return startP;
 	}
 
+	/**
+	 * returns the last mouse point (released)
+	 *
+	 * @return end point
+	 */
 	public Point getEndPoint() {
 		if (endP == null) {
 			return null;
@@ -114,6 +126,28 @@ public class ImagePanel extends JPanel {
 		return endP;
 	}
 
+	/**
+	 * edits the selection
+	 *
+	 * @param selection
+	 */
+	public void setSelection(Rectangle selection) {
+
+		if (selection == null) {
+			this.selection = null;
+		} else {
+			this.selection = selection.getBounds();
+		}
+		repaint();
+
+	}
+
+	/**
+	 * turns cropMode on or off - starts the crop selection option or turns off
+	 * mouse listeners.
+	 *
+	 * @param b
+	 */
 	public void setCropMode(boolean b) {
 		this.cropMode = b;
 		if (cropMode) {
@@ -124,21 +158,42 @@ public class ImagePanel extends JPanel {
 		}
 	}
 
+	/**
+	 * adjusts which type of drawing function: off, rectangle, ellipse, line
+	 *
+	 * @param i
+	 */
 	public void setDrawMode(int i) {
 		this.drawMode = i;
-		if (drawMode != 0) {
 
-			startDrawAdapter();
-		} else {
+		if (drawMode == 0) {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
+			return;
+		} else if (cropMode) {
+			cropMode = false;
+			removeMouseListener(mouse);
+			removeMouseMotionListener(mouse);
+			setDrawMode(i);
+			return;
 		}
+		startDrawAdapter();
 	}
 
+	/**
+	 * edits fill or no fill
+	 *
+	 * @param fill
+	 */
 	public void setFill(int fill) {
 		this.fill = fill;
 	}
 
+	/**
+	 * sets the chosen Color from the JColorChooser
+	 *
+	 * @param color
+	 */
 	public void setColor(Color color) {
 		this.selectedColor = color;
 	}
@@ -265,12 +320,7 @@ public class ImagePanel extends JPanel {
 					}
 					case 30, 31 -> { //mode 3 fill 0,1 draw line
 
-						int x1 = startP.x;
-						int y1 = startP.y;
-						int x2 = endP.x;
-						int y2 = endP.y;
-
-						draw.drawLine(x1, y1, x2, y2);
+						draw.drawLine(startP.x, startP.y, endP.x, endP.y);
 					}
 				}
 
@@ -305,7 +355,6 @@ public class ImagePanel extends JPanel {
 			public void mouseReleased(MouseEvent e) {
 
 				if (selection == null || image.getCurrentImage() == null) {
-					System.out.println("selection null or no image");
 					setSelection(null);
 					return;
 				}
@@ -335,11 +384,11 @@ public class ImagePanel extends JPanel {
 				width = Math.max(0, width);
 				height = Math.max(0, height);
 
-				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left
+				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left (or any direction)
 
 				int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
-//						 Check the return value from the dialog box.
+//				Check the return value from the dialog box.
 				if (option == JOptionPane.OK_OPTION) {
 					image.apply(new Crop());
 				}
@@ -369,6 +418,11 @@ public class ImagePanel extends JPanel {
 
 	}
 
+	/**
+	 * creates a MouseAdapter for drawing features. keeps track of Rectangle
+	 * selection (for rectangles and ellipses) and start and end points for
+	 * lines.
+	 */
 	private void startDrawAdapter() {
 
 		mouse = new MouseAdapter() {
@@ -390,7 +444,7 @@ public class ImagePanel extends JPanel {
 					setSelection(null);
 					return;
 				}
-				
+
 				updateSelection(e);
 				image.apply(new Draw(drawMode, selectedColor, fill));
 

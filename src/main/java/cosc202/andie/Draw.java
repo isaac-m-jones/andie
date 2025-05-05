@@ -20,7 +20,7 @@ import util.LanguageUtil;
 public class Draw implements ImageOperation, java.io.Serializable {
 
 	public static final ResourceBundle bundle = LanguageUtil.getBundle();
-	private Rectangle selection;
+	private Rectangle selection; // for rectangles, ellipses
 	private int mode;
 	private Color selectedColor;
 	private int fill;
@@ -29,10 +29,10 @@ public class Draw implements ImageOperation, java.io.Serializable {
 	public Draw(int mode, Color selectedColor, int fill) {
 		this.selection = getTarget().getSelection();
 		this.mode = mode;
-		
+
 		this.startP = getTarget().getStartPoint();
 		this.endP = getTarget().getEndPoint();
-		
+
 		this.selectedColor = selectedColor;
 		this.fill = fill;
 	}
@@ -44,8 +44,8 @@ public class Draw implements ImageOperation, java.io.Serializable {
 		Graphics2D draw = output.createGraphics();
 
 		draw.setColor(selectedColor);
-		
-		int x = (int) selection.getX();
+
+		int x = (int) selection.getX(); // for oval parameters
 		int y = (int) selection.getY();
 		int width = (int) selection.getWidth();
 		int height = (int) selection.getHeight();

@@ -301,7 +301,11 @@ public class EditActions {
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-
+			
+			if(target.getDrawMode() != 0){ //check if still in drawMode
+				target.setDrawMode(0);
+			}
+			
 			target.setCropMode(true);
 
 		}

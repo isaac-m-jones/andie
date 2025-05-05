@@ -170,7 +170,6 @@ public class FileActions {
 				JOptionPane.showMessageDialog(null, bundle.getString("NO IMAGE TO SAVE."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 			}
 		}
-
 	}
 
 	/**

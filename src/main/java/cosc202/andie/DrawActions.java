@@ -26,9 +26,9 @@ public class DrawActions {
 		actions.add(new DrawRectangle(bundle.getString("RECTANGLE"), null, bundle.getString("DRAW RECTANGLE"), null));
 		actions.add(new DrawEllipse(bundle.getString("ELLIPSE"), null, bundle.getString("DRAW ELLIPSE"), null));
 		actions.add(new DrawLine(bundle.getString("LINE"), null, bundle.getString("DRAW LINE"), null));
-		actions.add(new SetColor("colour", null, "off", null));
-		actions.add(new SetFill("fill options", null, "off", null));
-		actions.add(new DrawOff("off", null, "off", null));
+		actions.add(new SetColor(bundle.getString("COLOUR"), null, bundle.getString("SELECT COLOUR"), null));
+		actions.add(new SetFill(bundle.getString("FILL"), null, bundle.getString("FILL OPTIONS"), null));
+		actions.add(new DrawOff(bundle.getString("EXIT DRAWING"), null, bundle.getString("EXIT DRAWING MODE"), null));
 
 	}
 
@@ -81,17 +81,6 @@ public class DrawActions {
 		}
 	}
 
-//	public class DrawOn extends ImageAction{
-//		
-//		DrawOn(String name, ImageIcon icon, String desc, Integer mnemonic){
-//			super(name, icon, desc, mnemonic);
-//		}
-//		
-//		@Override
-//		public void actionPerformed(ActionEvent e){
-//			target.setDrawMode(4);
-//		}
-//	}
 	public class DrawOff extends ImageAction {
 
 		DrawOff(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -119,13 +108,12 @@ public class DrawActions {
 
 			AbstractColorChooserPanel[] absPanels = chooser.getChooserPanels();
 
-			JDialog colorSelection = JColorChooser.createDialog(null, "select a color", true, chooser, null, null);
+			JDialog colorSelection = JColorChooser.createDialog(null, bundle.getString("SELECT A COLOUR"), true, chooser, null, null);
 			colorSelection.setVisible(true);
 			Color selectedColor = chooser.getColor();
 
 			if (selectedColor != null) {
 				target.setColor(selectedColor);
-
 			}
 		}
 	}
@@ -139,9 +127,9 @@ public class DrawActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			String[] options = {"Outline (No Fill)", "Fill"};
+			String[] options = {bundle.getString("OUTLINE"),bundle.getString("FILL")};
 
-			int fill = JOptionPane.showOptionDialog(null, "Fill or Outline Only (No Fill)", "Select Fill Option:", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+			int fill = JOptionPane.showOptionDialog(null, bundle.getString("FILL OR OUTLINE"), bundle.getString("SELECT FILL OPTION"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
 
 			target.setFill(fill); // 0 for no fill, 1 for fill
 		}
