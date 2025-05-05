@@ -151,7 +151,7 @@ public class ImagePanel extends JPanel {
 	public void setCropMode(boolean b) {
 		this.cropMode = b;
 		if (cropMode) {
-			startCropAdapter();
+			startAdapter();
 		} else {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
@@ -166,7 +166,7 @@ public class ImagePanel extends JPanel {
 	public void setDrawMode(int i) {
 		this.drawMode = i;
 
-		if (drawMode == 0) {
+		if (i == 0) {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
 			return;
@@ -177,7 +177,7 @@ public class ImagePanel extends JPanel {
 			setDrawMode(i);
 			return;
 		}
-		startDrawAdapter();
+		startAdapter();
 	}
 
 	/**
@@ -332,98 +332,14 @@ public class ImagePanel extends JPanel {
 		}
 	}
 
-	//override methods for MouseAdapter here 
-	private void startCropAdapter() {
-
-		mouse = new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				setSelection(null);
-				repaint();
-			}
-
-			@Override
-			public void mousePressed(MouseEvent e) {
-				startP = e.getPoint();
-				endP = e.getPoint();
-				selection = new Rectangle(startP.x, startP.y, 0, 0);
-
-				repaint();
-			}
-
-			@Override
-			public void mouseReleased(MouseEvent e) {
-
-				if (selection == null || image.getCurrentImage() == null) {
-					setSelection(null);
-					return;
-				}
-
-				//clamp x and y to 0 here
-				int x;
-				int y;
-				int width;
-				int height;
-
-				if (e.getX() >= startP.x) {
-					x = Math.max(0, startP.x);
-					width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
-				} else {
-					x = Math.max(0, e.getX());
-					width = Math.min(startP.x, (int) (image.getCurrentImage().getWidth() * scale)) - x;
-				}
-
-				if (e.getY() >= startP.y) {
-					y = Math.max(0, startP.y);
-					height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
-				} else {
-					y = Math.max(0, e.getY());
-					height = Math.min(startP.y, (int) (image.getCurrentImage().getHeight() * scale)) - y;
-				}
-
-				width = Math.max(0, width);
-				height = Math.max(0, height);
-
-				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left (or any direction)
-
-				int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
-
-//				Check the return value from the dialog box.
-				if (option == JOptionPane.OK_OPTION) {
-					image.apply(new Crop());
-				}
-				setCropMode(false);
-				setSelection(null);
-
-				repaint();
-				revalidate();
-
-			}
-
-			@Override
-			public void mouseDragged(MouseEvent e) {
-
-				selection.setBounds(
-						Math.min(startP.x, e.getX()),
-						Math.min(startP.y, e.getY()),
-						Math.abs(e.getX() - startP.x),
-						Math.abs(e.getY() - startP.y));
-
-				repaint();
-			}
-		};
-
-		addMouseListener(mouse);
-		addMouseMotionListener(mouse);
-
-	}
+	
 
 	/**
-	 * creates a MouseAdapter for drawing features. keeps track of Rectangle
+	 * creates a MouseAdapter for drawing and cropping features. keeps track of Rectangle
 	 * selection (for rectangles and ellipses) and start and end points for
 	 * lines.
 	 */
-	private void startDrawAdapter() {
+	private void startAdapter() {
 
 		mouse = new MouseAdapter() {
 
@@ -447,6 +363,16 @@ public class ImagePanel extends JPanel {
 
 				updateSelection(e);
 				image.apply(new Draw(drawMode, selectedColor, fill));
+				
+				if (cropMode){
+						int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+//				Check the return value from the dialog box.
+				if (option == JOptionPane.OK_OPTION) {
+					image.apply(new Crop());
+				}
+				setCropMode(false);
+				}
 
 				setSelection(null);
 
@@ -466,6 +392,36 @@ public class ImagePanel extends JPanel {
 
 			public void updateSelection(MouseEvent e) {
 
+				if (cropMode) {
+					//clamp x and y to 0 here
+					int x;
+					int y;
+					int width;
+					int height;
+
+					if (e.getX() >= startP.x) {
+						x = Math.max(0, startP.x);
+						width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
+					} else {
+						x = Math.max(0, e.getX());
+						width = Math.min(startP.x, (int) (image.getCurrentImage().getWidth() * scale)) - x;
+					}
+
+					if (e.getY() >= startP.y) {
+						y = Math.max(0, startP.y);
+						height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
+					} else {
+						y = Math.max(0, e.getY());
+						height = Math.min(startP.y, (int) (image.getCurrentImage().getHeight() * scale)) - y;
+					}
+
+					width = Math.max(0, width);
+					height = Math.max(0, height);
+
+					selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left (or any direction)
+
+				} else {
+
 				selection.setBounds(
 						Math.min(startP.x, e.getX()),
 						Math.min(startP.y, e.getY()),
@@ -474,7 +430,8 @@ public class ImagePanel extends JPanel {
 				);
 
 				endP = e.getPoint();
-
+				
+				}
 			}
 		};
 
