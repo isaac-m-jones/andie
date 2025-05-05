@@ -108,7 +108,7 @@ public class DrawActions {
 
 			AbstractColorChooserPanel[] absPanels = chooser.getChooserPanels();
 
-			JDialog colorSelection = JColorChooser.createDialog(null, bundle.getString("SELECT A COLOUR"), true, chooser, null, null);
+			JDialog colorSelection = JColorChooser.createDialog(null, bundle.getString("SELECT COLOUR"), true, chooser, null, null);
 			colorSelection.setVisible(true);
 			Color selectedColor = chooser.getColor();
 

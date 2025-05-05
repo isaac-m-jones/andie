@@ -115,6 +115,7 @@ public class FileActions {
 				try {
 					String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
 					target.getImage().open(imageFilepath);
+					
 				} catch (Exception ex) {
 					JOptionPane.showMessageDialog(null, bundle.getString("FILE TYPE UNSUPPORTED."), bundle.getString("WARNING"), JOptionPane.WARNING_MESSAGE);
 				}
