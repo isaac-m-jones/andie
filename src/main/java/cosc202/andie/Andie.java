@@ -98,6 +98,10 @@ public class Andie {
 		// Actions that affect the representation of colour in the image
 		ColourActions colourActions = new ColourActions();
 		menuBar.add(colourActions.createMenu());
+		
+		// Drawing actions for different shapes (rectangles, ovals, lines)
+		DrawActions drawActions = new DrawActions();
+		menuBar.add(drawActions.createMenu());
 
 		frame.setJMenuBar(menuBar);
 		

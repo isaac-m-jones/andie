@@ -1,7 +1,7 @@
 package cosc202.andie;
 
 import java.awt.*;
-import static java.awt.Color.BLUE;
+import static java.awt.Color.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ResourceBundle;
@@ -36,10 +36,13 @@ public class ImagePanel extends JPanel {
 	private EditableImage image;
 
 	private Rectangle selection = null;
-	private int startX = -1;
-	private int startY = -1;
+	private Point startP = null; // for line drawing
+	private Point endP = null;
 	private MouseAdapter mouse;
-	public boolean cropMode;
+	private boolean cropMode;
+	private int drawMode;
+	private Color selectedColor;
+	private int fill;
 
 	/**
 	 * <p>
@@ -67,24 +70,18 @@ public class ImagePanel extends JPanel {
 	public ImagePanel() {
 		image = new EditableImage();
 		scale = 1.0;
-		//	startAdapter();
 		cropMode = false;
+		drawMode = 0;
+		selectedColor = BLACK;
+		selectedColor = BLACK;
+		fill = 0;
 	}
 
-	public void setSelection(Rectangle selection) {
-
-		if (selection == null) {
-			startX = -1;
-			startY = -1;
-			this.selection = null;
-		} else {
-			this.selection = selection.getBounds();
-		}
-		//this.selection = selection;
-		repaint();
-
-	}
-
+	/**
+	 * returns a scaled rectangle that has been selected
+	 *
+	 * @return selection
+	 */
 	public Rectangle getSelection() {
 
 		if (selection == null) {
@@ -96,14 +93,109 @@ public class ImagePanel extends JPanel {
 		return r;
 	}
 
+	/**
+	 * returns the drawing mode: off, rectangle, ellipse, line
+	 *
+	 * @return drawMode
+	 */
+	public int getDrawMode() {
+		return drawMode;
+	}
+
+	/**
+	 * returns the first pressed Point
+	 *
+	 * @return start point
+	 */
+	public Point getStartPoint() {
+		if (startP == null) {
+			return null;
+		}
+		return startP;
+	}
+
+	/**
+	 * returns the last mouse point (released)
+	 *
+	 * @return end point
+	 */
+	public Point getEndPoint() {
+		if (endP == null) {
+			return null;
+		}
+		return endP;
+	}
+
+	/**
+	 * edits the selection
+	 *
+	 * @param selection
+	 */
+	public void setSelection(Rectangle selection) {
+
+		if (selection == null) {
+			this.selection = null;
+		} else {
+			this.selection = selection.getBounds();
+		}
+		repaint();
+
+	}
+
+	/**
+	 * turns cropMode on or off - starts the crop selection option or turns off
+	 * mouse listeners.
+	 *
+	 * @param b
+	 */
 	public void setCropMode(boolean b) {
 		this.cropMode = b;
 		if (cropMode) {
-			startCropAdapter();
+			startAdapter();
 		} else {
 			removeMouseListener(mouse);
 			removeMouseMotionListener(mouse);
 		}
+	}
+
+	/**
+	 * adjusts which type of drawing function: off, rectangle, ellipse, line
+	 *
+	 * @param i
+	 */
+	public void setDrawMode(int i) {
+		this.drawMode = i;
+
+		if (i == 0) {
+			removeMouseListener(mouse);
+			removeMouseMotionListener(mouse);
+			return;
+		} else if (cropMode) {
+			cropMode = false;
+			removeMouseListener(mouse);
+			removeMouseMotionListener(mouse);
+			setDrawMode(i);
+			return;
+		}
+		startAdapter();
+	}
+
+	/**
+	 * edits fill or no fill
+	 *
+	 * @param fill
+	 */
+	public void setFill(int fill) {
+		this.fill = fill;
+	}
+
+	/**
+	 * sets the chosen Color from the JColorChooser
+	 *
+	 * @param color
+	 */
+	public void setColor(Color color) {
+		this.selectedColor = color;
 	}
 
 	/**
@@ -194,34 +286,67 @@ public class ImagePanel extends JPanel {
 			g2.scale(scale, scale);
 			g2.drawImage(image.getCurrentImage(), null, 0, 0);
 
-			if (selection != null) {
+			if (cropMode && selection != null) {
 				Graphics2D visual = (Graphics2D) g.create();
+				Color c = new Color(0, 0, 255, 30);
 				visual.setColor(BLUE);
 				visual.draw(selection);
+				visual.setColor(c);
+				visual.fill(selection);
 
 				visual.dispose();
+			}
+
+			if (drawMode != 0 && selection != null) {
+
+				Graphics2D draw = (Graphics2D) g.create();
+				draw.setColor(selectedColor);
+
+				int switchKey = drawMode * 10 + fill;
+
+				switch (switchKey) {
+
+					case 10 -> { //mode 1 fill 0 outline rectangle
+						draw.draw(selection);
+					}
+					case 11 -> { //mode 1 fill 1 fill rectangle
+						draw.fill(selection);
+					}
+					case 20 -> { //mode 2 fill 0 outline ellipse
+						draw.drawOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
+					}
+					case 21 -> { //mode 2 fill 1 fill ellipse
+						draw.fillOval((int) selection.getX(), (int) selection.getY(), (int) selection.getWidth(), (int) selection.getHeight());
+					}
+					case 30, 31 -> { //mode 3 fill 0,1 draw line
+
+						draw.drawLine(startP.x, startP.y, endP.x, endP.y);
+					}
+				}
+
+				draw.dispose();
+
 			}
 
 			g2.dispose();
 		}
 	}
 
-	//override methods for MouseAdapter here 
-	//not sure if its the right place?
-	private void startCropAdapter() {
+	/**
+	 * creates a MouseAdapter for drawing and cropping features. keeps track of
+	 * Rectangle selection (for rectangles and ellipses) and start and end
+	 * points for lines.
+	 */
+	private void startAdapter() {
 
 		mouse = new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				setSelection(null);
-				repaint();
-			}
 
 			@Override
 			public void mousePressed(MouseEvent e) {
-				startX = e.getX();
-				startY = e.getY();
-				selection = new Rectangle(startX, startY, 0, 0);
+				startP = e.getPoint();
+				endP = e.getPoint();
+
+				selection = new Rectangle(startP.x, startP.y, 0, 0);
 
 				repaint();
 			}
@@ -230,69 +355,81 @@ public class ImagePanel extends JPanel {
 			public void mouseReleased(MouseEvent e) {
 
 				if (selection == null || image.getCurrentImage() == null) {
-					System.out.println("selection null or no image");
 					setSelection(null);
 					return;
 				}
 
-				//clamp x and y to 0 here
-				int x;
-				int y;
-				int width;
-				int height;
+				updateSelection(e);
+				image.apply(new Draw(drawMode, selectedColor, fill));
 
-				if (e.getX() >= startX) {
-					x = Math.max(0, startX);
-					width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
-				} else {
-					x = Math.max(0, e.getX());
-					width = Math.min(startX, (int) (image.getCurrentImage().getWidth() * scale)) - x;
+				if (cropMode) {
+					int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+//				Check the return value from the dialog box.
+					if (option == JOptionPane.OK_OPTION) {
+						image.apply(new Crop());
+					}
+					setCropMode(false);
 				}
 
-				if (e.getY() >= startY) {
-					y = Math.max(0, startY);
-					height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
-				} else {
-					y = Math.max(0, e.getY());
-					height = Math.min(startY, (int) (image.getCurrentImage().getHeight() * scale)) - y;
-				}
-
-				width = Math.max(0, width);
-				height = Math.max(0, height);
-
-				selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left
-
-				System.out.println(selection);
-				//repaint();
-				startX = -1;
-				startY = -1;
-
-				int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
-
-//						 Check the return value from the dialog box.
-				if (option == JOptionPane.OK_OPTION) {
-					image.apply(new Crop());
-				}
-				setCropMode(false);
 				setSelection(null);
+
+				startP = null;
+				endP = null;
 
 				repaint();
 				revalidate();
-
-//					removeMouseListener(mouse);
-//					removeMouseMotionListener(mouse);
 			}
 
 			@Override
 			public void mouseDragged(MouseEvent e) {
 
-				selection.setBounds(
-						Math.min(startX, e.getX()),
-						Math.min(startY, e.getY()),
-						Math.abs(e.getX() - startX),
-						Math.abs(e.getY() - startY));
-
+				updateSelection(e);
 				repaint();
+			}
+
+			public void updateSelection(MouseEvent e) {
+
+				if (cropMode) {
+					//clamp x and y to 0 here
+					int x;
+					int y;
+					int width;
+					int height;
+
+					if (e.getX() >= startP.x) {
+						x = Math.max(0, startP.x);
+						width = Math.min(e.getX(), (int) (image.getCurrentImage().getWidth() * scale)) - x;
+					} else {
+						x = Math.max(0, e.getX());
+						width = Math.min(startP.x, (int) (image.getCurrentImage().getWidth() * scale)) - x;
+					}
+
+					if (e.getY() >= startP.y) {
+						y = Math.max(0, startP.y);
+						height = Math.min(e.getY(), (int) (image.getCurrentImage().getHeight() * scale)) - y;
+					} else {
+						y = Math.max(0, e.getY());
+						height = Math.min(startP.y, (int) (image.getCurrentImage().getHeight() * scale)) - y;
+					}
+
+					width = Math.max(0, width);
+					height = Math.max(0, height);
+
+					selection.setBounds(x, y, width, height); //selection can be set from bottom-right to top-left (or any direction)
+
+				} else {
+
+					selection.setBounds(
+							Math.min(startP.x, e.getX()),
+							Math.min(startP.y, e.getY()),
+							Math.abs(e.getX() - startP.x),
+							Math.abs(e.getY() - startP.y)
+					);
+
+					endP = e.getPoint();
+
+				}
 			}
 		};
 

@@ -1,0 +1,78 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package cosc202.andie;
+
+import static cosc202.andie.ImageAction.getTarget;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
+import java.util.ResourceBundle;
+import util.LanguageUtil;
+
+/**
+ *
+ * @author isaacjones
+ */
+public class Draw implements ImageOperation, java.io.Serializable {
+
+	public static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private Rectangle selection; // for rectangles, ellipses
+	private int mode;
+	private Color selectedColor;
+	private int fill;
+	private Point startP, endP; // for lines
+
+	public Draw(int mode, Color selectedColor, int fill) {
+		this.selection = getTarget().getSelection();
+		this.mode = mode;
+
+		this.startP = getTarget().getStartPoint();
+		this.endP = getTarget().getEndPoint();
+
+		this.selectedColor = selectedColor;
+		this.fill = fill;
+	}
+
+	@Override
+	public BufferedImage apply(BufferedImage input) {
+
+		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+		Graphics2D draw = output.createGraphics();
+
+		draw.setColor(selectedColor);
+
+		int x = (int) selection.getX(); // for oval parameters
+		int y = (int) selection.getY();
+		int width = (int) selection.getWidth();
+		int height = (int) selection.getHeight();
+
+		int switchKey = mode * 10 + fill;
+
+		switch (switchKey) {
+
+			case 10 -> { //mode 1 fill 0
+				draw.draw(selection);
+			}
+			case 11 -> { //mode 1 fill 1
+				draw.fill(selection);
+			}
+			case 20 -> { //mode 2 fill 0
+				draw.drawOval(x, y, width, height);
+			}
+			case 21 -> { //mode 2 fill 1
+				draw.fillOval(x, y, width, height);
+			}
+			case 30, 31 -> { //mode 3 fill 0
+				draw.drawLine(startP.x, startP.y, endP.x, endP.y);
+			}
+		}
+
+		draw.dispose();
+
+		return output;
+	}
+}
