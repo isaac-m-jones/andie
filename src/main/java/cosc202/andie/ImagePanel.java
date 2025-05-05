@@ -332,12 +332,10 @@ public class ImagePanel extends JPanel {
 		}
 	}
 
-	
-
 	/**
-	 * creates a MouseAdapter for drawing and cropping features. keeps track of Rectangle
-	 * selection (for rectangles and ellipses) and start and end points for
-	 * lines.
+	 * creates a MouseAdapter for drawing and cropping features. keeps track of
+	 * Rectangle selection (for rectangles and ellipses) and start and end
+	 * points for lines.
 	 */
 	private void startAdapter() {
 
@@ -363,15 +361,15 @@ public class ImagePanel extends JPanel {
 
 				updateSelection(e);
 				image.apply(new Draw(drawMode, selectedColor, fill));
-				
-				if (cropMode){
-						int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+				if (cropMode) {
+					int option = JOptionPane.showOptionDialog(null, bundle.getString("CONFIRM CROP?"), null, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
 //				Check the return value from the dialog box.
-				if (option == JOptionPane.OK_OPTION) {
-					image.apply(new Crop());
-				}
-				setCropMode(false);
+					if (option == JOptionPane.OK_OPTION) {
+						image.apply(new Crop());
+					}
+					setCropMode(false);
 				}
 
 				setSelection(null);
@@ -422,15 +420,15 @@ public class ImagePanel extends JPanel {
 
 				} else {
 
-				selection.setBounds(
-						Math.min(startP.x, e.getX()),
-						Math.min(startP.y, e.getY()),
-						Math.abs(e.getX() - startP.x),
-						Math.abs(e.getY() - startP.y)
-				);
+					selection.setBounds(
+							Math.min(startP.x, e.getX()),
+							Math.min(startP.y, e.getY()),
+							Math.abs(e.getX() - startP.x),
+							Math.abs(e.getY() - startP.y)
+					);
 
-				endP = e.getPoint();
-				
+					endP = e.getPoint();
+
 				}
 			}
 		};
