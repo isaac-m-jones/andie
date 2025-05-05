@@ -158,7 +158,7 @@ public class FilterActions {
         }
 
     }
-
+    
     public class MedianFilterAction extends ImageAction {
 
         public MedianFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
@@ -185,7 +185,7 @@ public class FilterActions {
                 radius = radiusModel.getNumber().intValue();
             }
             try {
-                target.getImage().apply(new RandomScattering(radius));
+                target.getImage().apply(new MedianFilter(radius));
                 target.repaint();
                 target.getParent().revalidate();
 
