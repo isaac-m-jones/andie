@@ -279,24 +279,26 @@ public class FilterActions {
            int input =0;
             //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
          try {
-                Object[] options = {"Horizontal","Vertical","Combined"};
-                int option = JOptionPane.showOptionDialog(null, "Please select an edge filter", "Please select an edge filter", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+                String[] options = {"Horizontal","Vertical","Combined"};
+                int option = JOptionPane.showOptionDialog(null, "Please select an edge filter", "Please select an edge filter", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
                 
-                if (option == JOptionPane.CANCEL_OPTION) {
+                if (option == 2) {
 			System.out.println("Combined");
                          input = 3;
                    
-			} else if (option == JOptionPane.OK_OPTION) {
+			} else if (option == 0) {
 				System.out.println("Horitzontal ");
                                 input = 1;
-			}else if(option == JOptionPane.NO_OPTION){
+			}else if(option == 1){
                                 System.out.println("Vertical");
                                 input =2;
                         }
-                System.out.println(input);
-                target.getImage().apply(new EdgeDetectionFilters(input));
-                target.repaint();
-                target.getParent().revalidate();
+                if(input != 0){
+                    System.out.println(input);
+                    target.getImage().apply(new EdgeDetectionFilters(input));
+                    target.repaint();
+                    target.getParent().revalidate();
+                }
             }catch (java.lang.NullPointerException np) {
 		int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
