@@ -86,14 +86,14 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
                         int finalB =(int)Math.min(255,Math.sqrt((Math.pow(bH,2)+Math.pow(bV,2))));
                         int argbF = 0;
                         
-                          finalA= Math.max(0,finalA);
-                          finalA= Math.min(255,finalA);
-                          finalR= Math.max(0,finalR);
-                          finalR= Math.min(255,finalR);
-                          finalG= Math.max(0,finalG);
-                          finalG= Math.min(255,finalG);
-                          finalB= Math.max(0,finalB);
-                          finalB= Math.min(255,finalB);
+//                          finalA= Math.max(0,finalA);
+//                          finalA= Math.min(255,finalA);
+//                          finalR= Math.max(0,finalR);
+//                          finalR= Math.min(255,finalR);
+//                          finalG= Math.max(0,finalG);
+//                          finalG= Math.min(255,finalG);
+//                          finalB= Math.max(0,finalB);
+//                          finalB= Math.min(255,finalB);
                         argbF = ((int)finalA << 24) | ((int)finalR << 16) | ((int)finalG << 8) | (int)finalB;      
 				output.setRGB(x, y, argbF); 
             }
