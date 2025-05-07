@@ -10,10 +10,12 @@ import util.LanguageUtil;
 public class Brightness implements ImageOperation, java.io.Serializable {
 
     private static final ResourceBundle bundle = LanguageUtil.getBundle();
-    private final int brightNum;
+    private final double brightNum;
+    private final double conNum;
 
-    public Brightness(int brightNum) {
+    public Brightness(double brightNum, double conNum) {
         this.brightNum = brightNum;
+        this.conNum = conNum;
     }
 
     public static int fix(int val) {
@@ -33,8 +35,9 @@ public class Brightness implements ImageOperation, java.io.Serializable {
             return null;
         }
 
-        int[] rgb;
 
+        int[] newRGB = new int[3];
+        
         for (int y = 0; y < input.getHeight(); ++y) {
             for (int x = 0; x < input.getWidth(); ++x) {
                 int argb = input.getRGB(x, y);
@@ -43,19 +46,26 @@ public class Brightness implements ImageOperation, java.io.Serializable {
                 //make new colour
 //                Color inputBright = new Color(input.getRGB(x, y), true);
 //                Color newBright;
-//
-                int a = (input.getRGB(x, y) & 0xFF000000) >>> 24;
+                int[] rgb = new int[3];
+                int a = (argb & 0xFF000000) >>> 24;
                 int r = (argb & 0x00FF0000) >> 16;
                 int g = (argb & 0x0000FF00) >> 8;
                 int b = (argb & 0x000000FF);
+                
+                rgb[0] = r;
+                rgb[1] = g;
+                rgb[2] = b;
+                
+                //temp value for each
+                int brightTemp;
 
-                rgb = input.getRaster().getPixel(x, y, new int[3]);
-                int newRed = fix(r + brightNum);
-                int newGreen = fix(g + brightNum);
-                int newBlue = fix(b + brightNum);
-                int[] newRGB = new int[]{newRed, newGreen, newBlue};
-                input.getRaster().setPixel(x, y, newRGB);
-
+                
+                for(int i = 0; i < 3; i++){
+                    brightTemp =  (int)Math.round((((1 + (conNum/100)))*(rgb[i] - 127.5)) + (127.5*(1 + (brightNum/100))));
+                    newRGB[i] = fix(brightTemp);
+                }
+                argb = (a << 24) | (newRGB[0]<< 16) | (newRGB[1]<< 8) | newRGB[2] ;
+                input.setRGB(x, y, argb);
             }
         }
 

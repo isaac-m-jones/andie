@@ -1,14 +1,20 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImageAction.target;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.Action;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JSlider;
 
 import util.LanguageUtil;
 
@@ -49,7 +55,7 @@ public class ColourActions {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction(bundle.getString("GREYSCALE"), null, bundle.getString("CONVERT TO GREYSCALE"), KeyEvent.VK_G));
         actions.add(new ImageInversionAction(bundle.getString("INVERT IMAGE"), null, bundle.getString("INVERT IMAGE"), KeyEvent.VK_I));
-        actions.add(new BrightnessAction("Brightness", null, "Change the Image Brightness", KeyEvent.VK_U));
+        actions.add(new BrightnessAction(bundle.getString("BRIGHTNESS"), null, bundle.getString("CHANGE BRIGHTNESS"), KeyEvent.VK_U));
 //        actions.add(new BrightnessAction("Brightness DOWN", null, "Decrease the Image Brightness", KeyEvent.VK_D, -25));
 
         actions.add(new ColourChannelCyclingAction("Cycle: GBR", null, "Cycle RGB to GBR", KeyEvent.VK_1, 0));
@@ -211,18 +217,48 @@ public class ColourActions {
 
     public class BrightnessAction extends ImageAction {
 
-
-
         BrightnessAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
-        
+
         @Override
         public void actionPerformed(ActionEvent e) {
-            BrightnessSlide bs = new BrightnessSlide("Brightness");
-            target.repaint();
-            target.getParent().revalidate();
+            int bright = 0;
+            int con = 0;
+            
+            JSlider jsB = new JSlider(-100, 100, 0);
+            JSlider jsC = new JSlider(-100, 100, 0);
+            JLabel jlB = new JLabel(bundle.getString("BRIGHTNESS"));
+            JLabel jlC = new JLabel(bundle.getString("CONTRAST"));
+            Box bB = new Box(BoxLayout.PAGE_AXIS);
+            String[] saB = {bundle.getString("APPLY"), bundle.getString("CANCEL")};
+            
+            bB.add(jlB);
+            bB.add(jsB);
+            bB.add(jlC);
+            bB.add(jsC);
+
+            int option = JOptionPane.showOptionDialog(null, bB, bundle.getString("BRIGHTNESS AND CONTRAST"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, saB, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                bright = jsB.getValue();
+                con = jsC.getValue();
+            }
+
+            // Create and apply the filter
+            try {
+                target.getImage().apply(new Brightness(bright, con));
+                target.repaint();
+                target.getParent().revalidate();
+            } catch (java.lang.NullPointerException np) {
+                int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+            }
+
         }
     }
+    
 
 }
