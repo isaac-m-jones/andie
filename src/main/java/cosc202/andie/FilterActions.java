@@ -47,8 +47,8 @@ public class FilterActions {
         actions.add(new RandomScatteringAction(bundle.getString("RANDOM SCATTERING"), null, bundle.getString("APPLY RANDOM SCATTERING"), null));
         actions.add(new BlockAveragingAction(bundle.getString("BLOCK AVERAGING"), null, bundle.getString("APPLY BLOCK AVERAGING"), KeyEvent.VK_M));
         actions.add(new EmbossFilterAction(bundle.getString("EMBOSS FILTER"), null, bundle.getString("APPLY A EMBOSS FILTER"), KeyEvent.VK_M));
-        actions.add(new EdgeDetectionFilterAction("Edge Detection Filter", null, "Apply a Edge detection filter", KeyEvent.VK_M));
-        actions.add(new SepiaFilterAction("Sepia filter", null, "Apply a Sepia Filter", KeyEvent.VK_M));
+        actions.add(new EdgeDetectionFilterAction(bundle.getString("EDGE DETECTION FILTER"), null, bundle.getString("APPLY A EDGE DETECTION FILTER"), KeyEvent.VK_M));
+        actions.add(new SepiaFilterAction(bundle.getString("SEPIA FILTER"), null, bundle.getString("APPLY A SEPIA FILTER"), KeyEvent.VK_M));
     }
 
     /**
@@ -396,8 +396,8 @@ public class FilterActions {
             int input = 0;
             //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
             try {
-                String[] options = {"Horizontal", "Vertical", "Combined"};
-                int option = JOptionPane.showOptionDialog(null, "Please select an edge filter", "Please select an edge filter", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+                String[] options = {bundle.getString("HORIZONTAL"), bundle.getString("VERTICAL"), bundle.getString("COMBINED")};
+                int option = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE SELECT AN EDGE DETECTION FILTER"), bundle.getString("PLEASE SELECT AN EDGE DETECTION FILTER"), JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
                 if (option == 2) {
                     System.out.println("Combined");
