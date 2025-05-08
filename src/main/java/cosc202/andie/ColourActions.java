@@ -58,11 +58,11 @@ public class ColourActions {
         actions.add(new BrightnessAction(bundle.getString("BRIGHTNESS"), null, bundle.getString("CHANGE BRIGHTNESS"), KeyEvent.VK_U));
 //        actions.add(new BrightnessAction("Brightness DOWN", null, "Decrease the Image Brightness", KeyEvent.VK_D, -25));
 
-        actions.add(new ColourChannelCyclingAction("Cycle: GBR", null, "Cycle RGB to GBR", KeyEvent.VK_1, 0));
-        actions.add(new ColourChannelCyclingAction("Cycle: BRG", null, "Cycle RGB to BRG", KeyEvent.VK_1, 1));
-        actions.add(new ColourChannelCyclingAction("Cycle: RBG", null, "Cycle RGB to RBG", KeyEvent.VK_1, 2));
-        actions.add(new ColourChannelCyclingAction("Cycle: BGR", null, "Cycle RGB to BGR", KeyEvent.VK_1, 3));
-        actions.add(new ColourChannelCyclingAction("Cycle: GRB", null, "Cycle RGB to GRB", KeyEvent.VK_1, 4));
+        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: GBR"), null, bundle.getString("CYCLE RGB TO GBR"), KeyEvent.VK_1, 0));
+        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: BRG"), null, bundle.getString("CYCLE RGB TO BRG"), KeyEvent.VK_1, 1));
+        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: RBG"), null, bundle.getString("CYCLE RGB TO RBG"), KeyEvent.VK_1, 2));
+        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: BGR"), null, bundle.getString("CYCLE RGB TO BGR"), KeyEvent.VK_1, 3));
+        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: GRB"), null, bundle.getString("CYCLE RGB TO GRB"), KeyEvent.VK_1, 4));
 
     }
 
