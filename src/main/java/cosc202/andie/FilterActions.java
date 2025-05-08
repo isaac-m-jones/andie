@@ -46,7 +46,7 @@ public class FilterActions {
         actions.add(new GaussianBlurAction(bundle.getString("GAUASSIAN BLUR"), null, bundle.getString("APPLY A GAUASSIAN BLUR"), KeyEvent.VK_M));
         actions.add(new RandomScatteringAction(bundle.getString("RANDOM SCATTERING"), null, bundle.getString("APPLY RANDOM SCATTERING"), null));
         actions.add(new BlockAveragingAction(bundle.getString("BLOCK AVERAGING"), null, bundle.getString("APPLY BLOCK AVERAGING"), KeyEvent.VK_M));
-        actions.add(new EmbossFilterAction("Emboss Filter", null, "Apply a Emboss filter", KeyEvent.VK_M));
+        actions.add(new EmbossFilterAction(bundle.getString("EMBOSS FILTER"), null, bundle.getString("APPLY A EMBOSS FILTER"), KeyEvent.VK_M));
         actions.add(new EdgeDetectionFilterAction("Edge Detection Filter", null, "Apply a Edge detection filter", KeyEvent.VK_M));
         actions.add(new SepiaFilterAction("Sepia filter", null, "Apply a Sepia Filter", KeyEvent.VK_M));
     }
@@ -335,36 +335,37 @@ public class FilterActions {
         public void actionPerformed(ActionEvent e) {
             // throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
             int input = 0;
+            String enter = bundle.getString("ENTER EMBOSS VERSION");
 //            SpinnerNumberModel inputModel = new SpinnerNumberModel(1, 1, 8, 1);
 //            JSpinner inputSpinner = new JSpinner(inputModel);
-            String[] optionsStrings = {"Version 1", "Version 2", "Version 3", "Version 4", "Version 5", "Version 6", "Version 7", "Version 8"};
+            String[] optionsStrings = {bundle.getString("VERSION 1"), bundle.getString("VERSION 2"), bundle.getString("VERSION 3"), bundle.getString("VERSION 4"), bundle.getString("VERSION 5"), bundle.getString("VERSION 6"), bundle.getString("VERSION 7"), bundle.getString("VERSION 8")};
             JComboBox<String> options = new JComboBox<String>(optionsStrings);
-            int option = JOptionPane.showOptionDialog(null, options, "enter Emboss version", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            int option = JOptionPane.showOptionDialog(null, options,enter, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
             if (option == JOptionPane.CANCEL_OPTION) {
                 return;
             } else if (option == JOptionPane.OK_OPTION) {
-                if ((String) options.getSelectedItem() == "Version 1") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 1")) {
                     input = 1;
                 }
-                if ((String) options.getSelectedItem() == "Version 2") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 2")) {
                     input = 2;
                 }
-                if ((String) options.getSelectedItem() == "Version 3") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 3")) {
                     input = 3;
                 }
-                if ((String) options.getSelectedItem() == "Version 4") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 4")) {
                     input = 4;
                 }
-                if ((String) options.getSelectedItem() == "Version 5") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 5")) {
                     input = 5;
                 }
-                if ((String) options.getSelectedItem() == "Version 6") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 6")) {
                     input = 6;
                 }
-                if ((String) options.getSelectedItem() == "Version 7") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 7")) {
                     input = 7;
                 }
-                if ((String) options.getSelectedItem() == "Version 8") {
+                if ((String) options.getSelectedItem() == bundle.getString("VERSION 8")) {
                     input = 8;
                 }
 
