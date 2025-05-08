@@ -126,8 +126,10 @@ public class FilterActions {
             // Create and apply the filter
             try {
                 target.getImage().apply(new MeanFilter(radius));
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
+				
             } catch (java.lang.NullPointerException np) {
                 int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
@@ -147,11 +149,13 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
             try {
                 target.getImage().apply(new SharpenFilter());
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
+				
             } catch (java.lang.NullPointerException np) {
                 int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
@@ -186,6 +190,7 @@ public class FilterActions {
             }
             try {
                 target.getImage().apply(new MedianFilter(radius));
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
 
@@ -194,10 +199,6 @@ public class FilterActions {
                 JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
 
-        
-    
-
-    ////throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
         }
         
         
@@ -230,12 +231,14 @@ public class FilterActions {
             }
             try {
                 target.getImage().apply(new GaussianBlur(radius));
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
+				
             } catch (java.lang.NullPointerException np) {
                 int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
-            //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
 
         }
 
@@ -267,6 +270,7 @@ public class FilterActions {
             }
             try {
                 target.getImage().apply(new RandomScattering(radius));
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
 
@@ -315,13 +319,13 @@ public class FilterActions {
             }
             try {
                 target.getImage().apply(new BlockAveraging(width, height));
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
+				
             } catch (java.lang.NullPointerException np) {
                 int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
-            //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-
         }
     }
 
@@ -333,7 +337,7 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            // throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
             int input = 0;
             String enter = bundle.getString("ENTER EMBOSS VERSION");
 //            SpinnerNumberModel inputModel = new SpinnerNumberModel(1, 1, 8, 1);
@@ -374,6 +378,7 @@ public class FilterActions {
             try {
                 if (input != 0) {
                     target.getImage().apply(new EmbossFilter(input));
+					target.getImage().change(true);
                     target.repaint();
                     target.getParent().revalidate();
                 }
@@ -394,7 +399,7 @@ public class FilterActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             int input = 0;
-            //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
             try {
                 String[] options = {bundle.getString("HORIZONTAL"), bundle.getString("VERTICAL"), bundle.getString("COMBINED")};
                 int option = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE SELECT AN EDGE DETECTION FILTER"), bundle.getString("PLEASE SELECT AN EDGE DETECTION FILTER"), JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
@@ -413,6 +418,7 @@ public class FilterActions {
                 if (input != 0) {
                     System.out.println(input);
                     target.getImage().apply(new EdgeDetectionFilters(input));
+					target.getImage().change(true);
                     target.repaint();
                     target.getParent().revalidate();
                 }
@@ -434,12 +440,13 @@ public class FilterActions {
         public void actionPerformed(ActionEvent e) {
             try {
                 target.getImage().apply(new SepiaFilter());
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
+				
             } catch (java.lang.NullPointerException np) {
                 int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
             }
-//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
         }
 
     }

@@ -68,6 +68,11 @@ class EditableImage {
      * The file where the operation sequence is stored.
      */
     private String opsFilename;
+	
+	/**
+	 * keeps track of edits
+	 */
+	private boolean changed;
 
     /**
      * <p>
@@ -86,6 +91,7 @@ class EditableImage {
         redoOps = new Stack<>();
         imageFilename = null;
         opsFilename = null;
+		changed = false;
     }
 
     /**
@@ -309,5 +315,13 @@ class EditableImage {
             current = op.apply(current);
         }
     }
+	
+	public boolean hasChanges(){
+		return changed;
+	}
+	
+	public void change(boolean b){ 
+		changed = b;
+	}
 
 }

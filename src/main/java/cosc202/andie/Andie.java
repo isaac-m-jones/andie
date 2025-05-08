@@ -1,8 +1,13 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImageAction.target;
 import java.awt.BorderLayout;
 import java.awt.Image;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.imageio.ImageIO;
 import javax.swing.Action;
@@ -10,6 +15,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JMenuBar;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JToolBar;
 
@@ -68,12 +74,38 @@ public class Andie {
 
 		Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
 		frame.setIconImage(image);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+		WindowAdapter exitListener = new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				if (target.getImage().hasChanges()) {
+					int option = JOptionPane.showConfirmDialog(null, bundle.getString("SAVE BEFORE EXITING?"), bundle.getString("WARNING"), JOptionPane.YES_NO_CANCEL_OPTION);
+
+					if (option == JOptionPane.YES_OPTION) {
+						try {
+							target.getImage().save();
+						} catch (Exception ex) {
+							Logger.getLogger(FileActions.class.getName()).log(Level.SEVERE, null, ex);
+						}
+					}
+					if (option == JOptionPane.CANCEL_OPTION) {
+						return;
+					} else {
+						System.exit(0);
+					}
+				}
+				System.exit(0);
+			}
+		};
+
+		frame.addWindowListener(exitListener);
 
 		// The main content area is an ImagePanel
 		ImagePanel imagePanel = new ImagePanel();
 		ImageAction.setTarget(imagePanel);
 		JScrollPane scrollPane = new JScrollPane(imagePanel);
+
 		frame.add(scrollPane, BorderLayout.CENTER);
 
 		// Add in menus for various types of action the user may perform.
@@ -81,30 +113,37 @@ public class Andie {
 
 		// File menus are pretty standard, so things that usually go in File menus go here.
 		FileActions fileActions = new FileActions();
+
 		menuBar.add(fileActions.createMenu());
 
 		// Likewise Edit menus are very common, so should be clear what might go here.
 		EditActions editActions = new EditActions();
+
 		menuBar.add(editActions.createMenu());
 
 		// View actions control how the image is displayed, but do not alter its actual content
 		ViewActions viewActions = new ViewActions();
+
 		menuBar.add(viewActions.createMenu());
 
 		// Transform actions can rezie, rotate, flip, crop the image
 		TransformActions transformActions = new TransformActions();
+
 		menuBar.add(transformActions.createMenu());
 
 		// Filters apply a per-pixel operation to the image, generally based on a local window
 		FilterActions filterActions = new FilterActions();
+
 		menuBar.add(filterActions.createMenu());
 
 		// Actions that affect the representation of colour in the image
 		ColourActions colourActions = new ColourActions();
+
 		menuBar.add(colourActions.createMenu());
 
 		// Drawing actions for different shapes (rectangles, ovals, lines)
 		DrawActions drawActions = new DrawActions();
+
 		menuBar.add(drawActions.createMenu());
 
 		frame.setJMenuBar(menuBar);
@@ -118,8 +157,11 @@ public class Andie {
 
 		// Add the toolbar to the frame at the top
 		frame.add(toolBar, BorderLayout.NORTH);
+
 		frame.pack();
-		frame.setVisible(true);
+
+		frame.setVisible(
+				true);
 	}
 
 	private static ImageIcon resizeIcon(String iconPath, int width, int height) {

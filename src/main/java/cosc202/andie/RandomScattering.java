@@ -50,6 +50,8 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
 				output.setRGB(x, y, pixel);
 			}
 		}
+		
+		
 
 		return output;
 	}

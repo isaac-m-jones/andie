@@ -122,6 +122,7 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new ConvertToGrey());
+			target.getImage().change(true);
             target.repaint();
             target.getParent().revalidate();
         }
@@ -160,6 +161,7 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new ImageInversion());
+			target.getImage().change(true);
             target.repaint();
             target.getParent().revalidate();
         }
@@ -209,6 +211,7 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().apply(new ColourChannelCycling(cycleMode));
+			target.getImage().change(true);
             target.repaint();
             target.getParent().revalidate();
         }
@@ -251,6 +254,7 @@ public class ColourActions {
             // Create and apply the filter
             try {
                 target.getImage().apply(new Brightness(bright, con));
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
             } catch (java.lang.NullPointerException np) {

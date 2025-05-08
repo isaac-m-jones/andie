@@ -8,7 +8,6 @@ import static cosc202.andie.ImageAction.getTarget;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
-import javax.swing.JOptionPane;
 import util.LanguageUtil;
 
 /**

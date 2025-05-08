@@ -68,6 +68,7 @@ public class TransformActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new ImageFlip(1));
+			target.getImage().change(true);
 			target.repaint();
 			target.getParent().revalidate();
 		}
@@ -87,6 +88,7 @@ public class TransformActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new ImageFlip(0));
+			target.getImage().change(true);
 			target.repaint();
 			target.getParent().revalidate();
 		}
@@ -121,6 +123,7 @@ public class TransformActions {
 			}
 
 			target.getImage().apply(new ImageResize(scale));
+			target.getImage().change(true);
 			target.repaint();
 			target.getParent().revalidate();
 
@@ -141,6 +144,7 @@ public class TransformActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new RotateImage(1));
+			target.getImage().change(true);
 			target.repaint();
 			target.getParent().revalidate();
 		}
@@ -159,6 +163,7 @@ public class TransformActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new RotateImage(0));
+			target.getImage().change(true);
 			target.repaint();
 			target.getParent().revalidate();
 		}
@@ -178,6 +183,7 @@ public class TransformActions {
 		public void actionPerformed(ActionEvent e) {
 			target.getImage().apply(new RotateImage(0));
 			target.getImage().apply(new RotateImage(0));
+			target.getImage().change(true);
 			target.repaint();
 			target.getParent().revalidate();
 		}
