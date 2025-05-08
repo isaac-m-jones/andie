@@ -44,6 +44,7 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         Convolution convV = new Convolution(kernelV,true,false);
         Convolution convHC = new Convolution(kernelH,false,true);
         Convolution convVC = new Convolution(kernelV,false,true);
+
         
         //create images
         BufferedImage outputH = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
@@ -57,6 +58,9 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
         outputV = convV.apply(outputV);
         outputHC = convHC.apply(outputHC);
         outputVC = convVC.apply(outputVC);
+
+
+        
         if (inputNum ==1){
             return outputH;
         }else if(inputNum ==2){
