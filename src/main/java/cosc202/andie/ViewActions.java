@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Toolkit;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -27,12 +28,14 @@ import util.LanguageUtil;
 public class ViewActions {
 
     private static final ResourceBundle bundle = LanguageUtil.getBundle();
+    private static JMenuItem jm;
 
     /**
      * A list of actions for the View menu.
      */
     protected ArrayList<Action> actions;
-
+    protected ArrayList<KeyStroke> shortActions;
+    
     /**
      * <p>
      * Create a set of View menu actions.
@@ -40,9 +43,20 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<>();
-        actions.add(new ZoomInAction(bundle.getString("ZOOM IN"), null, bundle.getString("ZOOM IN"), KeyEvent.VK_PLUS));
-        actions.add(new ZoomOutAction(bundle.getString("ZOOM OUT"), null, bundle.getString("ZOOM OUT"), KeyEvent.VK_MINUS));
+        shortActions = new ArrayList<>();
+        
+        actions.add(new ZoomInAction(bundle.getString("ZOOM IN"), null, bundle.getString("ZOOM IN"), KeyEvent.VK_PLUS)); //2
+        actions.add(new ZoomOutAction(bundle.getString("ZOOM OUT"), null, bundle.getString("ZOOM OUT"), KeyEvent.VK_MINUS)); //2
         actions.add(new ZoomFullAction(bundle.getString("ZOOM FULL"), null, bundle.getString("ZOOM FULL"), KeyEvent.VK_1));
+        
+        KeyStroke ctrlPLUS = KeyStroke.getKeyStroke(KeyEvent.VK_PLUS, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
+        KeyStroke ctrlMINUS = KeyStroke.getKeyStroke(KeyEvent.VK_MINUS, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
+        KeyStroke ctrlZero = KeyStroke.getKeyStroke(KeyEvent.VK_0, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
+
+        
+        shortActions.add(ctrlPLUS);
+        shortActions.add(ctrlMINUS);
+        shortActions.add(ctrlZero);
     }
 
     /**
@@ -54,11 +68,15 @@ public class ViewActions {
      */
     public JMenu createMenu() {
         JMenu viewMenu = new JMenu(bundle.getString("VIEW"));
-
-        for (Action action : actions) {
-            viewMenu.add(new JMenuItem(action));
+        int i = 0;
+        
+        for(Action action : actions){
+            jm = new JMenuItem(action);
+            jm.setAccelerator(shortActions.get(i));
+            i++;
+            viewMenu.add(jm);
         }
-
+        
         return viewMenu;
     }
 
