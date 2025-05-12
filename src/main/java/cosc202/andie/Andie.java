@@ -150,12 +150,12 @@ public class Andie {
                 
      //           LanguageActions languageActions = new LanguageActions();
        //         menuBar.add(languageActions.createMenu());
-
-		// ** Add the toolbar **
+	   	
+		//  ** Add the toolbar **
 		JToolBar toolBar = new JToolBar();
 
-		toolBar.add(createButtonWithIcon(fileActions.actions.get(0), "src/icons/open.png", bundle.getString("OPEN A FILE")));
-		toolBar.add(createButtonWithIcon(fileActions.actions.get(1), "src/icons/save.png", bundle.getString("SAVE")));
+		toolBar.add(createButtonWithIcon(fileActions.actions2.get(0), "src/icons/open.png", bundle.getString("OPEN A FILE")));
+		toolBar.add(createButtonWithIcon(fileActions.actions2.get(1), "src/icons/save.png", bundle.getString("SAVE")));
 		toolBar.add(createButtonWithIcon(editActions.actions.get(0), "src/icons/undo.png", bundle.getString("UNDO")));
 		toolBar.add(createButtonWithIcon(editActions.actions.get(1), "src/icons/redo.png", bundle.getString("REDO")));
 		toolBar.add(createButtonWithIcon(viewActions.actions.get(0), "src/icons/zoom-in.png", bundle.getString("ZOOM IN")));

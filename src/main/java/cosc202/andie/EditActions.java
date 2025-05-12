@@ -117,6 +117,7 @@ public class EditActions {
         public void actionPerformed(ActionEvent e) {
             try {
                 target.getImage().undo();
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
 
@@ -165,6 +166,7 @@ public class EditActions {
         public void actionPerformed(ActionEvent e) {
             try {
                 target.getImage().redo();
+				target.getImage().change(true);
                 target.repaint();
                 target.getParent().revalidate();
             } catch (EmptyStackException ex) {

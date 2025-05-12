@@ -25,6 +25,7 @@ public class Draw implements ImageOperation, java.io.Serializable {
 	private Color selectedColor;
 	private int fill;
 	private Point startP, endP; // for lines
+	private int scale;
 
 	public Draw(int mode, Color selectedColor, int fill) {
 		this.selection = getTarget().getSelection();
@@ -35,6 +36,8 @@ public class Draw implements ImageOperation, java.io.Serializable {
 
 		this.selectedColor = selectedColor;
 		this.fill = fill;
+		
+		this.scale = (int) Math.round(getTarget().getZoom() / 100);
 	}
 
 	@Override
@@ -67,7 +70,8 @@ public class Draw implements ImageOperation, java.io.Serializable {
 				draw.fillOval(x, y, width, height);
 			}
 			case 30, 31 -> { //mode 3 fill 0
-				draw.drawLine(startP.x, startP.y, endP.x, endP.y);
+			//	draw.drawLine(startP.x, startP.y, endP.x, endP.y);
+				draw.drawLine(startP.x / scale, startP.y / scale, endP.x / scale, endP.y / scale);
 			}
 		}
 
