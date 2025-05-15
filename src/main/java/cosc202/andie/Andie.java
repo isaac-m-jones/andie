@@ -148,8 +148,8 @@ public class Andie {
 
 		frame.setJMenuBar(menuBar);
                 
-     //           LanguageActions languageActions = new LanguageActions();
-       //         menuBar.add(languageActions.createMenu());
+               LanguageActions languageActions = new LanguageActions();
+               menuBar.add(languageActions.createMenu());
 	   	
 		//  ** Add the toolbar **
 		JToolBar toolBar = new JToolBar();
