@@ -4,6 +4,7 @@
  */
 package cosc202.andie;
 
+import java.awt.Rectangle;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,11 +16,14 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class ImagePanelTest {
 	
+	private ImagePanel testPanel;
+	
 	public ImagePanelTest() {
 	}
 	
 	@BeforeEach
 	public void setUp() {
+		testPanel = new ImagePanel();
 	}
 	
 	@AfterEach
@@ -28,9 +32,27 @@ public class ImagePanelTest {
 	
 	@Test
 	public void testGetZoomAfterSetZoom() {
-		ImagePanel testPanel = new ImagePanel();
 		testPanel.setZoom(120.0);
 		assertEquals(testPanel.getZoom(), 120.0);
 	}
+	
+	@Test
+	public void testSelection() {
+		Rectangle testRectangle = new Rectangle(10, 20, 25, 45);
+		testPanel.setSelection(testRectangle);
+		assertEquals(testPanel.getSelection(), testRectangle);
+	}
+	
+	@Test
+	public void testCropMode() {
+		testPanel.setDrawMode(2);
+		assertEquals(testPanel.getDrawMode(), 2);
+	}
+	
+	@Test 
+	public void testImageNotNull() {
+		assertNotNull(testPanel.getImage());
+}
+	
 	
 }
