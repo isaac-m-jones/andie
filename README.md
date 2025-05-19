@@ -39,7 +39,7 @@ For the show us something we created a sepia filter which gives the image a vint
     
 For testing we used various different images and files for each new feature. 
 .png images with red, blue, green, and transparent (alpha channel) parts were useful for debugging the colour modifiers. The provided clocktower image was useful to have as a reference. 
-Aswell as this for testing the convolution various images with details on the edges were tested to ensrure the convolution worked correctly around the edge of an image.
+Aswell as this for testing the convolution various images with details on the edges were tested to ensure the convolution worked correctly around the edge of an image.
 
 
 ## Bugs/Problems
