@@ -13,14 +13,23 @@ import util.LanguageUtil;
  *
  * @author bucha
  */
+
 public class EmbossFilter implements ImageOperation, java.io.Serializable {
 private int inputNum;
+    /*
+    Constructor for emboss filter where the users passes through an input to determine what emboss version will be applied to the image
+    */
      EmbossFilter(int input ){
          this.inputNum = input;
      }
     
     
     @Override
+    /*
+    Emboss filter is applied to the image the version is determined by the input 
+    @param input the image which the emboss filter will be applied to 
+    @return the image with the emboss filter applied to it
+    */
     public BufferedImage apply(BufferedImage input) {
        // throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
        int size = 3;
@@ -58,14 +67,14 @@ private int inputNum;
     }
     if(inputNum ==3){
         kernel = new Kernel(size,size,array3); 
-        System.out.println(3);
+       
     }
     if(inputNum ==4){
         kernel = new Kernel(size,size,array4); 
     }
     if(inputNum ==5){
         kernel = new Kernel(size,size,array5); 
-        System.out.println(5);
+        
     }
     if(inputNum ==6){
         kernel = new Kernel(size,size,array6); 
