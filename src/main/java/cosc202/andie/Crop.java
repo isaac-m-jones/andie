@@ -12,7 +12,7 @@ import util.LanguageUtil;
 
 /**
  * <p>
- * Cropping function using mouse selection.
+ * ImageOperation for a cropping function using mouse selection.
  * </p>
  * @author jonis575
  */

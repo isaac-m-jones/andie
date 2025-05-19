@@ -9,7 +9,7 @@ import util.LanguageUtil;
 
 /**
  * <p>
- * Brightness and Contrast adjustment feature.
+ * ImageOperation for brightness and contrast adjustment.
  * </p>
  * @author chawi03
  */

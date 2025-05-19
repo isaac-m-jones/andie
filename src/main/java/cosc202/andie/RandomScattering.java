@@ -10,7 +10,9 @@ import util.LanguageUtil;
 import java.lang.*;
 
 /**
- *
+ * <p>
+ * ImageOperation to apply a random scattering filter.
+ * </p>
  * @author jonis575
  */
 public class RandomScattering implements ImageOperation, java.io.Serializable {

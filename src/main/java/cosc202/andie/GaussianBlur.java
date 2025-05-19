@@ -6,7 +6,9 @@
 package cosc202.andie;
 
 /**
- *
+ * <p>
+ * ImageOperation to apply a Gaussian blur filter.
+ * </p>
  * @author bucjo818
  */
 import java.lang.Math;

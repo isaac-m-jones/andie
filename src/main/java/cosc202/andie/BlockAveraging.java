@@ -12,7 +12,7 @@ import util.LanguageUtil;
 
 /**
  * <p>
- * Block Averaging Filter.
+ * ImageOperation for a block averaging filter.
  * </p>
  *
  * @author chawi053

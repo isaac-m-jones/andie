@@ -9,7 +9,9 @@ package cosc202.andie;
 
 
 /**
- *
+ * <p>
+ * ImageOperation to apply a sharpen filter.
+ * <p>
  * @author bucha
  */
 import java.awt.image.*;

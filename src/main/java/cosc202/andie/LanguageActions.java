@@ -15,6 +15,9 @@ import java.util.logging.Logger;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 /**
+ * <p>
+ * Actions provided by the Language menu.
+ * </p>
  *
  * @author bucjo818
  */
@@ -24,7 +27,7 @@ public class LanguageActions {
 	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	/**
-	 * A list of actions for the Edit menu.
+	 * A list of actions for the Language menu.
 	 */
 	protected ArrayList<Action> actions;
 
@@ -85,7 +88,6 @@ public class LanguageActions {
 				properties.store(out, "Updated");
 				int error = JOptionPane.showOptionDialog(null, bundle.getString("RESTART TO CHANGE LANGUAGE"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
 
-				//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 			} catch (FileNotFoundException ex) {
 				System.out.println("Could not find language properties file");
 			} catch (IOException ex) {

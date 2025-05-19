@@ -10,7 +10,9 @@ import javax.swing.*;
 import util.LanguageUtil;
 
 /**
- *
+ * <p>
+ * Actions provided by the Transform menu.
+ * </p>
  * @author isaacjones
  */
 public class TransformActions {

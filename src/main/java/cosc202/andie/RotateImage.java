@@ -10,7 +10,9 @@ import javax.swing.JOptionPane;
 import util.LanguageUtil;
 
 /**
- *
+ * <p>
+ * ImageOperation to apply left or right 90 degree rotations or 180 degree rotations.
+ * </p>
  * @author isaacjones
  */
 public class RotateImage implements ImageOperation {

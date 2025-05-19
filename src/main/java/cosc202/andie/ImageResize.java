@@ -13,7 +13,9 @@ import javax.swing.JOptionPane;
 import util.LanguageUtil;
 
 /**
- *
+ * <p>
+ * ImageOperation for image resizing.
+ * </p>
  * @author isaacjones
  */
 public class ImageResize implements ImageOperation, Serializable {

@@ -5,7 +5,9 @@
 package cosc202.andie;
 
 /**
- *
+ * <p>
+ * ImageOperation to apply a median filter.
+ * </p>
  * @author bucjo818
  */
 import java.awt.image.*;
