@@ -16,10 +16,18 @@ import util.LanguageUtil;
  */
 public class EdgeDetectionFilters implements ImageOperation, java.io.Serializable  {
     int inputNum;
+    /*
+    Constructor for edgeDetectionFilter input determines if filter will be Horizontal, Vertical, or combined
+    */
     EdgeDetectionFilters(int inputNum){
         this.inputNum = inputNum;
     }
     @Override
+    /*
+    applies the edgeDetection filter to the image 
+    @param input the image being passed through
+    @return the resulting image with the edge detection filter applied
+    */
     public BufferedImage apply(BufferedImage input) {
         
 //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody

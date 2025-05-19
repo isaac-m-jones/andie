@@ -20,11 +20,17 @@ public class Convolution implements ImageOperation, java.io.Serializable {
     Kernel kern;
     boolean midPoint = false;
     boolean clipping = false;
-
+    
+    /*
+    Cosntructs a convolution based on the kernel passed through
+    */
+    
     public Convolution(Kernel kern) {
         this.kern = kern;
     }
-
+    /*
+    Cosntructs a convolution based on the kernel passed through which also provides clipping and adds a midpoint 
+    */
     public Convolution(Kernel kern, boolean midPoint, boolean clipping) {
         this.kern = kern;
         this.midPoint = midPoint;
@@ -33,6 +39,9 @@ public class Convolution implements ImageOperation, java.io.Serializable {
     }
 
     @Override
+    /*
+    applies the convolution to the image
+    */
     public BufferedImage apply(BufferedImage input) {
         //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);

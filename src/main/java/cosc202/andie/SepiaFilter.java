@@ -10,9 +10,18 @@ import java.awt.image.BufferedImage;
  *
  * @author bucha
  */
+
+
+
+
 public class SepiaFilter implements ImageOperation, java.io.Serializable  {
 
     @Override
+    /*
+    Appleis a sepia filter to an image giving it a vintage feel 
+    @param input the image which the filter is being applied to 
+    @return the resulting image with the sepia filter applied 
+    */
     public BufferedImage apply(BufferedImage input) {
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         for (int x = 0; x < input.getWidth(); ++x) {

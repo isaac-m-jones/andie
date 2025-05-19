@@ -416,7 +416,6 @@ public class FilterActions {
                     input = 2;
                 }
                 if (input != 0) {
-                    System.out.println(input);
                     target.getImage().apply(new EdgeDetectionFilters(input));
 					target.getImage().change(true);
                     target.repaint();
