@@ -7,6 +7,13 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 import util.LanguageUtil;
 
+/**
+ * <p>
+ * Brightness and Contrast adjustment feature.
+ * </p>
+ * @author chawi03
+ */
+
 public class Brightness implements ImageOperation, java.io.Serializable {
 
     private static final ResourceBundle bundle = LanguageUtil.getBundle();

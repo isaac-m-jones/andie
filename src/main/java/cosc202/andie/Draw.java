@@ -14,7 +14,9 @@ import java.util.ResourceBundle;
 import util.LanguageUtil;
 
 /**
- *
+ * <p>
+ * Drawing feature using mouse selection. 
+ * </p>
  * @author isaacjones
  */
 public class Draw implements ImageOperation, java.io.Serializable {

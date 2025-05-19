@@ -5,7 +5,7 @@
 package cosc202.andie;
 
 /**
- *
+ * 
  * @author bucha
  */
 import java.awt.image.*;

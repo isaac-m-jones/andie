@@ -12,7 +12,9 @@ import javax.swing.colorchooser.AbstractColorChooserPanel;
 import util.LanguageUtil;
 
 /**
- *
+ * <p>
+ * Actions provided by the Draw menu.
+ * </p>
  * @author isaacjones
  */
 public class DrawActions {
