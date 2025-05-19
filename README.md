@@ -32,10 +32,14 @@ Cropping instructions - after selecting the Crop feature from the Transform menu
 Drawing instructions - the user can select colour and fill options at any time. The program will enter 'draw mode' when a shape (rectangle, ellipse, line) is selected, enabling the user to draw continuously until 'exit drawing' is selected in the menu.
 note: selecting Crop while in 'draw mode' will cancel the drawing operations, and vice versa.
 
+Show us something: 
+For the show us something we created a sepia filter which gives the image a vintage feel.
+
 ## Testing
     
 For testing we used various different images and files for each new feature. 
 .png images with red, blue, green, and transparent (alpha channel) parts were useful for debugging the colour modifiers. The provided clocktower image was useful to have as a reference. 
+Aswell as this for testing the convolution various images with details on the edges were tested to ensrure the convolution worked correctly around the edge of an image.
 
 
 ## Bugs/Problems
