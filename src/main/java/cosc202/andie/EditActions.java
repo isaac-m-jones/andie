@@ -27,150 +27,150 @@ import util.LanguageUtil;
  */
 public class EditActions {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
-    private static JMenuItem jm;
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static JMenuItem jm;
 
-    /**
-     * A list of actions for the Edit menu.
-     */
-    protected ArrayList<Action> actions;
-    protected ArrayList<KeyStroke> shortActions;
+	/**
+	 * A list of actions for the Edit menu.
+	 */
+	protected ArrayList<Action> actions;
+	protected ArrayList<KeyStroke> shortActions;
 
-    /**
-     * <p>
-     * Create a set of Edit menu actions.
-     * </p>
-     */
-    public EditActions() {
-        actions = new ArrayList<>();
-        shortActions = new ArrayList<>();
+	/**
+	 * <p>
+	 * Create a set of Edit menu actions.
+	 * </p>
+	 */
+	public EditActions() {
+		actions = new ArrayList<>();
+		shortActions = new ArrayList<>();
 
-        actions.add(new UndoAction(bundle.getString("UNDO"), null, bundle.getString("UNDO"), KeyEvent.VK_Z));
-        actions.add(new RedoAction(bundle.getString("REDO"), null, bundle.getString("REDO"), KeyEvent.VK_Y));
+		actions.add(new UndoAction(bundle.getString("UNDO"), null, bundle.getString("UNDO"), KeyEvent.VK_Z));
+		actions.add(new RedoAction(bundle.getString("REDO"), null, bundle.getString("REDO"), KeyEvent.VK_Y));
 
-        KeyStroke ctrlZ = KeyStroke.getKeyStroke(KeyEvent.VK_Z, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
-        KeyStroke ctrlY = KeyStroke.getKeyStroke(KeyEvent.VK_Y, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
+		KeyStroke ctrlZ = KeyStroke.getKeyStroke(KeyEvent.VK_Z, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
+		KeyStroke ctrlY = KeyStroke.getKeyStroke(KeyEvent.VK_Y, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
 
-        shortActions.add(ctrlZ);
-        shortActions.add(ctrlY);
+		shortActions.add(ctrlZ);
+		shortActions.add(ctrlY);
 
-    }
+	}
 
-    /**
-     * <p>
-     * Create a menu containing the list of Edit actions.
-     * </p>
-     *
-     * @return The edit menu UI element.
-     */
-    public JMenu createMenu() {
-        JMenu editMenu = new JMenu(bundle.getString("EDIT"));
-        int i = 0;
+	/**
+	 * <p>
+	 * Create a menu containing the list of Edit actions.
+	 * </p>
+	 *
+	 * @return The edit menu UI element.
+	 */
+	public JMenu createMenu() {
+		JMenu editMenu = new JMenu(bundle.getString("EDIT"));
+		int i = 0;
 
-        for (Action action : actions) {
-            jm = new JMenuItem(action);
-            jm.setAccelerator(shortActions.get(i));
-            i++;
-            editMenu.add(jm);
-        }
+		for (Action action : actions) {
+			jm = new JMenuItem(action);
+			jm.setAccelerator(shortActions.get(i));
+			i++;
+			editMenu.add(jm);
+		}
 
-        return editMenu;
-    }
+		return editMenu;
+	}
 
-    /**
-     * <p>
-     * Action to undo an {@link ImageOperation}.
-     * </p>
-     *
-     * @see EditableImage#undo()
-     */
-    public class UndoAction extends ImageAction {
+	/**
+	 * <p>
+	 * Action to undo an {@link ImageOperation}.
+	 * </p>
+	 *
+	 * @see EditableImage#undo()
+	 */
+	public class UndoAction extends ImageAction {
 
-        /**
-         * <p>
-         * Create a new undo action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		/**
+		 * <p>
+		 * Create a new undo action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        /**
-         * <p>
-         * Callback for when the undo action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the UndoAction is triggered. It undoes
-         * the most recently applied operation.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            try {
-                target.getImage().undo();
+		/**
+		 * <p>
+		 * Callback for when the undo action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the UndoAction is triggered. It undoes
+		 * the most recently applied operation.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			try {
+				target.getImage().undo();
 				target.getImage().change(true);
-                target.repaint();
-                target.getParent().revalidate();
+				target.repaint();
+				target.getParent().revalidate();
 
-            } catch (EmptyStackException ex) {
-            }
-        }
-    }
+			} catch (EmptyStackException ex) {
+			}
+		}
+	}
 
-    /**
-     * <p>
-     * Action to redo an {@link ImageOperation}.
-     * </p>
-     *
-     * @see EditableImage#redo()
-     */
-    public class RedoAction extends ImageAction {
+	/**
+	 * <p>
+	 * Action to redo an {@link ImageOperation}.
+	 * </p>
+	 *
+	 * @see EditableImage#redo()
+	 */
+	public class RedoAction extends ImageAction {
 
-        /**
-         * <p>
-         * Create a new redo action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		/**
+		 * <p>
+		 * Create a new redo action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        /**
-         * <p>
-         * Callback for when the redo action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the RedoAction is triggered. It redoes
-         * the most recently undone operation.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            try {
-                target.getImage().redo();
+		/**
+		 * <p>
+		 * Callback for when the redo action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the RedoAction is triggered. It redoes
+		 * the most recently undone operation.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			try {
+				target.getImage().redo();
 				target.getImage().change(true);
-                target.repaint();
-                target.getParent().revalidate();
-            } catch (EmptyStackException ex) {
-            }
-        }
-    }
+				target.repaint();
+				target.getParent().revalidate();
+			} catch (EmptyStackException ex) {
+			}
+		}
+	}
 }

@@ -16,11 +16,12 @@ import util.LanguageUtil;
  * <p>
  * ImageOperation for image resizing.
  * </p>
+ *
  * @author isaacjones
  */
 public class ImageResize implements ImageOperation, Serializable {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	private int scale;
 

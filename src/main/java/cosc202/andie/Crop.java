@@ -14,6 +14,7 @@ import util.LanguageUtil;
  * <p>
  * ImageOperation for a cropping function using mouse selection.
  * </p>
+ *
  * @author jonis575
  */
 public class Crop implements ImageOperation, java.io.Serializable {

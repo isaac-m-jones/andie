@@ -5,14 +5,10 @@
  */
 package cosc202.andie;
 
-/*
-
-
 /**
  * <p>
  * ImageOperation to apply a sharpen filter.
- * <p>
- * @author bucha
+ * </p>
  */
 import java.awt.image.*;
 import java.util.*;
@@ -48,11 +44,11 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
 //		int b = (argb & 0x000000FF);
 //                System.out.println("R: " + r +" G: "+ g +" B: "+ b);
 		//ConvolveOp convOp = new ConvolveOp(kernel);
-                Convolution conv = new Convolution(kernel,false,true);
+		Convolution conv = new Convolution(kernel, false, true);
 		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-		
-                //convOp.filter(input, output);
-                output = conv.apply(output);
+
+		//convOp.filter(input, output);
+		output = conv.apply(output);
 //                 argb =output.getRGB(10,10);
 //                 r = (argb & 0x00FF0000) >> 16;
 //		 g = (argb & 0x0000FF00) >> 8;
@@ -60,6 +56,4 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
 //                 System.out.println("R: " + r +" G: "+ g +" B: "+ b);
 		return output;
 	}
-
-	//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 }

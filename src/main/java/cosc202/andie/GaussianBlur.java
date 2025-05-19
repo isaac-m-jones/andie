@@ -9,9 +9,9 @@ package cosc202.andie;
  * <p>
  * ImageOperation to apply a Gaussian blur filter.
  * </p>
+ *
  * @author bucjo818
  */
-import java.lang.Math;
 import java.awt.image.*;
 import java.util.*;
 import util.LanguageUtil;
@@ -57,17 +57,12 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
 
 		}
 		Kernel kernel = new Kernel((2 * radius + 1), (2 * radius + 1), array);
-                Convolution conv = new Convolution(kernel);
+		Convolution conv = new Convolution(kernel);
 		//ConvolveOp convOp = new ConvolveOp(kernel);		
-                BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
 		//convOp.filter(input, output);
-                output = conv.apply(output);
-
-              
+		output = conv.apply(output);
 
 		return output;
 	}
-//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-//double func =   
-
 }

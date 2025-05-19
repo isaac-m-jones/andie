@@ -1,6 +1,5 @@
 package cosc202.andie;
 
-import java.awt.Rectangle;
 import java.awt.image.*;
 import java.util.*;
 import util.LanguageUtil;
@@ -27,76 +26,75 @@ import util.LanguageUtil;
  */
 public class MeanFilter implements ImageOperation, java.io.Serializable {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
-    /**
-     * The size of filter to apply. A radius of 1 is a 3x3 filter, a radius of 2
-     * a 5x5 filter, and so forth.
-     */
-    private int radius;
+	/**
+	 * The size of filter to apply. A radius of 1 is a 3x3 filter, a radius of 2
+	 * a 5x5 filter, and so forth.
+	 */
+	private int radius;
 
-    /**
-     * <p>
-     * Construct a Mean filter with the given size.
-     * </p>
-     *
-     * <p>
-     * The size of the filter is the 'radius' of the convolution kernel used. A
-     * size of 1 is a 3x3 filter, 2 is 5x5, and so on. Larger filters give a
-     * stronger blurring effect.
-     * </p>
-     *
-     * @param radius The radius of the newly constructed MeanFilter
-     */
-    MeanFilter(int radius) {
-        this.radius = radius;
-    }
+	/**
+	 * <p>
+	 * Construct a Mean filter with the given size.
+	 * </p>
+	 *
+	 * <p>
+	 * The size of the filter is the 'radius' of the convolution kernel used. A
+	 * size of 1 is a 3x3 filter, 2 is 5x5, and so on. Larger filters give a
+	 * stronger blurring effect.
+	 * </p>
+	 *
+	 * @param radius The radius of the newly constructed MeanFilter
+	 */
+	MeanFilter(int radius) {
+		this.radius = radius;
+	}
 
-    /**
-     * <p>
-     * Construct a Mean filter with the default size.
-     * </p
-     * >
-     * <p>
-     * By default, a Mean filter has radius 1.
-     * </p>
-     *
-     * @see MeanFilter(int)
-     */
-    @SuppressWarnings("unused")
-    MeanFilter() {
-        this(1);
-    }
+	/**
+	 * <p>
+	 * Construct a Mean filter with the default size.
+	 * </p
+	 * >
+	 * <p>
+	 * By default, a Mean filter has radius 1.
+	 * </p>
+	 *
+	 * @see MeanFilter(int)
+	 */
+	@SuppressWarnings("unused")
+	MeanFilter() {
+		this(1);
+	}
 
-    /**
-     * <p>
-     * Apply a Mean filter to an image.
-     * </p>
-     *
-     * <p>
-     * As with many filters, the Mean filter is implemented via convolution. The
-     * size of the convolution kernel is specified by the {@link radius}. Larger
-     * radii lead to stronger blurring.
-     * </p>
-     *
-     * @param input The image to apply the Mean filter to.
-     * @return The resulting (blurred)) image.
-     */
-    @Override
-    public BufferedImage apply(BufferedImage input) {
-        int size = (2 * radius + 1) * (2 * radius + 1);
-        float[] array = new float[size];
-        Arrays.fill(array, 1.0f / size);
+	/**
+	 * <p>
+	 * Apply a Mean filter to an image.
+	 * </p>
+	 *
+	 * <p>
+	 * As with many filters, the Mean filter is implemented via convolution. The
+	 * size of the convolution kernel is specified by the {@link radius}. Larger
+	 * radii lead to stronger blurring.
+	 * </p>
+	 *
+	 * @param input The image to apply the Mean filter to.
+	 * @return The resulting (blurred)) image.
+	 */
+	@Override
+	public BufferedImage apply(BufferedImage input) {
+		int size = (2 * radius + 1) * (2 * radius + 1);
+		float[] array = new float[size];
+		Arrays.fill(array, 1.0f / size);
 
-        Kernel kernel = new Kernel(2 * radius + 1, 2 * radius + 1, array);
-        //ConvolveOp convOp = new ConvolveOp(kernel);
-        Convolution conv = new Convolution(kernel);
-        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        //convOp.filter(input, output);
-        output =conv.apply(output);
+		Kernel kernel = new Kernel(2 * radius + 1, 2 * radius + 1, array);
+		//ConvolveOp convOp = new ConvolveOp(kernel);
+		Convolution conv = new Convolution(kernel);
+		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+		//convOp.filter(input, output);
+		output = conv.apply(output);
 
-        return output;
-    }
-
+		return output;
+	}
 
 }

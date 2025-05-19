@@ -39,230 +39,229 @@ import util.LanguageUtil;
  */
 public class ColourActions {
 
-    private static final ResourceBundle bundle = LanguageUtil.getBundle();
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 //will
-    /**
-     * A list of actions for the Colour menu.
-     */
-    protected ArrayList<Action> actions;
+	/**
+	 * A list of actions for the Colour menu.
+	 */
+	protected ArrayList<Action> actions;
 
-    /**
-     * <p>
-     * Create a set of Colour menu actions.
-     * </p>
-     */
-    public ColourActions() {
-        actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction(bundle.getString("GREYSCALE"), null, bundle.getString("CONVERT TO GREYSCALE"), KeyEvent.VK_G));
-        actions.add(new ImageInversionAction(bundle.getString("INVERT IMAGE"), null, bundle.getString("INVERT IMAGE"), KeyEvent.VK_I));
-        actions.add(new BrightnessAction(bundle.getString("BRIGHTNESS"), null, bundle.getString("CHANGE BRIGHTNESS"), KeyEvent.VK_U));
+	/**
+	 * <p>
+	 * Create a set of Colour menu actions.
+	 * </p>
+	 */
+	public ColourActions() {
+		actions = new ArrayList<>();
+		actions.add(new ConvertToGreyAction(bundle.getString("GREYSCALE"), null, bundle.getString("CONVERT TO GREYSCALE"), KeyEvent.VK_G));
+		actions.add(new ImageInversionAction(bundle.getString("INVERT IMAGE"), null, bundle.getString("INVERT IMAGE"), KeyEvent.VK_I));
+		actions.add(new BrightnessAction(bundle.getString("BRIGHTNESS"), null, bundle.getString("CHANGE BRIGHTNESS"), KeyEvent.VK_U));
 //        actions.add(new BrightnessAction("Brightness DOWN", null, "Decrease the Image Brightness", KeyEvent.VK_D, -25));
 
-        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: GBR"), null, bundle.getString("CYCLE RGB TO GBR"), KeyEvent.VK_1, 0));
-        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: BRG"), null, bundle.getString("CYCLE RGB TO BRG"), KeyEvent.VK_1, 1));
-        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: RBG"), null, bundle.getString("CYCLE RGB TO RBG"), KeyEvent.VK_1, 2));
-        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: BGR"), null, bundle.getString("CYCLE RGB TO BGR"), KeyEvent.VK_1, 3));
-        actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: GRB"), null, bundle.getString("CYCLE RGB TO GRB"), KeyEvent.VK_1, 4));
+		actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: GBR"), null, bundle.getString("CYCLE RGB TO GBR"), KeyEvent.VK_1, 0));
+		actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: BRG"), null, bundle.getString("CYCLE RGB TO BRG"), KeyEvent.VK_1, 1));
+		actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: RBG"), null, bundle.getString("CYCLE RGB TO RBG"), KeyEvent.VK_1, 2));
+		actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: BGR"), null, bundle.getString("CYCLE RGB TO BGR"), KeyEvent.VK_1, 3));
+		actions.add(new ColourChannelCyclingAction(bundle.getString("CYCLE: GRB"), null, bundle.getString("CYCLE RGB TO GRB"), KeyEvent.VK_1, 4));
 
-    }
+	}
 
-    /**
-     * <p>
-     * Create a menu containing the list of Colour actions.
-     * </p>
-     *
-     * @return The colour menu UI element.
-     */
-    public JMenu createMenu() {
-        JMenu fileMenu = new JMenu(bundle.getString("COLOUR"));
+	/**
+	 * <p>
+	 * Create a menu containing the list of Colour actions.
+	 * </p>
+	 *
+	 * @return The colour menu UI element.
+	 */
+	public JMenu createMenu() {
+		JMenu fileMenu = new JMenu(bundle.getString("COLOUR"));
 
-        for (Action action : actions) {
-            fileMenu.add(new JMenuItem(action));
-        }
+		for (Action action : actions) {
+			fileMenu.add(new JMenuItem(action));
+		}
 
-        return fileMenu;
-    }
+		return fileMenu;
+	}
 
-    /**
-     * <p>
-     * Action to convert an image to greyscale.
-     * </p>
-     *
-     * @see ConvertToGrey
-     */
-    public class ConvertToGreyAction extends ImageAction {
+	/**
+	 * <p>
+	 * Action to convert an image to greyscale.
+	 * </p>
+	 *
+	 * @see ConvertToGrey
+	 */
+	public class ConvertToGreyAction extends ImageAction {
 
-        /**
-         * <p>
-         * Create a new convert-to-grey action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        ConvertToGreyAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		/**
+		 * <p>
+		 * Create a new convert-to-grey action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		ConvertToGreyAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        /**
-         * <p>
-         * Callback for when the convert-to-grey action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the ConvertToGreyAction is triggered.
-         * It changes the image to greyscale.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ConvertToGrey());
+		/**
+		 * <p>
+		 * Callback for when the convert-to-grey action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the ConvertToGreyAction is triggered.
+		 * It changes the image to greyscale.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ConvertToGrey());
 			target.getImage().change(true);
-            target.repaint();
-            target.getParent().revalidate();
-        }
+			target.repaint();
+			target.getParent().revalidate();
+		}
 
-    }
+	}
 
-    public class ImageInversionAction extends ImageAction {
+	public class ImageInversionAction extends ImageAction {
 
-        /**
-         * <p>
-         * Create a new image inversion action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        ImageInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		/**
+		 * <p>
+		 * Create a new image inversion action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		ImageInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        /**
-         * <p>
-         * Callback for when the image inversion action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the ImageInversionAction is triggered.
-         * It changes the inverts the images colours.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ImageInversion());
+		/**
+		 * <p>
+		 * Callback for when the image inversion action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the ImageInversionAction is triggered.
+		 * It changes the inverts the images colours.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ImageInversion());
 			target.getImage().change(true);
-            target.repaint();
-            target.getParent().revalidate();
-        }
+			target.repaint();
+			target.getParent().revalidate();
+		}
 
-    }
+	}
 
-    /**
-     * <p>
-     * Action to cycle throught the colours.
-     * </p>
-     *
-     * @see ConvertToGrey
-     */
-    public class ColourChannelCyclingAction extends ImageAction {
+	/**
+	 * <p>
+	 * Action to cycle throught the colours.
+	 * </p>
+	 *
+	 * @see ConvertToGrey
+	 */
+	public class ColourChannelCyclingAction extends ImageAction {
 
-        private int cycleMode;
+		private int cycleMode;
 
-        /**
-         * <p>
-         * Create a new colour channel cycling action.
-         * </p>
-         *
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut (ignored if
-         * null).
-         */
-        ColourChannelCyclingAction(String name, ImageIcon icon, String desc, Integer mnemonic, int cycleMode) {
-            super(name, icon, desc, mnemonic);
-            this.cycleMode = cycleMode;
+		/**
+		 * <p>
+		 * Create a new colour channel cycling action.
+		 * </p>
+		 *
+		 * @param name The name of the action (ignored if null).
+		 * @param icon An icon to use to represent the action (ignored if null).
+		 * @param desc A brief description of the action (ignored if null).
+		 * @param mnemonic A mnemonic key to use as a shortcut (ignored if
+		 * null).
+		 */
+		ColourChannelCyclingAction(String name, ImageIcon icon, String desc, Integer mnemonic, int cycleMode) {
+			super(name, icon, desc, mnemonic);
+			this.cycleMode = cycleMode;
 
-        }
+		}
 
-        /**
-         * <p>
-         * Callback for when the colour channel cycling action is triggered.
-         * </p>
-         *
-         * <p>
-         * This method is called whenever the ColourChannelCycling is triggered.
-         * It ccycles through the different colours.
-         * </p>
-         *
-         * @param e The event triggering this callback.
-         */
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ColourChannelCycling(cycleMode));
+		/**
+		 * <p>
+		 * Callback for when the colour channel cycling action is triggered.
+		 * </p>
+		 *
+		 * <p>
+		 * This method is called whenever the ColourChannelCycling is triggered.
+		 * It ccycles through the different colours.
+		 * </p>
+		 *
+		 * @param e The event triggering this callback.
+		 */
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			target.getImage().apply(new ColourChannelCycling(cycleMode));
 			target.getImage().change(true);
-            target.repaint();
-            target.getParent().revalidate();
-        }
+			target.repaint();
+			target.getParent().revalidate();
+		}
 
-    }
+	}
 
-    public class BrightnessAction extends ImageAction {
+	public class BrightnessAction extends ImageAction {
 
-        BrightnessAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
+		BrightnessAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+			super(name, icon, desc, mnemonic);
+		}
 
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            int bright = 0;
-            int con = 0;
-            
-            JSlider jsB = new JSlider(-100, 100, 0);
-            JSlider jsC = new JSlider(-100, 100, 0);
-            JLabel jlB = new JLabel(bundle.getString("BRIGHTNESS"));
-            JLabel jlC = new JLabel(bundle.getString("CONTRAST"));
-            Box bB = new Box(BoxLayout.PAGE_AXIS);
-            String[] saB = {bundle.getString("APPLY"), bundle.getString("CANCEL")};
-            
-            bB.add(jlB);
-            bB.add(jsB);
-            bB.add(jlC);
-            bB.add(jsC);
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			int bright = 0;
+			int con = 0;
 
-            int option = JOptionPane.showOptionDialog(null, bB, bundle.getString("BRIGHTNESS AND CONTRAST"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, saB, null);
+			JSlider jsB = new JSlider(-100, 100, 0);
+			JSlider jsC = new JSlider(-100, 100, 0);
+			JLabel jlB = new JLabel(bundle.getString("BRIGHTNESS"));
+			JLabel jlC = new JLabel(bundle.getString("CONTRAST"));
+			Box bB = new Box(BoxLayout.PAGE_AXIS);
+			String[] saB = {bundle.getString("APPLY"), bundle.getString("CANCEL")};
 
-            // Check the return value from the dialog box.
-            if (option == JOptionPane.CANCEL_OPTION) {
-                return;
-            } else if (option == JOptionPane.OK_OPTION) {
-                bright = jsB.getValue();
-                con = jsC.getValue();
-            }
+			bB.add(jlB);
+			bB.add(jsB);
+			bB.add(jlC);
+			bB.add(jsC);
 
-            // Create and apply the filter
-            try {
-                target.getImage().apply(new Brightness(bright, con));
+			int option = JOptionPane.showOptionDialog(null, bB, bundle.getString("BRIGHTNESS AND CONTRAST"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, saB, null);
+
+			// Check the return value from the dialog box.
+			if (option == JOptionPane.CANCEL_OPTION) {
+				return;
+			} else if (option == JOptionPane.OK_OPTION) {
+				bright = jsB.getValue();
+				con = jsC.getValue();
+			}
+
+			// Create and apply the filter
+			try {
+				target.getImage().apply(new Brightness(bright, con));
 				target.getImage().change(true);
-                target.repaint();
-                target.getParent().revalidate();
-            } catch (java.lang.NullPointerException np) {
-                int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
-            }
+				target.repaint();
+				target.getParent().revalidate();
+			} catch (java.lang.NullPointerException np) {
+				int error = JOptionPane.showOptionDialog(null, bundle.getString("PLEASE OPEN AN IMAGE BEFORE USING A FILTER"), null, JOptionPane.CLOSED_OPTION, JOptionPane.WARNING_MESSAGE, null, null, null);
+			}
 
-        }
-    }
-    
+		}
+	}
 
 }

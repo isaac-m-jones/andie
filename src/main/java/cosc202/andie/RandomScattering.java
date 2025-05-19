@@ -7,12 +7,12 @@ package cosc202.andie;
 import java.awt.image.*;
 import java.util.*;
 import util.LanguageUtil;
-import java.lang.*;
 
 /**
  * <p>
  * ImageOperation to apply a random scattering filter.
  * </p>
+ *
  * @author jonis575
  */
 public class RandomScattering implements ImageOperation, java.io.Serializable {
@@ -46,7 +46,6 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
 
 //				int newX = Math.clamp(randX + x, 0, input.getWidth() - 1);
 //				int newY = Math.clamp(randY + y, 0, input.getHeight() - 1);
-				
 				int newX = Math.max(0, Math.min(input.getWidth() - 1, randX + x));
 				int newY = Math.max(0, Math.min(input.getHeight() - 1, randY + y));
 
@@ -55,8 +54,6 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
 				output.setRGB(x, y, pixel);
 			}
 		}
-		
-		
 
 		return output;
 	}

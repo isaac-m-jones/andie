@@ -13,6 +13,7 @@ import util.LanguageUtil;
  * <p>
  * ImageOperation to apply horizontal and vertical flipping.
  * </p>
+ *
  * @author isaacjones
  */
 public class ImageFlip implements ImageOperation {

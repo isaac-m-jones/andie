@@ -15,6 +15,7 @@ import util.LanguageUtil;
  * <p>
  * Actions provided by the Draw menu.
  * </p>
+ *
  * @author isaacjones
  */
 public class DrawActions {
@@ -129,7 +130,7 @@ public class DrawActions {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
-			String[] options = {bundle.getString("OUTLINE"),bundle.getString("FILL")};
+			String[] options = {bundle.getString("OUTLINE"), bundle.getString("FILL")};
 
 			int fill = JOptionPane.showOptionDialog(null, bundle.getString("FILL OR OUTLINE"), bundle.getString("SELECT FILL OPTION"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
 

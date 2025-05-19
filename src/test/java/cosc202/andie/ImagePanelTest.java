@@ -15,44 +15,43 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author jonis575
  */
 public class ImagePanelTest {
-	
+
 	private ImagePanel testPanel;
-	
+
 	public ImagePanelTest() {
 	}
-	
+
 	@BeforeEach
 	public void setUp() {
 		testPanel = new ImagePanel();
 	}
-	
+
 	@AfterEach
 	public void tearDown() {
 	}
-	
+
 	@Test
 	public void testGetZoomAfterSetZoom() {
 		testPanel.setZoom(120.0);
 		assertEquals(testPanel.getZoom(), 120.0);
 	}
-	
+
 	@Test
 	public void testSelection() {
 		Rectangle testRectangle = new Rectangle(10, 20, 25, 45);
 		testPanel.setSelection(testRectangle);
 		assertEquals(testPanel.getSelection(), testRectangle);
 	}
-	
+
 	@Test
 	public void testCropMode() {
 		testPanel.setDrawMode(2);
 		assertEquals(testPanel.getDrawMode(), 2);
 	}
-	
-	@Test 
+
+	@Test
 	public void testImageNotNull() {
 		assertNotNull(testPanel.getImage());
-}
-	
-	
+	}
+
 }
