@@ -42,8 +42,11 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
 				int randX = r.nextInt(2 * radius + 1) - radius; // sqrt of range of possible pixels
 				int randY = r.nextInt(2 * radius + 1) - radius;
 
-				int newX = Math.clamp(randX + x, 0, input.getWidth() - 1);
-				int newY = Math.clamp(randY + y, 0, input.getHeight() - 1);
+//				int newX = Math.clamp(randX + x, 0, input.getWidth() - 1);
+//				int newY = Math.clamp(randY + y, 0, input.getHeight() - 1);
+				
+				int newX = Math.max(0, Math.min(input.getWidth() - 1, randX + x));
+				int newY = Math.max(0, Math.min(input.getHeight() - 1, randY + y));
 
 				int pixel = input.getRGB(newX, newY);
 
