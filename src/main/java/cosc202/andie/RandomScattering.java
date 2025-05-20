@@ -4,8 +4,10 @@
  */
 package cosc202.andie;
 
-import java.awt.image.*;
-import java.util.*;
+import java.awt.image.BufferedImage;
+import java.util.Random;
+import java.util.ResourceBundle;
+
 import util.LanguageUtil;
 
 /**
@@ -57,4 +59,14 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
+
+    @Override
+    public String getName() {
+        return "Random scattering applied";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new RandomScattering(this.radius);
+    }
 }

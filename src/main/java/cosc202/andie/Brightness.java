@@ -75,5 +75,14 @@ public class Brightness implements ImageOperation, java.io.Serializable {
 
 		return input;
 	}
+ @Override
+    public ImageOperation clone() {
+        return new Brightness(this.brightNum,this.conNum); 
+    }
+
+    @Override
+    public String getName() {
+        return "Brightness changed";
+    }
 
 }

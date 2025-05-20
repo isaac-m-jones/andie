@@ -65,4 +65,13 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
+	    @Override
+    public ImageOperation clone() {
+        return new GaussianBlur(this.radius); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "Gaussianblur applied";
+    }
 }

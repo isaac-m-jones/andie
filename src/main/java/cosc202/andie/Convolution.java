@@ -142,5 +142,14 @@ public class Convolution implements ImageOperation, java.io.Serializable {
 		//System.out.println("FINAL "+output.getRGB(0,0));
 		return output;
 	}
+	    @Override
+    public ImageOperation clone() {
+        return new Convolution(this.kern, this.midPoint, this.clipping); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "Convolution applied";
+    }
 
 }

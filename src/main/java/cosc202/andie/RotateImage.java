@@ -6,7 +6,9 @@ package cosc202.andie;
 
 import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
+
 import util.LanguageUtil;
 
 /**
@@ -62,4 +64,14 @@ public class RotateImage implements ImageOperation {
 
 		return result;
 	}
+
+    @Override
+    public String getName() {
+        return "Image rotated";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new RotateImage(this.direction);
+    }
 }

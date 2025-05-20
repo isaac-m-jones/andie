@@ -1,7 +1,7 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
-
+import java.io.Serializable;
 /**
  * <p>
  * Interface for operations to be applied to images.
@@ -29,7 +29,7 @@ import java.awt.image.BufferedImage;
  * @author Steven Mills
  * @version 1.0
  */
-public interface ImageOperation {
+public interface ImageOperation extends Serializable {
 
 	/**
 	 * Apply the operation to an image.
@@ -42,4 +42,17 @@ public interface ImageOperation {
 	 * @return The image resulting from the operation
 	 */
 	public BufferedImage apply(BufferedImage input);
+
+	    /**
+     * Return the name of the image operation.
+     *
+     * @return The operation name
+     */
+    public String getName();
+    /**
+     * Create a clone of this ImageOperation.
+     *
+     * @return A new copy of this operation instance.
+     */
+    public ImageOperation clone();
 }

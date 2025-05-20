@@ -107,4 +107,13 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
 			return output;
 		}
 	}
+	    @Override
+    public ImageOperation clone() {
+        return new EdgeDetectionFilters(this.inputNum); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "Edge detection applied";
+    }
 }

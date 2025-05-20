@@ -87,5 +87,13 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
+    @Override
+    public ImageOperation clone() {
+        return new EmbossFilter(this.inputNum); // Adjust as necessary
+    }
 
+    @Override
+    public String getName() {
+        return "Emboss filter applied";
+    }
 }

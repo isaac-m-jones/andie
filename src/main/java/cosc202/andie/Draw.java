@@ -82,4 +82,13 @@ public class Draw implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
+	    @Override
+    public ImageOperation clone() {
+        return new Draw(this.mode,this.selectedColor,this.fill); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "Image drawn on";
+    }
 }

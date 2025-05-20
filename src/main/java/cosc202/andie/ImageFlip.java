@@ -59,5 +59,13 @@ public class ImageFlip implements ImageOperation {
 		return result;
 
 	}
+    @Override
+    public ImageOperation clone() {
+        return new ImageFlip(this.flipDirection); // Adjust as necessary
+    }
 
+    @Override
+    public String getName() {
+        return "Image Flipped";
+    }
 }

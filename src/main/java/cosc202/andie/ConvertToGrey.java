@@ -80,5 +80,14 @@ public class ConvertToGrey implements ImageOperation, java.io.Serializable {
 
 		return input;
 	}
+	    @Override
+    public ImageOperation clone() {
+        return new ConvertToGrey(); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "Image convertedto grey";
+    }
 
 }

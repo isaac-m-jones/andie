@@ -2,7 +2,9 @@ package cosc202.andie;
 
 import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
+
 import util.LanguageUtil;
 
 /**
@@ -82,5 +84,15 @@ public class ImageInversion implements ImageOperation, java.io.Serializable {
 
 		return input;
 	}
+
+    @Override
+    public String getName() {
+       return "Image inverted";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new ImageInversion();
+    }
 
 }

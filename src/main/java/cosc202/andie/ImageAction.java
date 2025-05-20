@@ -1,7 +1,10 @@
 package cosc202.andie;
 
 import java.util.ResourceBundle;
-import javax.swing.*;
+
+import javax.swing.AbstractAction;
+import javax.swing.ImageIcon;
+
 import util.LanguageUtil;
 
 /**
@@ -90,5 +93,5 @@ public abstract class ImageAction extends AbstractAction {
 	public static ImagePanel getTarget() {
 		return target;
 	}
-
+	
 }

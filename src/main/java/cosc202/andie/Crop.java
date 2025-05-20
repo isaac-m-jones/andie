@@ -52,4 +52,13 @@ public class Crop implements ImageOperation, java.io.Serializable {
 		}
 		return input;
 	}
+	    @Override
+    public ImageOperation clone() {
+        return new Crop(); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "image cropped";
+    }
 }

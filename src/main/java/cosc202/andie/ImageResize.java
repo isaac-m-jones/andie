@@ -9,7 +9,9 @@ import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
+
 import util.LanguageUtil;
 
 /**
@@ -64,4 +66,14 @@ public class ImageResize implements ImageOperation, Serializable {
 
 		return result;
 	}
+
+    @Override
+    public String getName() {
+        return "Image resized";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new ImageResize();
+    }
 }

@@ -10,8 +10,10 @@ package cosc202.andie;
  * ImageOperation to apply a sharpen filter.
  * </p>
  */
-import java.awt.image.*;
-import java.util.*;
+import java.awt.image.BufferedImage;
+import java.awt.image.Kernel;
+import java.util.ResourceBundle;
+
 import util.LanguageUtil;
 
 public class SharpenFilter implements ImageOperation, java.io.Serializable {
@@ -56,4 +58,14 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
 //                 System.out.println("R: " + r +" G: "+ g +" B: "+ b);
 		return output;
 	}
+
+    @Override
+    public String getName() {
+        return "Sharpen filter applied";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new SharpenFilter();
+    }
 }

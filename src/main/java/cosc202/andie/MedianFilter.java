@@ -11,8 +11,10 @@ package cosc202.andie;
  *
  * @author bucjo818
  */
-import java.awt.image.*;
-import java.util.*;
+import java.awt.image.BufferedImage;
+import java.util.Arrays;
+import java.util.ResourceBundle;
+
 import util.LanguageUtil;
 
 public class MedianFilter implements ImageOperation, java.io.Serializable {
@@ -95,4 +97,14 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 		return output;
 	}
 	// throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
+    @Override
+    public String getName() {
+        return "Median filter applied";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new MedianFilter(this.radius);
+    }
 }

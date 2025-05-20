@@ -51,4 +51,14 @@ public class SepiaFilter implements ImageOperation, java.io.Serializable {
 		return output;
 	}
 
+    @Override
+    public String getName() {
+        return "Sepia filter applied";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new SepiaFilter();
+    }
+
 }

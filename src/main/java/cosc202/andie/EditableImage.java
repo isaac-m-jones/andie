@@ -36,6 +36,7 @@ import util.LanguageUtil;
  */
 class EditableImage {
 
+
 	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	/**
@@ -74,6 +75,9 @@ class EditableImage {
 	 */
 	private boolean changed;
 
+
+	protected Stack<ImageOperation> macros;
+
 	/**
 	 * <p>
 	 * Create a new EditableImage.
@@ -87,11 +91,12 @@ class EditableImage {
 	public EditableImage() {
 		original = null;
 		current = null;
-		ops = new Stack<>();
-		redoOps = new Stack<>();
+		ops = new Stack<ImageOperation>();
+		redoOps = new Stack<ImageOperation>();
 		imageFilename = null;
 		opsFilename = null;
 		changed = false;
+		macros= new Stack<ImageOperation>();
 	}
 
 	/**
@@ -222,7 +227,8 @@ class EditableImage {
 		String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
 		ImageIO.write(original, extension, new File(imageFilename));
 		try ( // Write operations file
-				FileOutputStream fileOut = new FileOutputStream(this.opsFilename); ObjectOutputStream objOut = new ObjectOutputStream(fileOut);) {
+				FileOutputStream fileOut = new FileOutputStream(this.opsFilename); 
+				ObjectOutputStream objOut = new ObjectOutputStream(fileOut);) {
 			objOut.writeObject(this.ops);
 		}
 	}
@@ -319,5 +325,9 @@ class EditableImage {
 	public void change(boolean b) {
 		changed = b;
 	}
+
+	Stack<ImageOperation> getCurrentOperations() {
+    return ops;            //  return the actual operations stack
+}
 
 }

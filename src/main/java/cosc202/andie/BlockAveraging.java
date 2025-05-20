@@ -80,4 +80,14 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
+
+	@Override
+    public ImageOperation clone() {
+        return new BlockAveraging(this.width, this.height);
+    }
+
+    @Override
+    public String getName() {
+        return "Block avergaing applied";
+    }
 }

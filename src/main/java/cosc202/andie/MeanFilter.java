@@ -1,7 +1,10 @@
 package cosc202.andie;
 
-import java.awt.image.*;
-import java.util.*;
+import java.awt.image.BufferedImage;
+import java.awt.image.Kernel;
+import java.util.Arrays;
+import java.util.ResourceBundle;
+
 import util.LanguageUtil;
 
 /**
@@ -96,5 +99,15 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
+
+    @Override
+    public String getName() {
+        return "Mean filter applied";
+    }
+
+    @Override
+    public ImageOperation clone() {
+        return new MeanFilter(this.radius);
+    }
 
 }

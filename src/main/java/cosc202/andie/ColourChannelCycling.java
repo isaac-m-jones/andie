@@ -109,4 +109,14 @@ public class ColourChannelCycling implements ImageOperation, java.io.Serializabl
 
 		return output;
 	}
+
+	    @Override
+    public ImageOperation clone() {
+        return new ColourChannelCycling(this.cycleMode); // Adjust as necessary
+    }
+
+    @Override
+    public String getName() {
+        return "Colour channeling cycle applied";
+    }
 }

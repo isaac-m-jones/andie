@@ -1,10 +1,10 @@
 package cosc202.andie;
 
-import static cosc202.andie.ImageAction.target;
 import java.awt.BorderLayout;
 import java.awt.Image;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.time.chrono.ThaiBuddhistChronology;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -19,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JToolBar;
 
+import static cosc202.andie.ImageAction.target;
 import util.LanguageUtil;
 
 /**
@@ -145,8 +146,13 @@ public class Andie {
 		DrawActions drawActions = new DrawActions();
 
 		menuBar.add(drawActions.createMenu());
+// Macro actions apply different actions and save them
+		MacroActions macroActions = new MacroActions(frame);	
+
+      	menuBar.add(macroActions.createMenu());
 
 		frame.setJMenuBar(menuBar);
+	
 		
 		// Option to change language 
 		LanguageActions languageActions = new LanguageActions();
@@ -167,8 +173,7 @@ public class Andie {
 
 		frame.pack();
 
-		frame.setVisible(
-				true);
+		frame.setVisible(true);
 	}
 
 	private static ImageIcon resizeIcon(String iconPath, int width, int height) {
