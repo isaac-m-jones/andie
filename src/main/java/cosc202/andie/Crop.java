@@ -22,7 +22,7 @@ public class Crop implements ImageOperation, java.io.Serializable {
 	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 	private Rectangle selection;
 
-	public Crop() {
+	public Crop(Rectangle selection) {
 
 		this.selection = getTarget().getSelection();
 
@@ -54,11 +54,11 @@ public class Crop implements ImageOperation, java.io.Serializable {
 	}
 	    @Override
     public ImageOperation clone() {
-        return new Crop(); // Adjust as necessary
+        return new Crop(selection); 
     }
 
     @Override
     public String getName() {
-        return "image cropped";
+        return bundle.getString("CROP");
     }
 }

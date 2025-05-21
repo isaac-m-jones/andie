@@ -114,50 +114,43 @@ public class Andie {
 
 		// File menus are pretty standard, so things that usually go in File menus go here.
 		FileActions fileActions = new FileActions();
-
 		menuBar.add(fileActions.createMenu());
 
 		// Likewise Edit menus are very common, so should be clear what might go here.
 		EditActions editActions = new EditActions();
-
 		menuBar.add(editActions.createMenu());
 
 		// View actions control how the image is displayed, but do not alter its actual content
 		ViewActions viewActions = new ViewActions();
-
 		menuBar.add(viewActions.createMenu());
 
 		// Transform actions can rezie, rotate, flip, crop the image
 		TransformActions transformActions = new TransformActions();
-
 		menuBar.add(transformActions.createMenu());
 
 		// Filters apply a per-pixel operation to the image, generally based on a local window
 		FilterActions filterActions = new FilterActions();
-
 		menuBar.add(filterActions.createMenu());
 
 		// Actions that affect the representation of colour in the image
 		ColourActions colourActions = new ColourActions();
-
 		menuBar.add(colourActions.createMenu());
 
 		// Drawing actions for different shapes (rectangles, ovals, lines)
 		DrawActions drawActions = new DrawActions();
-
 		menuBar.add(drawActions.createMenu());
-// Macro actions apply different actions and save them
-		MacroActions macroActions = new MacroActions(frame);	
-
-      	menuBar.add(macroActions.createMenu());
-
-		frame.setJMenuBar(menuBar);
-	
 		
+		// Macro actions apply different actions and save them
+		MacroActions macroActions = new MacroActions(frame);
+		menuBar.add(macroActions.createMenu());
+
 		// Option to change language 
 		LanguageActions languageActions = new LanguageActions();
 		menuBar.add(languageActions.createMenu());
 
+		frame.setJMenuBar(menuBar);
+		
+		
 		//  ** Add the toolbar **
 		JToolBar toolBar = new JToolBar();
 
@@ -167,6 +160,9 @@ public class Andie {
 		toolBar.add(createButtonWithIcon(editActions.actions.get(1), "src/icons/redo.png", bundle.getString("REDO")));
 		toolBar.add(createButtonWithIcon(viewActions.actions.get(0), "src/icons/zoom-in.png", bundle.getString("ZOOM IN")));
 		toolBar.add(createButtonWithIcon(viewActions.actions.get(1), "src/icons/zoom-out.png", bundle.getString("ZOOM OUT")));
+		toolBar.add(createButtonWithIcon(MacroActions.actions.get(0), "src/icons/upload.png", bundle.getString("LOAD")));
+		toolBar.add(createButtonWithIcon(MacroActions.actions.get(1), "src/icons/rec.png", bundle.getString("REC")));
+		toolBar.add(createButtonWithIcon(MacroActions.actions.get(2), "src/icons/stop.png", bundle.getString("STOP")));
 
 		// Add the toolbar to the frame at the top
 		frame.add(toolBar, BorderLayout.NORTH);

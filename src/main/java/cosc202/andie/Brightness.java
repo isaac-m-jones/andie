@@ -82,7 +82,7 @@ public class Brightness implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-        return "Brightness changed";
+        return bundle.getString("BRIGHTNESS");
     }
 
 }

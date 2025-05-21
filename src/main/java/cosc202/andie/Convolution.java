@@ -9,8 +9,12 @@ package cosc202.andie;
  * @author bucha
  */
 import java.awt.image.*;
+import java.util.ResourceBundle;
+import util.LanguageUtil;
 
 public class Convolution implements ImageOperation, java.io.Serializable {
+
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	int height, width;
 	Kernel kern;
@@ -39,7 +43,7 @@ public class Convolution implements ImageOperation, java.io.Serializable {
     applies the convolution to the image
 	 */
 	public BufferedImage apply(BufferedImage input) {
-		//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
 		BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
 		int kernHeight = kern.getHeight();
 		float[] data = kern.getKernelData(null);
@@ -142,14 +146,15 @@ public class Convolution implements ImageOperation, java.io.Serializable {
 		//System.out.println("FINAL "+output.getRGB(0,0));
 		return output;
 	}
-	    @Override
-    public ImageOperation clone() {
-        return new Convolution(this.kern, this.midPoint, this.clipping); // Adjust as necessary
-    }
 
-    @Override
-    public String getName() {
-        return "Convolution applied";
-    }
+	@Override
+	public ImageOperation clone() {
+		return new Convolution(this.kern, this.midPoint, this.clipping); // Adjust as necessary
+	}
+
+	@Override
+	public String getName() {
+		return bundle.getString("CONVOLUTION");
+	}
 
 }

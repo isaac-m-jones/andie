@@ -6,12 +6,16 @@ package cosc202.andie;
 
 import java.awt.image.BufferedImage;
 import java.awt.image.*;
+import java.util.ResourceBundle;
+import util.LanguageUtil;
 
 /**
  *
  * @author bucha
  */
 public class EmbossFilter implements ImageOperation, java.io.Serializable {
+
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	private int inputNum;
 
@@ -87,13 +91,14 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
-    @Override
-    public ImageOperation clone() {
-        return new EmbossFilter(this.inputNum); // Adjust as necessary
-    }
 
-    @Override
-    public String getName() {
-        return "Emboss filter applied";
-    }
+	@Override
+	public ImageOperation clone() {
+		return new EmbossFilter(this.inputNum); // Adjust as necessary
+	}
+
+	@Override
+	public String getName() {
+		return bundle.getString("EMBOSS FILTER");
+	}
 }

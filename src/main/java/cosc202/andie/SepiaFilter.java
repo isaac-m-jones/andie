@@ -5,6 +5,8 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import java.util.ResourceBundle;
+import util.LanguageUtil;
 
 /**
  * <p>
@@ -14,6 +16,8 @@ import java.awt.image.BufferedImage;
  * @author bucha
  */
 public class SepiaFilter implements ImageOperation, java.io.Serializable {
+
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	@Override
 	/*
@@ -47,18 +51,17 @@ public class SepiaFilter implements ImageOperation, java.io.Serializable {
 			}
 		}
 
-//throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 		return output;
 	}
 
-    @Override
-    public String getName() {
-        return "Sepia filter applied";
-    }
+	@Override
+	public String getName() {
+		return bundle.getString("SEPIA FILTER");
+	}
 
-    @Override
-    public ImageOperation clone() {
-        return new SepiaFilter();
-    }
+	@Override
+	public ImageOperation clone() {
+		return new SepiaFilter();
+	}
 
 }

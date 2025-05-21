@@ -30,17 +30,17 @@ public class Draw implements ImageOperation, java.io.Serializable {
 	private Point startP, endP; // for lines
 	private double scale;
 
-	public Draw(int mode, Color selectedColor, int fill) {
-		this.selection = getTarget().getSelection();
+	public Draw(int mode, Color selectedColor, int fill, Rectangle selection, Point startP, Point endP, double scale) {
+		this.selection = (selection != null) ? new Rectangle(selection): null;
 		this.mode = mode;
 
-		this.startP = getTarget().getStartPoint();
-		this.endP = getTarget().getEndPoint();
+		this.startP = (startP != null) ? new Point(startP) : null;
+		this.endP = (endP != null) ? new Point(endP): null;
 
 		this.selectedColor = selectedColor;
 		this.fill = fill;
 
-		this.scale = getTarget().getZoom() / 100;
+		this.scale = scale;
 	}
 
 	@Override
@@ -82,13 +82,21 @@ public class Draw implements ImageOperation, java.io.Serializable {
 
 		return output;
 	}
-	    @Override
-    public ImageOperation clone() {
-        return new Draw(this.mode,this.selectedColor,this.fill); // Adjust as necessary
-    }
 
-    @Override
-    public String getName() {
-        return "Image drawn on";
-    }
+	@Override
+	public ImageOperation clone() {
+		return new Draw(this.mode, this.selectedColor, this.fill, this.selection, this.startP, this.endP, this.scale); 
+	}
+
+	@Override
+	public String getName() {
+		return switch (mode) {
+			case 1 -> bundle.getString("DRAW RECTANGLE");
+			case 2 -> bundle.getString("DRAW ELLIPSE");
+			case 3 -> bundle.getString("DRAW LINE");
+			default -> "";
+		};
+
+	}
+
 }

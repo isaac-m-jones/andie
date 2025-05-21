@@ -117,6 +117,6 @@ public class ColourChannelCycling implements ImageOperation, java.io.Serializabl
 
     @Override
     public String getName() {
-        return "Colour channeling cycle applied";
+        return bundle.getString("COLOUR CHANNEL CYCLING");
     }
 }

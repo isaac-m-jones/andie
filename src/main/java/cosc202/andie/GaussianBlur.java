@@ -72,6 +72,6 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-        return "Gaussianblur applied";
+        return bundle.getString("GAUASSIAN BLUR");
     }
 }

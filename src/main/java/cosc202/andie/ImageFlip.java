@@ -66,6 +66,6 @@ public class ImageFlip implements ImageOperation {
 
     @Override
     public String getName() {
-        return "Image Flipped";
+        return bundle.getString("IMAGE FLIP");
     }
 }

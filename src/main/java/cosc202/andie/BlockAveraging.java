@@ -88,6 +88,6 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-        return "Block avergaing applied";
+        return bundle.getString("BLOCK AVERAGING");
     }
 }

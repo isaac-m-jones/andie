@@ -67,7 +67,7 @@ public class RotateImage implements ImageOperation {
 
     @Override
     public String getName() {
-        return "Image rotated";
+        return bundle.getString("ROTATE IMAGE");
     }
 
     @Override

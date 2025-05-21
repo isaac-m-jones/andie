@@ -59,7 +59,7 @@ public class FileActions {
 		actions2.add(new FileOpenAction(bundle.getString("OPEN"), null, bundle.getString("OPEN A FILE"), KeyEvent.VK_O)); //2
 		actions2.add(new FileSaveAction(bundle.getString("SAVE"), null, bundle.getString("SAVE THE FILE"), KeyEvent.VK_S)); //2
 		actions.add(new FileSaveAsAction(bundle.getString("SAVE AS"), null, bundle.getString("SAVE A COPY"), KeyEvent.VK_A));
-		actions2.add(new FileExportAction(bundle.getString("EXPORT"), null, bundle.getString("EXPORT IMAGE,"), KeyEvent.VK_E)); //2
+		actions2.add(new FileExportAction(bundle.getString("EXPORT"), null, bundle.getString("EXPORT IMAGE"), KeyEvent.VK_E)); //2
 		actions.add(new FileExitAction(bundle.getString("EXIT"), null, bundle.getString("EXIT THE PROGRAM"), 0));
 
 		KeyStroke ctrlO = KeyStroke.getKeyStroke(KeyEvent.VK_O, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());

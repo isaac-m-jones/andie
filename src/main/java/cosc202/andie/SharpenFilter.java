@@ -61,7 +61,7 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-        return "Sharpen filter applied";
+        return bundle.getString("SHARPEN FILTER");
     }
 
     @Override

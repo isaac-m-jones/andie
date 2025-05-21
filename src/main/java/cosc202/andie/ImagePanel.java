@@ -101,6 +101,14 @@ public class ImagePanel extends JPanel {
 	public int getDrawMode() {
 		return drawMode;
 	}
+	
+	/**
+	 * returns the crop mode, true or false
+	 * @return cropMode
+	 */
+	public boolean getCropMode() {
+		return cropMode;
+	}
 
 	/**
 	 * returns the first pressed Point
@@ -365,7 +373,7 @@ public class ImagePanel extends JPanel {
 				}
 
 				updateSelection(e);
-				image.apply(new Draw(drawMode, selectedColor, fill));
+				image.apply(new Draw(drawMode, selectedColor, fill, getSelection(), startP, endP, scale));
 				image.change(true);
 
 				if (cropMode) {
@@ -373,7 +381,7 @@ public class ImagePanel extends JPanel {
 
 //				Check the return value from the dialog box.
 					if (option == JOptionPane.OK_OPTION) {
-						image.apply(new Crop());
+						image.apply(new Crop(getSelection()));
 						image.change(true);
 					}
 					setCropMode(false);

@@ -102,7 +102,7 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-        return "Mean filter applied";
+        return bundle.getString("MEAN FILTER");
     }
 
     @Override

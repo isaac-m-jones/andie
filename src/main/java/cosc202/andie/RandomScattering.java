@@ -62,7 +62,7 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-        return "Random scattering applied";
+        return bundle.getString("RANDOM SCATTERING");
     }
 
     @Override

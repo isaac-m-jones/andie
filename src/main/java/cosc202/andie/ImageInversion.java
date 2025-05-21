@@ -87,7 +87,7 @@ public class ImageInversion implements ImageOperation, java.io.Serializable {
 
     @Override
     public String getName() {
-       return "Image inverted";
+       return bundle.getString("INVERT IMAGE");
     }
 
     @Override

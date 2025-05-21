@@ -6,12 +6,16 @@ package cosc202.andie;
 
 import java.awt.image.BufferedImage;
 import java.awt.image.*;
+import java.util.ResourceBundle;
+import util.LanguageUtil;
 
 /**
  *
  * @author bucha
  */
 public class EdgeDetectionFilters implements ImageOperation, java.io.Serializable {
+
+	private static final ResourceBundle bundle = LanguageUtil.getBundle();
 
 	int inputNum;
 
@@ -107,13 +111,14 @@ public class EdgeDetectionFilters implements ImageOperation, java.io.Serializabl
 			return output;
 		}
 	}
-	    @Override
-    public ImageOperation clone() {
-        return new EdgeDetectionFilters(this.inputNum); // Adjust as necessary
-    }
 
-    @Override
-    public String getName() {
-        return "Edge detection applied";
-    }
+	@Override
+	public ImageOperation clone() {
+		return new EdgeDetectionFilters(this.inputNum); // Adjust as necessary
+	}
+
+	@Override
+	public String getName() {
+		return bundle.getString("EDGE DETECTION FILTER");
+	}
 }

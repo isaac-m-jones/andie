@@ -69,7 +69,7 @@ public class ImageResize implements ImageOperation, Serializable {
 
     @Override
     public String getName() {
-        return "Image resized";
+        return bundle.getString("RESIZE IMAGE");
     }
 
     @Override

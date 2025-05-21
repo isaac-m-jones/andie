@@ -96,15 +96,14 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 		}
 		return output;
 	}
-	// throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
 
-    @Override
-    public String getName() {
-        return "Median filter applied";
-    }
+	@Override
+	public String getName() {
+		return bundle.getString("MEDIAN FILTER");
+	}
 
-    @Override
-    public ImageOperation clone() {
-        return new MedianFilter(this.radius);
-    }
+	@Override
+	public ImageOperation clone() {
+		return new MedianFilter(this.radius);
+	}
 }
